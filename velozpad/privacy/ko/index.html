@@ -24,7 +24,7 @@
 <dt>패키지명 / Package</dt><dd>com.philgooheo.macrokeyboard</dd>
 <dt>문의 / Contact</dt><dd><a href="mailto:pgmagician@gmail.com">pgmagician@gmail.com</a></dd>
 </dl></div>
-  <p>본 개인정보처리방침은 <strong>허필구</strong>(이하 "개발자")가 개발·게시한 애플리케이션 <strong>VelozPad</strong>(패키지명 <code>com.philgooheo.macrokeyboard</code>, 이하 "본 앱")에 적용됩니다. 최종 수정일: 2026년 9월 29일.</p><h2>1. 이 앱의 구성</h2><p>VelozPad는 두 부분으로 이루어집니다. 휴대폰·태블릿에서 쓰는 <strong>앱</strong>과, 이용자의 Mac에 설치하는 <strong>Mac 에이전트</strong>입니다. 앱에서 버튼을 누르거나 노브를 돌리면 <strong>에이전트가 이용자의 Mac에서 그 동작을 실행합니다.</strong> 단축키 입력, 텍스트 입력, 앱 실행, 재생·볼륨 같은 미디어 키, 그리고 이용자가 Mac에 직접 등록한 스크립트의 실행이 여기에 해당합니다.</p>
+  <p>본 개인정보처리방침은 <strong>허필구</strong>(이하 "개발자")가 개발·게시한 애플리케이션 <strong>VelozPad</strong>(패키지명 <code>com.philgooheo.macrokeyboard</code>, 이하 "본 앱")에 적용됩니다. 최종 수정일: 2026년 11월 28일.</p><h2>1. 이 앱의 구성</h2><p>VelozPad는 두 부분으로 이루어집니다. 휴대폰·태블릿에서 쓰는 <strong>앱</strong>과, 이용자의 Mac에 설치하는 <strong>Mac 에이전트</strong>입니다. 앱에서 버튼을 누르거나 노브를 돌리면 <strong>에이전트가 이용자의 Mac에서 그 동작을 실행합니다.</strong> 단축키 입력, 텍스트 입력, 앱 실행, 재생·볼륨 같은 미디어 키, 그리고 이용자가 Mac에 직접 등록한 스크립트의 실행이 여기에 해당합니다.</p>
 <p>본 방침은 앱과 Mac 에이전트 모두에 적용됩니다. 두 프로그램 모두 회원가입이나 계정이 없습니다.</p><h2>2. 휴대폰과 Mac 사이에 오가는 것</h2><p>앱과 Mac 에이전트는 <strong>이용자의 네트워크 안에서 서로 직접 연결됩니다.</strong> 개발자의 서버나 인터넷의 중계 서버를 거치지 않으며, 개발자는 이 통신 내용을 볼 수 없습니다. 연결은 암호화(TLS)되고, 처음 연결할 때 PC 화면의 QR 코드로 확인한 그 Mac하고만 통신합니다. 페어링하지 않은 기기의 요청은 거부됩니다.</p>
 <p><strong>휴대폰 → Mac</strong></p><ul>
 <li>페어링할 때: 앱이 처음 실행될 때 만든 무작위 기기 ID와 기기 이름(휴대폰의 네트워크 이름)</li>
@@ -45,8 +45,8 @@
 <li>Android에서는 이 정보가 Google 클라우드 백업에 포함되지 않도록 설정되어 있습니다</li>
 </ul>
 <p><strong>Mac</strong> — <code>~/Library/Application Support/com.philgooheo.macrokeyboardAgent</code> 폴더</p><ul>
-<li><strong>보안 연결용 인증서와 개인 키</strong> — 개인 키는 Mac 사용자 본인만 읽을 수 있는 파일(권한 600)로 저장합니다</li>
-<li><strong>페어링한 기기 목록</strong>(기기 ID, 이름, 인증 토큰, 페어링·최근 접속 시각, 차단 여부) — 본인만 읽을 수 있는 파일로 저장합니다</li>
+<li><strong>보안 연결용 인증서와 개인 키</strong> — 개인 키는 Mac의 <strong>키체인</strong>(로그인 키체인, 이 Mac에서만 사용)에 보관합니다. 인증서는 공개 정보라 위 폴더의 파일로 저장합니다</li>
+<li><strong>페어링한 기기 목록</strong>(기기 ID, 이름, 인증 토큰의 해시값, 페어링·최근 접속 시각, 차단 여부) — 본인만 읽을 수 있는 파일로 저장합니다. 인증 토큰 원문은 Mac에 저장하지 않습니다</li>
 <li><strong>휴대폰에서 받은 버튼 구성</strong></li>
 <li><strong>이용자가 등록한 스크립트 목록</strong>(이름과 파일 위치)</li>
 </ul>

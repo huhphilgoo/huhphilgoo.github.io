@@ -24,7 +24,7 @@
 <dt>패키지명 / Package</dt><dd>com.philgooheo.macrokeyboard</dd>
 <dt>문의 / Contact</dt><dd><a href="mailto:pgmagician@gmail.com">pgmagician@gmail.com</a></dd>
 </dl></div>
-  <p>This Privacy Policy applies to the mobile application <strong>VelozPad</strong> (listed as “VelozPad”, package <code>com.philgooheo.macrokeyboard</code>), developed and published by <strong>Heo Philgoo (허필구)</strong>. Last updated: September 29, 2026.</p><h2>1. How the app is built</h2><p>VelozPad has two parts: the <strong>app</strong> on your phone or tablet, and the <strong>Mac agent</strong> you install on your Mac. When you press a button or turn the knob in the app, <strong>the agent carries out that action on your Mac</strong> — pressing a keyboard shortcut, typing text, opening an app, sending a media key such as play or volume, or running a script you have registered on the Mac yourself.</p>
+  <p>This Privacy Policy applies to the mobile application <strong>VelozPad</strong> (listed as “VelozPad”, package <code>com.philgooheo.macrokeyboard</code>), developed and published by <strong>Heo Philgoo (허필구)</strong>. Last updated: November 28, 2026.</p><h2>1. How the app is built</h2><p>VelozPad has two parts: the <strong>app</strong> on your phone or tablet, and the <strong>Mac agent</strong> you install on your Mac. When you press a button or turn the knob in the app, <strong>the agent carries out that action on your Mac</strong> — pressing a keyboard shortcut, typing text, opening an app, sending a media key such as play or volume, or running a script you have registered on the Mac yourself.</p>
 <p>This policy covers both the app and the Mac agent. Neither has an account or sign-in.</p><h2>2. What passes between the phone and the Mac</h2><p>The app and the Mac agent <strong>connect to each other directly, inside your own network.</strong> Nothing goes through a server of the developer's or a relay on the internet, and the developer cannot see any of it. The connection is encrypted (TLS), and the app talks only to the Mac it confirmed through the QR code on that Mac's screen when you first paired. Requests from a device that has not been paired are refused.</p>
 <p><strong>Phone → Mac</strong></p><ul>
 <li>When pairing: a random device ID the app creates on first launch, and the device's name (its network name)</li>
@@ -45,8 +45,8 @@
 <li>On Android, none of this is included in Google's cloud backup</li>
 </ul>
 <p><strong>Mac</strong> — in <code>~/Library/Application Support/com.philgooheo.macrokeyboardAgent</code></p><ul>
-<li><strong>The certificate and private key for the encrypted connection</strong> — the private key is a file only your Mac user account can read (permission 600)</li>
-<li><strong>The list of paired devices</strong> (device ID, name, access token, when it was paired and last seen, whether it is blocked) — a file only your account can read</li>
+<li><strong>The certificate and private key for the encrypted connection</strong> — the private key is kept in your Mac's <strong>Keychain</strong> (the login keychain, for this Mac only); the certificate is public information and is a file in the folder above</li>
+<li><strong>The list of paired devices</strong> (device ID, name, a hash of the access token, when it was paired and last seen, whether it is blocked) — a file only your account can read. The access token itself is not stored on the Mac</li>
 <li><strong>Button layouts received from your phone</strong></li>
 <li><strong>The scripts you registered</strong> (name and file location)</li>
 </ul>

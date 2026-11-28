@@ -24,7 +24,7 @@
 <dt>패키지명 / Package</dt><dd>com.philgooheo.macrokeyboard</dd>
 <dt>문의 / Contact</dt><dd><a href="mailto:pgmagician@gmail.com">pgmagician@gmail.com</a></dd>
 </dl></div>
-  <p>Esta Política de Privacidad se aplica a la aplicación móvil <strong>VelozPad</strong> (paquete <code>com.philgooheo.macrokeyboard</code>), desarrollada y publicada por <strong>Heo Philgoo (허필구)</strong>. Última actualización: 29 de septiembre de 2026.</p><h2>1. Cómo está hecha la app</h2><p>VelozPad tiene dos partes: la <strong>app</strong> del teléfono o la tableta y el <strong>agente para Mac</strong> que usted instala en su Mac. Cuando pulsa un botón o gira la rueda en la app, <strong>el agente ejecuta esa acción en su Mac</strong>: pulsar un atajo de teclado, escribir texto, abrir una app, enviar una tecla multimedia como reproducir o volumen, o ejecutar un script que usted mismo ha registrado en el Mac.</p>
+  <p>Esta Política de Privacidad se aplica a la aplicación móvil <strong>VelozPad</strong> (paquete <code>com.philgooheo.macrokeyboard</code>), desarrollada y publicada por <strong>Heo Philgoo (허필구)</strong>. Última actualización: 28 de noviembre de 2026.</p><h2>1. Cómo está hecha la app</h2><p>VelozPad tiene dos partes: la <strong>app</strong> del teléfono o la tableta y el <strong>agente para Mac</strong> que usted instala en su Mac. Cuando pulsa un botón o gira la rueda en la app, <strong>el agente ejecuta esa acción en su Mac</strong>: pulsar un atajo de teclado, escribir texto, abrir una app, enviar una tecla multimedia como reproducir o volumen, o ejecutar un script que usted mismo ha registrado en el Mac.</p>
 <p>Esta política se aplica a la app y al agente para Mac. Ninguno de los dos tiene cuenta ni inicio de sesión.</p><h2>2. Lo que pasa entre el teléfono y el Mac</h2><p>La app y el agente para Mac <strong>se conectan directamente entre sí, dentro de su propia red.</strong> Nada pasa por un servidor del desarrollador ni por un repetidor en internet, y el desarrollador no puede ver nada de ello. La conexión está cifrada (TLS) y la app solo habla con el Mac que confirmó mediante el código QR de su pantalla al emparejarlo. Las solicitudes de un dispositivo no emparejado se rechazan.</p>
 <p><strong>Teléfono → Mac</strong></p><ul>
 <li>Al emparejar: un ID de dispositivo aleatorio que la app crea al abrirse por primera vez y el nombre del dispositivo (su nombre en la red)</li>
@@ -45,8 +45,8 @@
 <li>En Android, nada de esto se incluye en la copia de seguridad en la nube de Google</li>
 </ul>
 <p><strong>Mac</strong> — en <code>~/Library/Application Support/com.philgooheo.macrokeyboardAgent</code></p><ul>
-<li><strong>El certificado y la clave privada de la conexión cifrada</strong> — la clave privada es un archivo que solo su cuenta de usuario del Mac puede leer (permiso 600)</li>
-<li><strong>La lista de dispositivos emparejados</strong> (ID, nombre, token de acceso, fecha de emparejamiento y de la última conexión, y si está bloqueado) — un archivo que solo su cuenta puede leer</li>
+<li><strong>El certificado y la clave privada de la conexión cifrada</strong> — la clave privada se guarda en el <strong>llavero</strong> del Mac (el llavero de inicio de sesión, solo para este Mac); el certificado es información pública y es un archivo de la carpeta anterior</li>
+<li><strong>La lista de dispositivos emparejados</strong> (ID, nombre, un hash del token de acceso, fecha de emparejamiento y de la última conexión, y si está bloqueado) — un archivo que solo su cuenta puede leer. El token de acceso en sí no se guarda en el Mac</li>
 <li><strong>Las configuraciones de botones recibidas del teléfono</strong></li>
 <li><strong>Los scripts que usted ha registrado</strong> (nombre y ubicación del archivo)</li>
 </ul>
