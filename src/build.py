@@ -252,6 +252,23 @@ a.badge:hover{border-color:var(--accent)}
 .btn-secondary{background:var(--sheet);color:var(--ink);border-color:var(--line)}
 .btn-soon{background:transparent;color:var(--muted);border:1px dashed var(--line);cursor:default}
 .btn-soon:hover{transform:none;box-shadow:none}
+.cta-groups{display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:28px;margin-top:30px;text-align:center}
+.cta-arrow{align-self:center;font-size:1.6rem;color:var(--muted);line-height:1;padding-top:18px}
+@media (max-width:760px){.cta-groups{flex-direction:column;align-items:center;gap:14px}.cta-arrow{transform:rotate(90deg);padding-top:0}}
+.cta-group{display:flex;flex-direction:column;align-items:center}
+.cta-groups .cta{margin-top:8px;justify-content:center}
+.cta-agent{display:flex;flex-direction:column;align-items:center;margin-top:8px}
+.cta-agent .btn{min-width:240px;justify-content:center}
+.btn-xl{height:48px;padding:0 30px;font-size:1rem;border-radius:10px}
+.btn-dark{background:var(--ink);color:var(--sheet)}
+.btn-xl.btn-soon{border:1.5px dashed var(--line)}
+.soon-pill{margin-left:4px;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--muted);font-size:.7rem;font-weight:600;letter-spacing:.02em}
+.cta-alt{margin:8px 0 0;font-size:.82rem;color:var(--muted)}
+.cta-alt a{color:var(--ink)}
+.cta-alt-soon{color:var(--muted)}
+.cta-label{margin:0;display:flex;align-items:center;justify-content:center;gap:9px;font-size:.92rem;font-weight:600;color:var(--ink)}
+.cta-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  background:var(--ink);color:var(--sheet);font-family:var(--util);font-size:.72rem;font-weight:700}
 .downloads{padding-top:48px}
 .dl-table{overflow-x:auto;margin-top:14px}
 .dl-table table{border-collapse:collapse;width:100%;font-size:.92rem}
@@ -685,6 +702,80 @@ FEATURE_SOON_LABELS = {'en': 'Coming soon', 'ko': '예정', 'ja': '近日対応'
                        'es': 'Próximamente'}
 
 
+CTA_GROUP_LABELS = {
+    'desktop': {'en': 'Install the agent (PC)', 'ko': '에이전트 설치(PC)',
+                'ja': 'エージェントをインストール(PC)', 'es': 'Instala el agente (PC)'},
+    'phone': {'en': 'Install the app (phone)', 'ko': 'App 설치(휴대폰)',
+              'ja': 'アプリをインストール(スマホ)', 'es': 'Instala la app (teléfono)'},
+}
+CTA_DOWNLOAD = {'en': 'Download Free', 'ko': '무료 다운로드', 'ja': '無料ダウンロード', 'es': 'Descargar gratis'}
+# Inside the "agent (PC)" group the button only needs the platform.
+CTA_DESKTOP_LABELS = {'macAgent': {'en': 'For Mac', 'ko': 'Mac용', 'ja': 'Mac 版', 'es': 'Para Mac'},
+                      'winAgent': {'en': 'For Windows', 'ko': 'Windows용', 'ja': 'Windows 版',
+                                   'es': 'Para Windows'}}
+
+
+def _store_button(app, key, lang, primary, short=False):
+    soon = app.get('comingSoon', [])
+    url = app['links'].get(key) or download_link(app, key, lang)
+    cls = 'btn-primary' if primary else 'btn-secondary'
+    name = CTA_DESKTOP_LABELS[key][lang] if short else store_label(key, lang)
+    if url:
+        return f'<a class="btn {cls}" href="{E(url)}">{STORE_ICONS[key]}{name}</a>'
+    if key in soon:
+        label = f'{name} · {SOON_LABELS[lang]}'
+        return (f'<span class="btn btn-soon" aria-disabled="true">'
+                f'{STORE_ICONS[key]}{label}</span>')
+    return ''
+
+
+def agent_download(app, lang, keys):
+    """One "Download" button that picks the visitor's OS, with small per-OS links under it.
+
+    Owner's request (2026-11-29): one button, chosen automatically — Mac gets the Mac
+    file, Windows the Windows file — and "Mac · Windows" in small type below for a manual
+    pick. Without JavaScript (or on a phone / unknown OS) the button is the Mac file,
+    the only one that exists so far. A platform with no file yet shows "Coming soon":
+    a Windows visitor sees a disabled button rather than a Mac DMG they cannot use.
+    """
+    soon = app.get('comingSoon', [])
+    urls = {k: app['links'].get(k) or download_link(app, k, lang) for k in keys}
+    soon_txt = SOON_LABELS[lang]
+    default = 'macAgent' if 'macAgent' in keys else keys[0]
+    icon = STORE_ICONS[default]
+
+    def big(key):
+        if urls.get(key):
+            return (f'<a class="btn btn-xl btn-dark" data-agent-btn href="{E(urls[key])}">'
+                    f'{E(CTA_DOWNLOAD[lang])}</a>')
+        return (f'<span class="btn btn-xl btn-soon" data-agent-btn aria-disabled="true">'
+                f'{E(CTA_DOWNLOAD[lang])}<span class="soon-pill">{E(soon_txt)}</span></span>')
+
+    small = []
+    for k in keys:
+        name = E(CTA_DESKTOP_LABELS[k][lang])
+        if urls.get(k):
+            small.append(f'<a href="{E(urls[k])}">{name}</a>')
+        elif k in soon:
+            small.append(f'<span class="cta-alt-soon">{name} ({E(soon_txt)})</span>')
+    data = ''.join(f' data-{k.lower()}="{E(urls[k] or "")}"' for k in keys)
+    labels = ''.join(f' data-{k.lower()}-label="{E(CTA_DESKTOP_LABELS[k][lang])}"' for k in keys)
+    # The script only swaps the button when the visitor is on Windows; Mac and everything
+    # else keep the server-rendered Mac button.
+    script = ('<script>(function(){var b=document.currentScript.parentNode,'
+              'p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent;'
+              'if(!/win/i.test(p))return;var u=b.getAttribute("data-winagent");if(u===null)return;'
+              'var o=b.querySelector("[data-agent-btn]"),n;'
+              f'if(u){{n=document.createElement("a");n.className="btn btn-xl btn-dark";n.href=u;'
+              f'n.textContent={json.dumps(CTA_DOWNLOAD[lang])};}}'
+              'else{n=document.createElement("span");n.className="btn btn-xl btn-soon";n.setAttribute("aria-disabled","true");'
+              f'n.textContent=b.getAttribute("data-winagent-label")+" ";var q=document.createElement("span");'
+              f'q.className="soon-pill";q.textContent={json.dumps(soon_txt)};n.appendChild(q);}}'
+              'n.setAttribute("data-agent-btn","");o.replaceWith(n);})();</script>')
+    return (f'<div class="cta-agent"{data}{labels}>{big(default)}'
+            f'<p class="cta-alt">{" · ".join(small)}</p>{script}</div>')
+
+
 def store_buttons(app, lang='en'):
     """Store buttons for one app.
 
@@ -692,19 +783,31 @@ def store_buttons(app, lang='en'):
     store's icon, so a not-yet-released platform still shows its shape without
     offering a link that goes nowhere. A store that is neither linked nor
     declared coming renders nothing at all.
+
+    An app that also needs a desktop agent (VelozPad) gets two numbered groups —
+    "1 on your phone, 2 on your computer" — because one row mixing store badges and
+    agent downloads did not say that BOTH are needed (owner, 2026-11-29). Apps without
+    an agent render exactly as before.
     """
-    soon = app.get('comingSoon', [])
-    out = []
-    for i, key in enumerate(('play', 'appStore', 'macAgent', 'winAgent')):
-        url = app['links'].get(key) or download_link(app, key, lang)
-        cls = 'btn-primary' if i == 0 else 'btn-secondary'
-        if url:
-            out.append(f'<a class="btn {cls}" href="{E(url)}">{STORE_ICONS[key]}{store_label(key, lang)}</a>')
-        elif key in soon:
-            label = f'{store_label(key, lang)} · {SOON_LABELS[lang]}'
-            out.append(f'<span class="btn btn-soon" aria-disabled="true">'
-                       f'{STORE_ICONS[key]}{label}</span>')
-    return f'<div class="cta">{"".join(out)}</div>'
+    phone = [k for k in ('play', 'appStore')]
+    desktop = [k for k in ('macAgent', 'winAgent')
+               if app['links'].get(k) or download_link(app, k, lang) or k in app.get('comingSoon', [])]
+    if not desktop:
+        out = [_store_button(app, k, lang, i == 0) for i, k in enumerate(phone)]
+        return f'<div class="cta">{"".join(out)}</div>'
+    # Agent first (owner, 2026-11-29): the PC side is set up before the phone pairs with it.
+    groups = []
+    for n, (gid, keys) in enumerate((('desktop', desktop), ('phone', phone)), 1):
+        if gid == 'desktop':
+            inner = agent_download(app, lang, keys)
+        else:
+            btns = ''.join(_store_button(app, k, lang, i == 0) for i, k in enumerate(keys))
+            inner = f'<div class="cta">{btns}</div>' if btns else ''
+        if inner:
+            groups.append(f'<div class="cta-group"><p class="cta-label"><span class="cta-n">{n}</span>'
+                          f'{E(CTA_GROUP_LABELS[gid][lang])}</p>{inner}</div>')
+    arrow = '<span class="cta-arrow" aria-hidden="true">→</span>'
+    return f'<div class="cta-groups">{arrow.join(groups)}</div>'
 
 
 # ── agent downloads ───────────────────────────────────────────────────────────

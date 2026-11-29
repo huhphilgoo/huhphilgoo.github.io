@@ -115,6 +115,23 @@ a.badge:hover{border-color:var(--accent)}
 .btn-secondary{background:var(--sheet);color:var(--ink);border-color:var(--line)}
 .btn-soon{background:transparent;color:var(--muted);border:1px dashed var(--line);cursor:default}
 .btn-soon:hover{transform:none;box-shadow:none}
+.cta-groups{display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:28px;margin-top:30px;text-align:center}
+.cta-arrow{align-self:center;font-size:1.6rem;color:var(--muted);line-height:1;padding-top:18px}
+@media (max-width:760px){.cta-groups{flex-direction:column;align-items:center;gap:14px}.cta-arrow{transform:rotate(90deg);padding-top:0}}
+.cta-group{display:flex;flex-direction:column;align-items:center}
+.cta-groups .cta{margin-top:8px;justify-content:center}
+.cta-agent{display:flex;flex-direction:column;align-items:center;margin-top:8px}
+.cta-agent .btn{min-width:240px;justify-content:center}
+.btn-xl{height:48px;padding:0 30px;font-size:1rem;border-radius:10px}
+.btn-dark{background:var(--ink);color:var(--sheet)}
+.btn-xl.btn-soon{border:1.5px dashed var(--line)}
+.soon-pill{margin-left:4px;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--muted);font-size:.7rem;font-weight:600;letter-spacing:.02em}
+.cta-alt{margin:8px 0 0;font-size:.82rem;color:var(--muted)}
+.cta-alt a{color:var(--ink)}
+.cta-alt-soon{color:var(--muted)}
+.cta-label{margin:0;display:flex;align-items:center;justify-content:center;gap:9px;font-size:.92rem;font-weight:600;color:var(--ink)}
+.cta-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  background:var(--ink);color:var(--sheet);font-family:var(--util);font-size:.72rem;font-weight:700}
 .downloads{padding-top:48px}
 .dl-table{overflow-x:auto;margin-top:14px}
 .dl-table table{border-collapse:collapse;width:100%;font-size:.92rem}
