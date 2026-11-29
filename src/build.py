@@ -253,8 +253,9 @@ a.badge:hover{border-color:var(--accent)}
 .btn-soon{background:transparent;color:var(--muted);border:1px dashed var(--line);cursor:default}
 .btn-soon:hover{transform:none;box-shadow:none}
 .cta-groups{display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:28px;margin-top:30px;text-align:center}
-.cta-arrow{align-self:center;font-size:1.6rem;color:var(--muted);line-height:1;padding-top:18px}
-@media (max-width:760px){.cta-groups{flex-direction:column;align-items:center;gap:14px}.cta-arrow{transform:rotate(90deg);padding-top:0}}
+.cta-arrow{align-self:center;display:grid;place-items:center;width:38px;height:38px;margin-top:26px;border-radius:50%;background:var(--sheet);border:1px solid var(--line);color:var(--ink);box-shadow:0 1px 2px rgba(20,22,26,.06)}
+.cta-arrow svg{width:18px;height:18px}
+@media (max-width:760px){.cta-groups{flex-direction:column;align-items:center;gap:14px}.cta-arrow{transform:rotate(90deg);margin-top:0}}
 .cta-group{display:flex;flex-direction:column;align-items:center}
 .cta-groups .cta{margin-top:8px;justify-content:center}
 .cta-agent{display:flex;flex-direction:column;align-items:center;margin-top:8px}
@@ -806,7 +807,9 @@ def store_buttons(app, lang='en'):
         if inner:
             groups.append(f'<div class="cta-group"><p class="cta-label"><span class="cta-n">{n}</span>'
                           f'{E(CTA_GROUP_LABELS[gid][lang])}</p>{inner}</div>')
-    arrow = '<span class="cta-arrow" aria-hidden="true">→</span>'
+    arrow = ('<span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" '
+             'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+             '<path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></span>')
     return f'<div class="cta-groups">{arrow.join(groups)}</div>'
 
 
