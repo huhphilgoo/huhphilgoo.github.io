@@ -115,6 +115,16 @@ a.badge:hover{border-color:var(--accent)}
 .btn-secondary{background:var(--sheet);color:var(--ink);border-color:var(--line)}
 .btn-soon{background:transparent;color:var(--muted);border:1px dashed var(--line);cursor:default}
 .btn-soon:hover{transform:none;box-shadow:none}
+.downloads h2{font-size:1.25rem;margin:38px 0 12px}
+.dl-req{color:var(--muted);font-size:.92rem;margin-top:10px}
+.dl-steps{padding-left:1.3em;color:var(--ink);line-height:1.8}
+.dl-table{overflow-x:auto}
+.dl-table table{border-collapse:collapse;width:100%;font-size:.92rem}
+.dl-table th,.dl-table td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.dl-table th{font-family:var(--util);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.dl-table td:not(:last-child){white-space:nowrap}
+.dl-table .badge{margin-left:6px}
+code.sha{font-size:.72rem;word-break:break-all;color:var(--muted)}
 .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
 .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .btn svg{width:17px;height:17px;flex:none}

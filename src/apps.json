@@ -3868,6 +3868,20 @@
         "appStore": "VelozPad"
       },
       "links": {},
+      "downloads": {
+        "releaseRepo": "huhphilgoo/huhphilgoo.github.io",
+        "mac": [
+          {
+            "version": "1.0.0",
+            "date": "2026-11-29",
+            "file": "VelozPad-1.0.0.dmg",
+            "bytes": 23479338,
+            "sha256": "ae4fcd0d7a7325a1072a99410313b8db76ba3c03b075bd09cab2f5f498cf8364",
+            "minOS": "12",
+            "published": false
+          }
+        ]
+      },
       "comingSoon": [
         "appStore",
         "play",
