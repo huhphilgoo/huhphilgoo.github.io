@@ -3871,7 +3871,8 @@
       "comingSoon": [
         "appStore",
         "play",
-        "macAgent"
+        "macAgent",
+        "winAgent"
       ],
       "languages": [
         "en",

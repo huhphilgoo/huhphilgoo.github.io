@@ -655,8 +655,15 @@ STORE_ICONS['macAgent'] = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hi
                            '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3h13A1.5 1.5 0 0 1 20 4.5V15a1.5 1.5 '
                            '0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 15V4.5Zm2 .5v9.5h12V5H6ZM2 18.5h20'
                            'l-.6 1.3a1.5 1.5 0 0 1-1.4.9H4a1.5 1.5 0 0 1-1.4-.9L2 18.5Z"/></svg>')
+# The Windows agent, same idea. A plain monitor — not the Windows logo (no brand marks).
+STORE_ICONS['winAgent'] = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+                           '<path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h15A1.5 1.5 0 0 1 21 4.5v10a1.5 1.5 '
+                           '0 0 1-1.5 1.5h-6v2.5H16a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h2.5V16h-6A1.5 1.5 '
+                           '0 0 1 3 14.5v-10ZM5 5v9h14V5H5Z"/></svg>')
 DESKTOP_LABELS = {'macAgent': {'en': 'Mac agent', 'ko': 'Mac 에이전트',
-                               'ja': 'Mac エージェント', 'es': 'Agente para Mac'}}
+                               'ja': 'Mac エージェント', 'es': 'Agente para Mac'},
+                  'winAgent': {'en': 'Windows agent', 'ko': 'Windows 에이전트',
+                               'ja': 'Windows エージェント', 'es': 'Agente para Windows'}}
 
 
 def store_label(key, lang):
@@ -681,7 +688,7 @@ def store_buttons(app, lang='en'):
     """
     soon = app.get('comingSoon', [])
     out = []
-    for i, key in enumerate(('play', 'appStore', 'macAgent')):
+    for i, key in enumerate(('play', 'appStore', 'macAgent', 'winAgent')):
         url = app['links'].get(key)
         cls = 'btn-primary' if i == 0 else 'btn-secondary'
         if url:
@@ -1632,7 +1639,7 @@ def hub_page(lang='en'):
                      f'loading="lazy"></div>')
 
         badges = []
-        for key in ('appStore', 'play', 'macAgent'):
+        for key in ('appStore', 'play', 'macAgent', 'winAgent'):
             url = app['links'].get(key)
             if url:
                 badges.append(f'<a class="badge" href="{E(url)}">{STORE_ICONS[key]}{store_label(key, lang)}</a>')
