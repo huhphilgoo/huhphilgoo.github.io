@@ -710,9 +710,9 @@ def store_buttons(app, lang='en'):
 # ── agent downloads ───────────────────────────────────────────────────────────
 #
 # A desktop agent is not in a store. People get it from the app's landing page: its
-# "Mac agent" button downloads the newest file straight away. /<slug>/downloads/ is
-# only WHERE the files live — not a page anyone is sent to:
-#   /<slug>/downloads/latest/     → the newest file (what the landing button links to)
+# "Mac agent" button IS the newest file's link, so a click only downloads. The
+# /<slug>/downloads/ paths are only WHERE the files live — no page anyone is sent to:
+#   /<slug>/downloads/latest/     → the newest file (a stable link to share)
 #   /<slug>/downloads/<version>/  → that version's file
 #   /<slug>/downloads/            → a bare list of every version, so old ones stay reachable
 # The files themselves are GitHub Release assets of `releaseRepo` (tag
@@ -747,15 +747,18 @@ def download_url(app, platform, v):
 
 
 def download_link(app, key, lang, prefix=None):
-    """Store-button link for a desktop agent: the newest file, once a version is out.
-    `prefix` reaches the app's directory from the calling page; the landing page
-    passes nothing and the path is derived from its language."""
+    """Store-button link for a desktop agent: the newest FILE itself, once a version is out.
+
+    The button points straight at the Release asset, not at downloads/latest/ — a click
+    should just start the download and leave the visitor on the page (owner's request,
+    2026-11-29). GitHub serves assets as attachments, so the browser does not navigate.
+    downloads/latest/ still exists as a stable link to share. `lang`/`prefix` are kept
+    for callers; the URL is absolute either way."""
     platform = DL_PLATFORMS.get(key)
-    if not platform or not published_downloads(app, platform):
+    versions = published_downloads(app, platform) if platform else []
+    if not versions:
         return None
-    if prefix is None:
-        prefix = '' if lang == 'en' else '../'
-    return f'{prefix}downloads/latest/'
+    return download_url(app, platform, versions[0])
 
 
 def redirect_page(app, url):
