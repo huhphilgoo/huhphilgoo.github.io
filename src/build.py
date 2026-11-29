@@ -252,15 +252,12 @@ a.badge:hover{border-color:var(--accent)}
 .btn-secondary{background:var(--sheet);color:var(--ink);border-color:var(--line)}
 .btn-soon{background:transparent;color:var(--muted);border:1px dashed var(--line);cursor:default}
 .btn-soon:hover{transform:none;box-shadow:none}
-.downloads h2{font-size:1.25rem;margin:38px 0 12px}
-.dl-req{color:var(--muted);font-size:.92rem;margin-top:10px}
-.dl-steps{padding-left:1.3em;color:var(--ink);line-height:1.8}
-.dl-table{overflow-x:auto}
+.downloads{padding-top:48px}
+.dl-table{overflow-x:auto;margin-top:14px}
 .dl-table table{border-collapse:collapse;width:100%;font-size:.92rem}
 .dl-table th,.dl-table td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .dl-table th{font-family:var(--util);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .dl-table td:not(:last-child){white-space:nowrap}
-.dl-table .badge{margin-left:6px}
 code.sha{font-size:.72rem;word-break:break-all;color:var(--muted)}
 .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
 .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -710,62 +707,30 @@ def store_buttons(app, lang='en'):
     return f'<div class="cta">{"".join(out)}</div>'
 
 
-# ── downloads page ────────────────────────────────────────────────────────────
+# ── agent downloads ───────────────────────────────────────────────────────────
 #
-# A desktop agent is not in a store, so the site hosts its download page:
-# /<slug>/downloads/ (plus /ko/ /ja/ /es/) lists every version, newest first, and
-# /<slug>/downloads/latest/ forwards straight to the newest file. The FILES are not in
-# this repository — every version is a GitHub Release asset of `releaseRepo`, tagged
-# `<slug>-<platform>-<version>` — so the repo does not grow by a DMG per release, and
-# old versions stay downloadable forever.
+# A desktop agent is not in a store. People get it from the app's landing page: its
+# "Mac agent" button downloads the newest file straight away. /<slug>/downloads/ is
+# only WHERE the files live — not a page anyone is sent to:
+#   /<slug>/downloads/latest/     → the newest file (what the landing button links to)
+#   /<slug>/downloads/<version>/  → that version's file
+#   /<slug>/downloads/            → a bare list of every version, so old ones stay reachable
+# The files themselves are GitHub Release assets of `releaseRepo` (tag
+# `<slug>-<platform>-<version>`), so this repository does not grow by a DMG per release.
+# GitHub Pages cannot send an HTTP redirect; each forwarding page is a meta refresh
+# with a visible link as the fallback.
 #
-# A version is only shown once its asset is uploaded: set "published": true AFTER the
-# Release exists. With no published version the pages are not generated at all and
-# the store button stays "Coming soon" — a link that 404s is worse than no link.
+# A version is only used once its asset is uploaded: set "published": true AFTER the
+# Release exists. With none published nothing is generated and the button stays
+# "Coming soon" — a link that 404s is worse than no link.
 
 DL_PLATFORMS = {'macAgent': 'mac', 'winAgent': 'windows'}
 
-DL_TEXT = {
-    'en': {'eyebrow': 'Download', 'title': '{name} agent for Mac',
-           'lede': 'The {name} app on your phone needs this agent on the Mac it drives. '
-                   'It is signed with a Developer ID and notarized by Apple.',
-           'button': 'Download for macOS', 'req': 'macOS {min} or later · Apple silicon and Intel',
-           'steps_h': 'Install', 'steps': ['Open the downloaded DMG.',
-                                           'Drag {name} into the Applications folder.',
-                                           'Open {name} and follow its steps to allow it to control the Mac.'],
-           'versions_h': 'All versions', 'version': 'Version', 'date': 'Date',
-           'size': 'Size', 'sha': 'SHA-256', 'latest': 'Latest',
-           'redirect': 'Your download should start. If it does not, use this link:'},
-    'ko': {'eyebrow': '다운로드', 'title': '{name} Mac 에이전트',
-           'lede': '폰의 {name} 앱이 맥을 조작하려면 그 맥에 이 에이전트가 있어야 합니다. '
-                   'Developer ID로 서명하고 Apple 공증을 받은 앱입니다.',
-           'button': 'macOS용 다운로드', 'req': 'macOS {min} 이상 · Apple 실리콘·Intel',
-           'steps_h': '설치', 'steps': ['내려받은 DMG를 엽니다.',
-                                       '{name}를 응용 프로그램 폴더로 끌어 놓습니다.',
-                                       '{name}를 열고 안내에 따라 맥을 제어하도록 허용합니다.'],
-           'versions_h': '모든 버전', 'version': '버전', 'date': '날짜',
-           'size': '크기', 'sha': 'SHA-256', 'latest': '최신',
-           'redirect': '곧 다운로드가 시작됩니다. 시작되지 않으면 이 링크를 누르세요:'},
-    'ja': {'eyebrow': 'ダウンロード', 'title': '{name} Mac エージェント',
-           'lede': 'スマホの {name} アプリで Mac を操作するには、その Mac にこのエージェントが必要です。'
-                   'Developer ID で署名し、Apple の公証を受けています。',
-           'button': 'macOS 版をダウンロード', 'req': 'macOS {min} 以降 · Apple シリコン・Intel',
-           'steps_h': 'インストール', 'steps': ['ダウンロードした DMG を開きます。',
-                                             '{name} をアプリケーションフォルダにドラッグします。',
-                                             '{name} を開き、案内に従って Mac の制御を許可します。'],
-           'versions_h': 'すべてのバージョン', 'version': 'バージョン', 'date': '日付',
-           'size': 'サイズ', 'sha': 'SHA-256', 'latest': '最新',
-           'redirect': 'まもなくダウンロードが始まります。始まらない場合はこちら:'},
-    'es': {'eyebrow': 'Descarga', 'title': 'Agente de {name} para Mac',
-           'lede': 'La app {name} del teléfono necesita este agente en el Mac que controla. '
-                   'Está firmado con Developer ID y notarizado por Apple.',
-           'button': 'Descargar para macOS', 'req': 'macOS {min} o posterior · Apple silicon e Intel',
-           'steps_h': 'Instalación', 'steps': ['Abre el DMG descargado.',
-                                              'Arrastra {name} a la carpeta Aplicaciones.',
-                                              'Abre {name} y sigue sus pasos para permitirle controlar el Mac.'],
-           'versions_h': 'Todas las versiones', 'version': 'Versión', 'date': 'Fecha',
-           'size': 'Tamaño', 'sha': 'SHA-256', 'latest': 'Última',
-           'redirect': 'La descarga debería empezar. Si no empieza, usa este enlace:'},
+DL_REDIRECT = {
+    'en': 'Your download should start. If it does not, use this link:',
+    'ko': '곧 다운로드가 시작됩니다. 시작되지 않으면 이 링크를 누르세요:',
+    'ja': 'まもなくダウンロードが始まります。始まらない場合はこちら:',
+    'es': 'La descarga debería empezar. Si no empieza, usa este enlace:',
 }
 
 
@@ -781,81 +746,47 @@ def download_url(app, platform, v):
             f'{app["slug"]}-{platform}-{v["version"]}/{v["file"]}')
 
 
-def download_link(app, key, lang, prefix=''):
-    """Store-button link for a desktop agent: its downloads page, once a version is out.
-    `prefix` reaches the app's directory from the calling page; the landing page passes
-    nothing because it builds its own relative path below."""
+def download_link(app, key, lang, prefix=None):
+    """Store-button link for a desktop agent: the newest file, once a version is out.
+    `prefix` reaches the app's directory from the calling page; the landing page
+    passes nothing and the path is derived from its language."""
     platform = DL_PLATFORMS.get(key)
     if not platform or not published_downloads(app, platform):
         return None
-    if not prefix:
+    if prefix is None:
         prefix = '' if lang == 'en' else '../'
-    return f'{prefix}downloads/{lang_dir(lang)}'
+    return f'{prefix}downloads/latest/'
 
 
-def downloads_page(app, lang):
-    T = DL_TEXT[lang]
-    name = app['name']
-    versions = published_downloads(app, 'mac')
-    latest = versions[0]
-    depth = 2 if lang == 'en' else 3
-    hrefs = rel_hrefs(app, lang)          # same en-at-root, others-one-deeper layout
-    base, slug = SITE['baseUrl'], app['slug']
-    alternates = ''.join(
-        f'\n<link rel="alternate" hreflang="{c}" href="{base}/{slug}/downloads/{lang_dir(c)}">'
-        for c in langs_of(app))
-
-    def mb(n):
-        return f'{n / 1_000_000:.1f} MB'
-
-    steps = ''.join(f'<li>{E(x.format(name=name))}</li>' for x in T['steps'])
-    rows = []
-    for i, v in enumerate(versions):
-        tag = f' <span class="badge">{E(T["latest"])}</span>' if i == 0 else ''
-        rows.append(f'<tr><td><a href="{E(download_url(app, "mac", v))}">{E(v["version"])}</a>{tag}</td>'
-                    f'<td>{E(v["date"])}</td><td>{mb(v["bytes"])}</td>'
-                    f'<td><code class="sha">{E(v["sha256"])}</code></td></tr>')
-    win = ''
-    if 'winAgent' in app.get('comingSoon', []):
-        win = (f'<span class="btn btn-soon" aria-disabled="true">{STORE_ICONS["winAgent"]}'
-               f'{store_label("winAgent", lang)} · {SOON_LABELS[lang]}</span>')
-    landing = '../' * (depth - 1) + ('' if lang == 'en' else lang_dir(lang))
-
-    body = f"""<div class="wrap narrow">
-{masthead(depth, f'<a href="{E(landing)}">{E(name)}</a>', langnav(lang, hrefs))}
-<section class="downloads">
-  <p class="eyebrow">{E(T['eyebrow'])}</p>
-  <h1>{E(T['title'].format(name=name))}</h1>
-  <p class="lede" style="margin-top:14px">{E(T['lede'].format(name=name))}</p>
-  <div class="cta">
-    <a class="btn btn-primary" href="{E(download_url(app, 'mac', latest))}">{STORE_ICONS['macAgent']}{E(T['button'])} · {E(latest['version'])} · {mb(latest['bytes'])}</a>
-    {win}
-  </div>
-  <p class="dl-req">{E(T['req'].format(min=latest.get('minOS', '12')))}</p>
-  <h2>{E(T['steps_h'])}</h2>
-  <ol class="dl-steps">{steps}</ol>
-  <h2>{E(T['versions_h'])}</h2>
-  <div class="dl-table"><table>
-    <thead><tr><th>{E(T['version'])}</th><th>{E(T['date'])}</th><th>{E(T['size'])}</th><th>{E(T['sha'])}</th></tr></thead>
-    <tbody>{''.join(rows)}</tbody>
-  </table></div>
-</section>
-{footer(depth, app, lang)}
-</div>"""
-    return page(T['title'].format(name=name), body, depth, app.get('icon', '⬇️'),
-                T['lede'].format(name=name), lang=lang, head_extra=alternates)
-
-
-def latest_redirect_page(app):
-    """/<slug>/downloads/latest/ — forwards to the newest file. GitHub Pages cannot send
-    an HTTP redirect, so this is a meta refresh with a visible link as the fallback."""
-    url = download_url(app, 'mac', published_downloads(app, 'mac')[0])
-    lines = ''.join(f'<p>{E(DL_TEXT[c]["redirect"])} <a href="{E(url)}">{E(url.rsplit("/", 1)[1])}</a></p>'
+def redirect_page(app, url):
+    lines = ''.join(f'<p>{E(DL_REDIRECT[c])} <a href="{E(url)}">{E(url.rsplit("/", 1)[1])}</a></p>'
                     for c in ('en', 'ko', 'ja', 'es'))
     return page(app['name'], f'<div class="wrap narrow"><section class="downloads">{lines}</section></div>',
                 3, app.get('icon', '⬇️'), lang='en',
                 head_extra=f'\n<meta http-equiv="refresh" content="0; url={E(url)}">'
                            f'\n<meta name="robots" content="noindex">')
+
+
+def downloads_index(app):
+    """/<slug>/downloads/ — every published file, newest first. No prose, no buttons."""
+    def mb(n):
+        return f'{n / 1_000_000:.1f} MB'
+    rows = ''.join(
+        f'<tr><td><a href="{E(v["version"])}/">{E(v["file"])}</a></td><td>{E(v["date"])}</td>'
+        f'<td>{mb(v["bytes"])}</td><td>macOS {E(v.get("minOS", "12"))}+</td>'
+        f'<td><code class="sha">{E(v["sha256"])}</code></td></tr>'
+        for v in published_downloads(app, 'mac'))
+    body = f"""<div class="wrap narrow">
+<section class="downloads">
+  <p class="eyebrow"><a href="../">{E(app['name'])}</a> / downloads</p>
+  <div class="dl-table"><table>
+    <thead><tr><th>File</th><th>Date</th><th>Size</th><th>Requires</th><th>SHA-256</th></tr></thead>
+    <tbody>{rows}</tbody>
+  </table></div>
+</section>
+</div>"""
+    return page(f'{app["name"]} downloads', body, 2, app.get('icon', '⬇️'), lang='en',
+                head_extra='\n<meta name="robots" content="noindex">')
 
 
 # ── privacy page ──────────────────────────────────────────────────────────────
@@ -1870,15 +1801,16 @@ def main():
                 (target / 'index.html').write_text(landing_page(app, lang), encoding='utf-8')
                 print(f'{app["slug"]}/{"" if lang == "en" else lang + "/"}index.html')
         if published_downloads(app, 'mac'):
-            for lang in langs_of(app):
-                target = d / 'downloads' if lang == 'en' else d / 'downloads' / lang
-                target.mkdir(parents=True, exist_ok=True)
-                (target / 'index.html').write_text(downloads_page(app, lang), encoding='utf-8')
-                print(f'{app["slug"]}/downloads/{lang_dir(lang)}index.html')
-            target = d / 'downloads' / 'latest'
-            target.mkdir(parents=True, exist_ok=True)
-            (target / 'index.html').write_text(latest_redirect_page(app), encoding='utf-8')
-            print(f'{app["slug"]}/downloads/latest/index.html')
+            versions = published_downloads(app, 'mac')
+            dl = d / 'downloads'
+            dl.mkdir(parents=True, exist_ok=True)
+            (dl / 'index.html').write_text(downloads_index(app), encoding='utf-8')
+            print(f'{app["slug"]}/downloads/index.html')
+            for name, v in [('latest', versions[0])] + [(v['version'], v) for v in versions]:
+                (dl / name).mkdir(exist_ok=True)
+                (dl / name / 'index.html').write_text(
+                    redirect_page(app, download_url(app, 'mac', v)), encoding='utf-8')
+                print(f'{app["slug"]}/downloads/{name}/index.html')
 
     (ROOT / '.nojekyll').touch()
 
