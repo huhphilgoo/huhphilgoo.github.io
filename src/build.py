@@ -234,6 +234,8 @@ a.badge:hover{border-color:var(--accent)}
 /* landing */
 .hero{padding-top:52px}
 .hero h1{margin-bottom:22px}
+.hero-center{text-align:center}
+.hero-center .lede{margin-left:auto;margin-right:auto}
 .markword{position:relative;display:inline-block;white-space:nowrap}
 /* The stroke spans the whole word. Its box keeps the drawing's 340:24 shape until
    it reaches the old .34em cap; past that (a long word) it only stretches sideways.
@@ -253,12 +255,25 @@ a.badge:hover{border-color:var(--accent)}
 .btn-soon{background:transparent;color:var(--muted);border:1px dashed var(--line);cursor:default}
 .btn-soon:hover{transform:none;box-shadow:none}
 .cta-groups{display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:28px;margin-top:30px;text-align:center}
+.cta-card{margin-top:30px;padding:30px 32px 32px;text-align:center}
+.cta-card h2{margin:6px 0 24px}
+.cta-card .cta-groups{margin-top:0}
 .cta-arrow{align-self:center;display:grid;place-items:center;width:38px;height:38px;margin-top:26px;border-radius:50%;background:var(--sheet);border:1px solid var(--line);color:var(--ink);box-shadow:0 1px 2px rgba(20,22,26,.06)}
 .cta-arrow svg{width:18px;height:18px}
 @media (max-width:760px){.cta-groups{flex-direction:column;align-items:center;gap:14px}.cta-arrow{transform:rotate(90deg);margin-top:0}}
 .cta-group{display:flex;flex-direction:column;align-items:center}
 .cta-groups .cta{margin-top:8px;justify-content:center}
 .cta-agent{display:flex;flex-direction:column;align-items:center;margin-top:8px}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:10px 22px;margin-top:30px}
+.hero-cta .cta-agent{margin-top:0}
+.howto{line-height:48px;font-weight:600;color:var(--ink);text-decoration:none}
+.howto:hover{text-decoration:underline}
+.setup .step{margin:0 0 8px;font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--accent)}
+.setup .card h3{margin-bottom:0;font-size:1.3rem}
+.setup .desc{color:var(--muted);font-size:.95rem;margin:8px 0 22px}
+.setup .cta-agent{align-items:flex-start}
+.setup .cta{margin-top:0}
+.setup .card{display:flex;flex-direction:column}
 .cta-agent .btn{min-width:240px;justify-content:center}
 .btn-xl{height:48px;padding:0 30px;font-size:1rem;border-radius:10px}
 .btn-dark{background:var(--ink);color:var(--sheet)}
@@ -693,6 +708,12 @@ DESKTOP_LABELS = {'macAgent': {'en': 'Mac agent', 'ko': 'Mac 에이전트',
 
 def store_label(key, lang):
     return DESKTOP_LABELS[key][lang] if key in DESKTOP_LABELS else STORE_LABELS[key]
+def soon_label(app, lang):
+    """An app may word "coming soon" its own way per language (`soonLabels`) —
+    VelozPad says 출시 예정, 2026-11-29. Others use SOON_LABELS."""
+    return (app.get('soonLabels') or {}).get(lang) or SOON_LABELS[lang]
+
+
 SOON_LABELS = {'en': 'Coming soon', 'ko': '곧 출시', 'ja': '近日公開',
                'es': 'Próximamente'}
 
@@ -709,6 +730,17 @@ CTA_GROUP_LABELS = {
     'phone': {'en': 'Install the app (phone)', 'ko': 'App 설치(휴대폰)',
               'ja': 'アプリをインストール(スマホ)', 'es': 'Instala la app (teléfono)'},
 }
+CTA_HOWTO = {'en': 'How to set up', 'ko': '설치 방법 보기', 'ja': 'セットアップ方法', 'es': 'Cómo instalarlo'}
+SETUP_CARDS = {
+    'en': (('1 · PC', 'The agent', 'Runs the buttons you press on your phone, on this computer. Free.'),
+           ('2 · Phone', 'The app', 'The pad itself — buttons and a knob that follow the app in front.')),
+    'ko': (('1 · PC', '에이전트', '휴대폰에서 누른 버튼을 이 컴퓨터에서 실행합니다. 무료입니다.'),
+           ('2 · 휴대폰', '앱', '버튼과 노브가 있는 매크로패드입니다. 앞에 나온 앱에 맞춰 바뀝니다.')),
+    'ja': (('1 · PC', 'エージェント', 'スマホで押したボタンを、このパソコンで実行します。無料です。'),
+           ('2 · スマホ', 'アプリ', 'ボタンとノブのあるマクロパッドです。前面のアプリに合わせて切り替わります。')),
+    'es': (('1 · PC', 'El agente', 'Ejecuta en este ordenador los botones que pulsas en el teléfono. Gratis.'),
+           ('2 · Teléfono', 'La app', 'El teclado de macros: botones y una rueda que siguen a la app en primer plano.')),
+}
 CTA_DOWNLOAD = {'en': 'Download Free', 'ko': '무료 다운로드', 'ja': '無料ダウンロード', 'es': 'Descargar gratis'}
 # Inside the "agent (PC)" group the button only needs the platform.
 CTA_DESKTOP_LABELS = {'macAgent': {'en': 'For Mac', 'ko': 'Mac용', 'ja': 'Mac 版', 'es': 'Para Mac'},
@@ -724,7 +756,7 @@ def _store_button(app, key, lang, primary, short=False):
     if url:
         return f'<a class="btn {cls}" href="{E(url)}">{STORE_ICONS[key]}{name}</a>'
     if key in soon:
-        label = f'{name} · {SOON_LABELS[lang]}'
+        label = f'{name} · {soon_label(app, lang)}'
         return (f'<span class="btn btn-soon" aria-disabled="true">'
                 f'{STORE_ICONS[key]}{label}</span>')
     return ''
@@ -741,7 +773,7 @@ def agent_download(app, lang, keys):
     """
     soon = app.get('comingSoon', [])
     urls = {k: app['links'].get(k) or download_link(app, k, lang) for k in keys}
-    soon_txt = SOON_LABELS[lang]
+    soon_txt = soon_label(app, lang)
     default = 'macAgent' if 'macAgent' in keys else keys[0]
     icon = STORE_ICONS[default]
 
@@ -775,6 +807,38 @@ def agent_download(app, lang, keys):
               'n.setAttribute("data-agent-btn","");o.replaceWith(n);})();</script>')
     return (f'<div class="cta-agent"{data}{labels}>{big(default)}'
             f'<p class="cta-alt">{" · ".join(small)}</p>{script}</div>')
+
+
+def has_agent(app):
+    """Does this app ship a desktop agent (linked, coming soon, or with downloads)?"""
+    keys = ('macAgent', 'winAgent')
+    return any(app['links'].get(k) or k in app.get('comingSoon', []) for k in keys) or bool(app.get('downloads'))
+
+
+def hero_cta(app, lang):
+    """Top of an agent app's landing: one "Download Free" (OS-picked) and a quiet
+    link down to the setup cards — no card, no numbers. The two-step explanation lives
+    in the closing section, written like the rest of the page (owner, 2026-11-29: the
+    stepped widget under the image read as bolted on)."""
+    desktop = [k for k in ('macAgent', 'winAgent')
+               if app['links'].get(k) or download_link(app, k, lang) or k in app.get('comingSoon', [])]
+    agent = agent_download(app, lang, desktop)
+    return (f'<div class="hero-cta">{agent}'
+            f'<a class="howto" href="#start">{E(CTA_HOWTO[lang])} <span aria-hidden="true">↓</span></a></div>')
+
+
+def setup_cards(app, lang):
+    """Closing section of an agent app: two cards in the page's own card style —
+    1 the agent on the PC, 2 the app on the phone."""
+    desktop = [k for k in ('macAgent', 'winAgent')
+               if app['links'].get(k) or download_link(app, k, lang) or k in app.get('comingSoon', [])]
+    (l1, t1, d1), (l2, t2, d2) = SETUP_CARDS[lang]
+    phone = ''.join(_store_button(app, k, lang, i == 0) for i, k in enumerate(('play', 'appStore')))
+    return (f'<div class="two setup">'
+            f'<div class="card"><p class="step">{E(l1)}</p><h3>{E(t1)}</h3><p class="desc">{E(d1)}</p>'
+            f'{agent_download(app, lang, desktop)}</div>'
+            f'<div class="card"><p class="step">{E(l2)}</p><h3>{E(t2)}</h3><p class="desc">{E(d2)}</p>'
+            f'<div class="cta">{phone}</div></div></div>')
 
 
 def store_buttons(app, lang='en'):
@@ -1269,6 +1333,56 @@ def privacy_page(app, lang):
 # ── landing page ──────────────────────────────────────────────────────────────
 
 
+# ── per-app theme ─────────────────────────────────────────────────────────────
+#
+# An app may carry its own colours (`theme.light` / `theme.dark` in apps.json — CSS
+# custom properties). They are emitted in the page head with `html:root`, one notch
+# more specific than site.css's `:root`, so they win although site.css loads after.
+# The page's wrapper also gets `themed`, which switches on the rules below — they only
+# read variables, so every themed app looks like itself. Apps without a theme are
+# untouched. (VelozPad first, 2026-11-29: brass like the app, blue like its icon.)
+
+THEMED_CSS = """
+html:root body{overflow-x:clip}
+.themed .eyebrow{color:var(--accent)}
+:lang(ko) .themed .eyebrow,:lang(ja) .themed .eyebrow{letter-spacing:.04em;font-family:inherit;font-size:.8rem;font-weight:600}
+:lang(ko) .themed .caption,:lang(ja) .themed .caption{letter-spacing:.02em;font-family:inherit;font-size:.8rem}
+.themed .markword path{stroke:var(--accent-mark)}
+.themed .langnav a.on{background:var(--ink);color:var(--sheet)}
+.themed .shot,.themed .card,.themed .grid{border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-soft)}
+.themed .shot{padding:10px}
+.themed .shot img{border-radius:calc(var(--radius) - 8px)}
+.themed .grid{background:var(--line-soft);overflow:hidden}
+.themed .btn-dark{background:var(--ink);color:var(--sheet)}
+.themed .btn-soon{border-color:var(--line-strong)}
+.themed .cta-card{background:var(--sheet)}
+.themed .cta-n{background:var(--accent);color:var(--accent-ink)}
+.themed .cta-arrow{background:var(--accent-soft);border-color:transparent;color:var(--accent);box-shadow:none}
+.themed .cta-alt a{color:var(--ink)}
+.themed .cell::before{content:"";display:block;width:28px;height:6px;border-radius:3px;
+  background:var(--k1);margin-bottom:14px}
+.themed .cell:nth-child(3n+2)::before{background:var(--k2)}
+.themed .cell:nth-child(3n)::before{background:var(--k3)}
+.themed .tick{color:var(--k3)}
+.themed .year{color:var(--accent)}
+@media (max-width:480px){.themed .masthead .meta{display:none}}
+"""
+
+
+def theme_head(app):
+    t = app.get('theme')
+    if not t:
+        return ''
+    def decl(d):
+        return ';'.join(f'{k}:{v}' for k, v in d.items())
+    css = f'html:root{{{decl(t["light"])}}}'
+    if t.get('dark'):
+        css += (f'@media (prefers-color-scheme:dark){{html:root:not([data-theme="light"]){{{decl(t["dark"])}}}}}'
+                f'html:root[data-theme="dark"]{{{decl(t["dark"])}}}')
+    return f'\n<style>{css}{THEMED_CSS}</style>'
+
+
 def landing_page(app, lang):
     """Render one locale of an app's landing page.
 
@@ -1363,16 +1477,23 @@ def landing_page(app, lang):
     idea, feat, story, priv, close = (T['idea'], T['features'], T['story'],
                                       T['privacySection'], T['close'])
 
-    body = f"""<div class="wrap">
+    # An app with a desktop agent centres its install steps; its headline follows so the
+    # two line up (VelozPad, owner's call 2026-11-29). Other apps keep the left-aligned hero.
+    hero_cls = 'hero hero-center' if has_agent(app) else 'hero'
+    # Same app: the install steps sit BELOW the product image (owner, 2026-11-29) —
+    # see what it does first, then how to set it up. Others keep buttons above the image.
+    hero_body = (f'{hero_cta(app, lang)}\n  {shot(0)}' if has_agent(app)
+                 else f'{store_buttons(app, lang)}\n  {shot(0)}')
+    wrap_cls = 'wrap themed' if app.get('theme') else 'wrap'
+    body = f"""<div class="{wrap_cls}">
 {masthead(depth, T['meta'], langnav(lang, hrefs))}
 
-<section class="hero">
+<section class="{hero_cls}">
   <h1>{E(head)}
     <span class="markword">{E(mark)}{underline}</span>{E(tail)}.
   </h1>
   <p class="lede">{T['lede']}</p>
-  {store_buttons(app, lang)}
-  {shot(0)}
+  {hero_body}
 </section>
 
 <section>
@@ -1409,10 +1530,10 @@ def landing_page(app, lang):
   <p class="lede" style="margin-top:14px">{privacy_lede}</p>
 </section>
 
-<section>
+<section{' id="start"' if has_agent(app) else ''}>
   <h2>{E(close['title'])}</h2>
   <p class="lede" style="margin-top:12px">{close['lede']}</p>
-  {store_buttons(app, lang)}
+  {setup_cards(app, lang) if has_agent(app) else store_buttons(app, lang)}
   {shot(2)}
 </section>
 
@@ -1422,7 +1543,7 @@ def landing_page(app, lang):
     summary = {'ko': app.get('summaryKo'), 'ja': app.get('summaryJa'),
                'es': app.get('summaryEs')}.get(lang) or app['summary']
     return page(app['name'], body, depth, app.get('icon', '🎨'), summary,
-                lang=lang, head_extra=alternates)
+                lang=lang, head_extra=alternates + theme_head(app))
 
 
 def showcase_page(app, lang):

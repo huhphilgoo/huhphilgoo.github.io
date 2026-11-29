@@ -3882,6 +3882,47 @@
           }
         ]
       },
+      "theme": {
+        "light": {
+          "--ground": "#F6F5F0",
+          "--sheet": "#FFFFFF",
+          "--ink": "#191D24",
+          "--muted": "#5D6470",
+          "--line": "#E4E2DB",
+          "--line-soft": "#EEECE6",
+          "--line-strong": "#D3D0C7",
+          "--accent": "#8A6220",
+          "--accent-ink": "#FFFFFF",
+          "--accent-soft": "#F2E9D8",
+          "--accent-mark": "#D9A441",
+          "--k1": "#3B76E1",
+          "--k2": "#E3A32F",
+          "--k3": "#2E9E6A",
+          "--radius": "18px",
+          "--shadow-soft": "0 1px 2px rgba(25,29,36,.04), 0 12px 30px -16px rgba(25,29,36,.16)"
+        },
+        "dark": {
+          "--ground": "#131519",
+          "--sheet": "#1B1E24",
+          "--ink": "#ECEEF2",
+          "--muted": "#9AA2AF",
+          "--line": "#2C3038",
+          "--line-soft": "#22252B",
+          "--line-strong": "#454B55",
+          "--accent": "#E0AE5C",
+          "--accent-ink": "#14161A",
+          "--accent-soft": "#352B1B",
+          "--accent-mark": "#E0AE5C",
+          "--k1": "#6E9CFF",
+          "--k2": "#E8B14A",
+          "--k3": "#4CC48A",
+          "--radius": "18px",
+          "--shadow-soft": "0 1px 2px rgba(0,0,0,.5), 0 14px 34px -16px rgba(0,0,0,.7)"
+        }
+      },
+      "soonLabels": {
+        "ko": "출시 예정"
+      },
       "comingSoon": [
         "appStore",
         "play",
