@@ -1417,6 +1417,20 @@ def landing_page(app, lang):
                  'C58 6, 96 20, 150 12 C204 4, 246 18, 336 9"/></svg>'
                  if app.get('markHeadline', True) else '')
 
+    # Optional demo video (VelozPad, owner 2026-12-01): one silent clip with burned-in English
+    # subtitles, played inline under the hero. The file also stands alone at its own URL.
+    demo = L.get('demo')
+    if demo:
+        dtitle, dcap = demo[lang]
+        demo_section = (
+            f'<section>\n  <h2>{E(dtitle)}</h2>\n'
+            f'  <figure class="shot"><video src="{E(up + demo["src"])}" poster="{E(up + demo["poster"])}" '
+            f'autoplay muted loop playsinline controls preload="metadata" '
+            f'style="width:100%;display:block;border-radius:8px" aria-label="{E(dtitle)}"></video>'
+            f'<figcaption class="caption">{E(dcap)}</figcaption></figure>\n</section>\n')
+    else:
+        demo_section = ''
+
     def shot(i):
         if i >= len(shots):
             return ''
@@ -1495,7 +1509,7 @@ def landing_page(app, lang):
   <p class="lede">{T['lede']}</p>
   {hero_body}
 </section>
-
+{demo_section}
 <section>
   <p class="eyebrow">{E(idea['eyebrow'])}</p>
   <h2>{E(idea['title'])}</h2>

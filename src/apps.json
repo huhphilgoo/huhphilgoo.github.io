@@ -4239,6 +4239,14 @@
         ]
       },
       "landing": {
+        "demo": {
+          "src": "assets/velozpad-demo.mp4",
+          "poster": "assets/velozpad-demo-poster.jpg",
+          "en": ["See it work", "Phone and Mac, 34 seconds — the phone's buttons press shortcuts on the Mac"],
+          "ko": ["실제로 움직이는 모습", "휴대폰과 맥, 34초 — 휴대폰 버튼이 맥에서 단축키를 누릅니다 (영어 자막)"],
+          "ja": ["動いているところ", "スマホとMac、34秒 — スマホのボタンがMacでショートカットを押します（英語字幕）"],
+          "es": ["Míralo en acción", "Móvil y Mac, 34 segundos: los botones del móvil pulsan atajos en el Mac (subtítulos en inglés)"]
+        },
         "shots": [
           {
             "src": {
