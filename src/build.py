@@ -282,6 +282,7 @@ a.badge:hover{border-color:var(--accent)}
 .cta-alt{margin:8px 0 0;font-size:.82rem;color:var(--muted)}
 .cta-alt a{color:var(--ink)}
 .cta-alt-soon{color:var(--muted)}
+.cta-note{margin:6px 0 0;font-size:.78rem;line-height:1.45;color:var(--muted)}
 .cta-label{margin:0;display:flex;align-items:center;justify-content:center;gap:9px;font-size:.92rem;font-weight:600;color:var(--ink)}
 .cta-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
   background:var(--ink);color:var(--sheet);font-family:var(--util);font-size:.72rem;font-weight:700}
@@ -798,6 +799,7 @@ def agent_download(app, lang, keys):
     script = ('<script>(function(){var b=document.currentScript.parentNode,'
               'p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent;'
               'if(!/win/i.test(p))return;var u=b.getAttribute("data-winagent");if(u===null)return;'
+              'var w=b.querySelector("[data-win-note]");if(w&&u)w.hidden=false;'
               'var o=b.querySelector("[data-agent-btn]"),n;'
               f'if(u){{n=document.createElement("a");n.className="btn btn-xl btn-dark";n.href=u;'
               f'n.textContent={json.dumps(CTA_DOWNLOAD[lang])};}}'
@@ -805,8 +807,11 @@ def agent_download(app, lang, keys):
               f'n.textContent=b.getAttribute("data-winagent-label")+" ";var q=document.createElement("span");'
               f'q.className="soon-pill";q.textContent={json.dumps(soon_txt)};n.appendChild(q);}}'
               'n.setAttribute("data-agent-btn","");o.replaceWith(n);})();</script>')
+    # Hidden until the script sees a Windows visitor; only when a Windows file exists.
+    note = (f'<p class="cta-note" data-win-note hidden>{E(WIN_SMARTSCREEN[lang])}</p>'
+            if urls.get('winAgent') else '')
     return (f'<div class="cta-agent"{data}{labels}>{big(default)}'
-            f'<p class="cta-alt">{" · ".join(small)}</p>{script}</div>')
+            f'<p class="cta-alt">{" · ".join(small)}</p>{note}{script}</div>')
 
 
 def has_agent(app):
@@ -896,6 +901,28 @@ def store_buttons(app, lang='en'):
 
 DL_PLATFORMS = {'macAgent': 'mac', 'winAgent': 'windows'}
 
+# The Windows installer is not code-signed yet, so SmartScreen says "unknown publisher".
+# Shown under the agent button to Windows visitors only (2026-12-02, owner). The
+# quoted names are the ones on the Windows dialog in each language.
+WIN_SMARTSCREEN = {
+    'en': 'If Windows shows “Windows protected your PC”, click More info → Run anyway. '
+          'It appears because the installer is not code-signed yet.',
+    'ko': '“Windows의 PC 보호” 창이 뜨면 ‘추가 정보’ → ‘실행’을 누르세요. '
+          '설치 파일에 아직 코드 서명이 없어 나오는 안내입니다.',
+    'ja': '「WindowsによってPCが保護されました」と表示されたら、「詳細情報」→「実行」を押してください。'
+          'インストーラーにまだコード署名がないために出る表示です。',
+    'es': 'Si Windows muestra «Windows protegió su PC», pulse «Más información» → «Ejecutar de todas formas». '
+          'Aparece porque el instalador aún no tiene firma de código.',
+}
+
+# Where each platform's forwarding pages live under /<slug>/downloads/. The Mac ones
+# were published first at the top level; Windows gets its own folder so the version
+# folders (1.0.0/) never collide.
+DL_DIRS = {'mac': '', 'windows': 'windows/'}
+# Release tag word per platform: velozpad-mac-1.0.0, velozpad-win-1.0.0.
+DL_TAGS = {'mac': 'mac', 'windows': 'win'}
+DL_REQUIRES = {'mac': 'macOS', 'windows': 'Windows'}
+
 DL_REDIRECT = {
     'en': 'Your download should start. If it does not, use this link:',
     'ko': '곧 다운로드가 시작됩니다. 시작되지 않으면 이 링크를 누르세요:',
@@ -913,7 +940,7 @@ def published_downloads(app, platform='mac'):
 def download_url(app, platform, v):
     repo = app['downloads']['releaseRepo']
     return (f'https://github.com/{repo}/releases/download/'
-            f'{app["slug"]}-{platform}-{v["version"]}/{v["file"]}')
+            f'{app["slug"]}-{DL_TAGS.get(platform, platform)}-{v["version"]}/{v["file"]}')
 
 
 def download_link(app, key, lang, prefix=None):
@@ -943,12 +970,12 @@ def redirect_page(app, url):
 def downloads_index(app):
     """/<slug>/downloads/ — every published file, newest first. No prose, no buttons."""
     def mb(n):
-        return f'{n / 1_000_000:.1f} MB'
+        return f'{n / 1_000_000:.1f} MB' if n else '—'
     rows = ''.join(
-        f'<tr><td><a href="{E(v["version"])}/">{E(v["file"])}</a></td><td>{E(v["date"])}</td>'
-        f'<td>{mb(v["bytes"])}</td><td>macOS {E(v.get("minOS", "12"))}+</td>'
-        f'<td><code class="sha">{E(v["sha256"])}</code></td></tr>'
-        for v in published_downloads(app, 'mac'))
+        f'<tr><td><a href="{DL_DIRS[plat]}{E(v["version"])}/">{E(v["file"])}</a></td><td>{E(v["date"])}</td>'
+        f'<td>{mb(v.get("bytes"))}</td><td>{DL_REQUIRES[plat]} {E(v.get("minOS", "12"))}+</td>'
+        f'<td><code class="sha">{E(v.get("sha256") or "—")}</code></td></tr>'
+        for plat in ('mac', 'windows') for v in published_downloads(app, plat))
     body = f"""<div class="wrap narrow">
 <section class="downloads">
   <p class="eyebrow"><a href="../">{E(app['name'])}</a> / downloads</p>
@@ -2044,17 +2071,21 @@ def main():
                 target.mkdir(parents=True, exist_ok=True)
                 (target / 'index.html').write_text(landing_page(app, lang), encoding='utf-8')
                 print(f'{app["slug"]}/{"" if lang == "en" else lang + "/"}index.html')
-        if published_downloads(app, 'mac'):
-            versions = published_downloads(app, 'mac')
+        if any(published_downloads(app, plat) for plat in DL_DIRS):
             dl = d / 'downloads'
             dl.mkdir(parents=True, exist_ok=True)
             (dl / 'index.html').write_text(downloads_index(app), encoding='utf-8')
             print(f'{app["slug"]}/downloads/index.html')
-            for name, v in [('latest', versions[0])] + [(v['version'], v) for v in versions]:
-                (dl / name).mkdir(exist_ok=True)
-                (dl / name / 'index.html').write_text(
-                    redirect_page(app, download_url(app, 'mac', v)), encoding='utf-8')
-                print(f'{app["slug"]}/downloads/{name}/index.html')
+            for plat, sub in DL_DIRS.items():
+                versions = published_downloads(app, plat)
+                if not versions:
+                    continue
+                for name, v in [('latest', versions[0])] + [(v['version'], v) for v in versions]:
+                    target = dl / sub / name
+                    target.mkdir(parents=True, exist_ok=True)
+                    (target / 'index.html').write_text(
+                        redirect_page(app, download_url(app, plat, v)), encoding='utf-8')
+                    print(f'{app["slug"]}/downloads/{sub}{name}/index.html')
 
     (ROOT / '.nojekyll').touch()
 

@@ -3880,6 +3880,18 @@
             "minOS": "12",
             "published": true
           }
+        ],
+        "_windowsNote": "bytes/sha256 are filled from the uploaded VelozPad-Setup-1.0.0.exe before the site is pushed (2026-12-02). Not code-signed yet: SmartScreen shows 'unknown publisher' — the landing explains More info → Run anyway to Windows visitors.",
+        "windows": [
+          {
+            "version": "1.0.0",
+            "date": "2026-12-02",
+            "file": "VelozPad-Setup-1.0.0.exe",
+            "bytes": null,
+            "sha256": null,
+            "minOS": "10",
+            "published": true
+          }
         ]
       },
       "theme": {
@@ -3926,8 +3938,7 @@
       "comingSoon": [
         "appStore",
         "play",
-        "macAgent",
-        "winAgent"
+        "macAgent"
       ],
       "languages": [
         "en",
@@ -4465,7 +4476,7 @@
           "privacyLinkText": "privacy policy",
           "close": {
             "title": "Put the pad next to the keyboard.",
-            "lede": "The app is coming to the App Store and Google Play. The agent it needs on the computer will be a free download from this page — macOS first, Windows in the works."
+            "lede": "The app is coming to the App Store and Google Play. The agent it needs on the computer is a free download from this page, for macOS and Windows."
           }
         },
         "ko": {
@@ -4563,7 +4574,7 @@
           "privacyLinkText": "개인정보처리방침",
           "close": {
             "title": "키보드 옆에 매크로패드를 두세요.",
-            "lede": "앱은 App Store와 Google Play에 곧 나옵니다. 함께 필요한 PC용 에이전트는 이 페이지에서 무료로 받으실 수 있게 됩니다. 지금은 macOS용이고, Windows용은 준비 중입니다."
+            "lede": "앱은 App Store와 Google Play에 곧 나옵니다. 함께 필요한 PC용 에이전트는 이 페이지에서 무료로 받으실 수 있습니다. macOS용과 Windows용이 있습니다."
           }
         },
         "ja": {
@@ -4661,7 +4672,7 @@
           "privacyLinkText": "プライバシーポリシー",
           "close": {
             "title": "キーボードの隣に、マクロパッドを。",
-            "lede": "アプリはまもなくApp StoreとGoogle Playで公開されます。あわせて必要なPC用エージェントは、このページから無料でダウンロードできるようになります。いまはmacOS用で、Windows用は準備中です。"
+            "lede": "アプリはまもなくApp StoreとGoogle Playで公開されます。あわせて必要なPC用エージェントは、このページから無料でダウンロードできます。macOS用とWindows用があります。"
           }
         },
         "es": {
@@ -4760,7 +4771,7 @@
           "privacyLinkText": "política de privacidad",
           "close": {
             "title": "Ponga el panel junto al teclado.",
-            "lede": "La app llegará pronto a App Store y Google Play. El agente que necesita en el ordenador se podrá descargar gratis desde esta página: primero para macOS; la versión para Windows está en preparación."
+            "lede": "La app llegará pronto a App Store y Google Play. El agente que necesita en el ordenador se descarga gratis desde esta página, para macOS y Windows."
           }
         }
       }

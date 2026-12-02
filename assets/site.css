@@ -145,6 +145,7 @@ a.badge:hover{border-color:var(--accent)}
 .cta-alt{margin:8px 0 0;font-size:.82rem;color:var(--muted)}
 .cta-alt a{color:var(--ink)}
 .cta-alt-soon{color:var(--muted)}
+.cta-note{margin:6px 0 0;font-size:.78rem;line-height:1.45;color:var(--muted)}
 .cta-label{margin:0;display:flex;align-items:center;justify-content:center;gap:9px;font-size:.92rem;font-weight:600;color:var(--ink)}
 .cta-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
   background:var(--ink);color:var(--sheet);font-family:var(--util);font-size:.72rem;font-weight:700}
