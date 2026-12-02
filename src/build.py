@@ -273,6 +273,9 @@ a.badge:hover{border-color:var(--accent)}
 .dl-opt .btn{min-width:260px;justify-content:center}
 .dl-opt .cta-note{max-width:46ch;margin-top:8px}
 :lang(ko) .dl-opt .cta-note{word-break:keep-all}
+.dl-all{display:inline-flex;align-items:center;gap:6px;margin-top:2px;font-size:.8rem;color:var(--muted);text-decoration:none}
+.dl-all:hover{color:var(--ink);text-decoration:underline}
+.dl-all svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .howto{line-height:48px;font-weight:600;color:var(--ink);text-decoration:none}
 .howto:hover{text-decoration:underline}
 .setup .step{margin:0 0 8px;font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--accent)}
@@ -847,7 +850,6 @@ def hero_cta(app, lang):
     Windows" and the Windows note up here was too much at the top)."""
     return (f'<div class="hero-cta solo">'
             f'<a class="btn btn-xl btn-dark" href="#start" data-jump>{E(CTA_DOWNLOAD[lang])}</a>'
-            f'<a class="howto" href="#start" data-jump>{E(CTA_HOWTO[lang])} <span aria-hidden="true">↓</span></a>'
             f'{JUMP_SCRIPT}</div>')
 
 
@@ -872,6 +874,11 @@ CTA_PLATFORM_DL = {
 }
 
 
+# Quiet text link under the two buttons to the bare file list (owner, 2026-12-02).
+DL_ALL = {'en': 'All versions & checksums', 'ko': '모든 버전 · SHA-256',
+          'ja': 'すべてのバージョン · SHA-256', 'es': 'Todas las versiones y sumas SHA-256'}
+
+
 def platform_downloads(app, lang):
     """Mac and Windows side by side in the setup card — each its own button, the
     SmartScreen note under Windows (shown to everyone: it belongs to that button)."""
@@ -889,7 +896,11 @@ def platform_downloads(app, lang):
             continue
         note = (f'<p class="cta-note">{E(WIN_SMARTSCREEN[lang])}</p>' if k == 'winAgent' and url else '')
         out.append(f'<div class="dl-opt">{btn}{note}</div>')
-    return f'<div class="dl-pair">{"".join(out)}</div>'
+    has_file = any(app['links'].get(k) or download_link(app, k, lang) for k in ('macAgent', 'winAgent'))
+    more = (f'<a class="dl-all" href="/{app["slug"]}/downloads/">'
+            f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>'
+            f'{E(DL_ALL[lang])} <span aria-hidden="true">→</span></a>' if has_file else '')
+    return f'<div class="dl-pair">{"".join(out)}{more}</div>'
 
 
 def setup_cards(app, lang):
