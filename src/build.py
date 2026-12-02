@@ -266,6 +266,12 @@ a.badge:hover{border-color:var(--accent)}
 .cta-agent{display:flex;flex-direction:column;align-items:center;margin-top:8px}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:10px 22px;margin-top:30px}
 .hero-cta .cta-agent{margin-top:0}
+.hero-cta.solo{flex-direction:column;align-items:center;gap:4px}
+.hero-cta.solo .btn{min-width:240px;justify-content:center}
+.dl-pair{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.dl-opt .btn{min-width:260px;justify-content:center}
+.dl-opt .cta-note{max-width:46ch;margin-top:8px}
+:lang(ko) .dl-opt .cta-note{word-break:keep-all}
 .howto{line-height:48px;font-weight:600;color:var(--ink);text-decoration:none}
 .howto:hover{text-decoration:underline}
 .setup .step{margin:0 0 8px;font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--accent)}
@@ -834,28 +840,65 @@ def has_agent(app):
 
 
 def hero_cta(app, lang):
-    """Top of an agent app's landing: one "Download Free" (OS-picked) and a quiet
-    link down to the setup cards — no card, no numbers. The two-step explanation lives
-    in the closing section, written like the rest of the page (owner, 2026-11-29: the
-    stepped widget under the image read as bolted on)."""
-    desktop = [k for k in ('macAgent', 'winAgent')
-               if app['links'].get(k) or download_link(app, k, lang) or k in app.get('comingSoon', [])]
-    agent = agent_download(app, lang, desktop, note_inside=False)
-    note = win_note(lang) if (app['links'].get('winAgent') or download_link(app, 'winAgent', lang)) else ''
-    return (f'<div class="hero-cta">{agent}'
-            f'<a class="howto" href="#start">{E(CTA_HOWTO[lang])} <span aria-hidden="true">↓</span></a>{note}</div>')
+    """Top of an agent app's landing: one "Download Free" in the middle and "How to set
+    up" under it. Both glide down to the setup cards, where Mac and Windows each have
+    their own button (owner, 2026-12-02: the OS-picked button with "For Mac · For
+    Windows" and the Windows note up here was too much at the top)."""
+    return (f'<div class="hero-cta solo">'
+            f'<a class="btn btn-xl btn-dark" href="#start" data-jump>{E(CTA_DOWNLOAD[lang])}</a>'
+            f'<a class="howto" href="#start" data-jump>{E(CTA_HOWTO[lang])} <span aria-hidden="true">↓</span></a>'
+            f'{JUMP_SCRIPT}</div>')
+
+
+# Quick, smooth glide to #start (≈0.4 s; the browser's own smooth scroll is slow on a
+# long page). Instant when the visitor asks for reduced motion. Without JavaScript
+# the links are plain #start anchors.
+JUMP_SCRIPT = ('<script>(function(){var t=document.getElementById("start");'
+               'var still=matchMedia("(prefers-reduced-motion: reduce)").matches;'
+               'document.querySelectorAll("[data-jump]").forEach(function(a){a.addEventListener("click",function(e){'
+               't=t||document.getElementById("start");if(!t)return;e.preventDefault();'
+               'var y0=scrollY,y1=Math.max(0,t.getBoundingClientRect().top+scrollY-16),d=still?0:420,s=performance.now();'
+               'function f(n){var k=d?Math.min(1,(n-s)/d):1,q=1-Math.pow(1-k,3);scrollTo(0,y0+(y1-y0)*q);'
+               'if(k<1)requestAnimationFrame(f);else history.replaceState(null,"","#start");}'
+               'requestAnimationFrame(f);});});})();</script>')
+
+# The PC card's two buttons. A Windows note sits right under the Windows one.
+CTA_PLATFORM_DL = {
+    'macAgent': {'en': 'Download for Mac', 'ko': 'Mac용 다운로드', 'ja': 'Mac 版をダウンロード',
+                 'es': 'Descargar para Mac'},
+    'winAgent': {'en': 'Download for Windows', 'ko': 'Windows용 다운로드', 'ja': 'Windows 版をダウンロード',
+                 'es': 'Descargar para Windows'},
+}
+
+
+def platform_downloads(app, lang):
+    """Mac and Windows side by side in the setup card — each its own button, the
+    SmartScreen note under Windows (shown to everyone: it belongs to that button)."""
+    soon = app.get('comingSoon', [])
+    soon_txt = soon_label(app, lang)
+    out = []
+    for k in ('macAgent', 'winAgent'):
+        url = app['links'].get(k) or download_link(app, k, lang)
+        if url:
+            btn = (f'<a class="btn btn-xl btn-dark" href="{E(url)}">{E(CTA_PLATFORM_DL[k][lang])}</a>')
+        elif k in soon:
+            btn = (f'<span class="btn btn-xl btn-soon" aria-disabled="true">{E(CTA_PLATFORM_DL[k][lang])}'
+                   f'<span class="soon-pill">{E(soon_txt)}</span></span>')
+        else:
+            continue
+        note = (f'<p class="cta-note">{E(WIN_SMARTSCREEN[lang])}</p>' if k == 'winAgent' and url else '')
+        out.append(f'<div class="dl-opt">{btn}{note}</div>')
+    return f'<div class="dl-pair">{"".join(out)}</div>'
 
 
 def setup_cards(app, lang):
     """Closing section of an agent app: two cards in the page's own card style —
     1 the agent on the PC, 2 the app on the phone."""
-    desktop = [k for k in ('macAgent', 'winAgent')
-               if app['links'].get(k) or download_link(app, k, lang) or k in app.get('comingSoon', [])]
     (l1, t1, d1), (l2, t2, d2) = SETUP_CARDS[lang]
     phone = ''.join(_store_button(app, k, lang, i == 0) for i, k in enumerate(('play', 'appStore')))
     return (f'<div class="two setup">'
             f'<div class="card"><p class="step">{E(l1)}</p><h3>{E(t1)}</h3><p class="desc">{E(d1)}</p>'
-            f'{agent_download(app, lang, desktop)}</div>'
+            f'{platform_downloads(app, lang)}</div>'
             f'<div class="card"><p class="step">{E(l2)}</p><h3>{E(t2)}</h3><p class="desc">{E(d2)}</p>'
             f'<div class="cta">{phone}</div></div></div>')
 
