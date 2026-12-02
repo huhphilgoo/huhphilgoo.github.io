@@ -271,7 +271,7 @@ a.badge:hover{border-color:var(--accent)}
 .hero-cta.solo .btn{min-width:min(340px,100%);max-width:100%;height:64px;padding:0 44px;font-size:1.25rem;font-weight:700;border-radius:14px;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.14)}
 .dl-pair{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .dl-opt .btn{min-width:260px;justify-content:center}
-.dl-opt .cta-note{max-width:46ch;margin-top:8px}
+.dl-opt .cta-note{margin-top:8px}
 :lang(ko) .dl-opt .cta-note{word-break:keep-all}
 .dl-all{display:inline-flex;align-items:center;gap:6px;margin-top:2px;font-size:.8rem;color:var(--muted);text-decoration:none}
 .dl-all:hover{color:var(--ink);text-decoration:underline}
@@ -834,7 +834,7 @@ def agent_download(app, lang, keys, note_inside=True):
 
 
 def win_note(lang):
-    return f'<p class="cta-note win-only" data-win-note>{E(WIN_SMARTSCREEN[lang])}</p>'
+    return f'<p class="cta-note win-only" data-win-note>{E(WIN_SMARTSCREEN[lang].replace(chr(10), " "))}</p>'
 
 
 def has_agent(app):
@@ -894,7 +894,7 @@ def platform_downloads(app, lang):
                    f'<span class="soon-pill">{E(soon_txt)}</span></span>')
         else:
             continue
-        note = (f'<p class="cta-note">{E(WIN_SMARTSCREEN[lang])}</p>' if k == 'winAgent' and url else '')
+        note = (f'<p class="cta-note">{E(WIN_SMARTSCREEN[lang]).replace(chr(10), "<br>")}</p>' if k == 'winAgent' and url else '')
         out.append(f'<div class="dl-opt">{btn}{note}</div>')
     has_file = any(app['links'].get(k) or download_link(app, k, lang) for k in ('macAgent', 'winAgent'))
     more = (f'<a class="dl-all" href="/{app["slug"]}/downloads/">'
@@ -974,13 +974,13 @@ DL_PLATFORMS = {'macAgent': 'mac', 'winAgent': 'windows'}
 # Shown under the agent button to Windows visitors only (2026-12-02, owner). The
 # quoted names are the ones on the Windows dialog in each language.
 WIN_SMARTSCREEN = {
-    'en': 'If Windows shows “Windows protected your PC”, click More info → Run anyway. '
+    'en': 'If Windows shows “Windows protected your PC”, click More info → Run anyway.\n'
           'It appears because the installer is not code-signed yet.',
-    'ko': '“Windows의 PC 보호” 창이 뜨면 ‘추가 정보’ → ‘실행’을 누르세요. '
+    'ko': '“Windows의 PC 보호” 창이 뜨면 ‘추가 정보’ → ‘실행’을 누르세요.\n'
           '설치 파일에 아직 코드 서명이 없어 나오는 안내입니다.',
-    'ja': '「WindowsによってPCが保護されました」と表示されたら、「詳細情報」→「実行」を押してください。'
+    'ja': '「WindowsによってPCが保護されました」と表示されたら、「詳細情報」→「実行」を押してください。\n'
           'インストーラーにまだコード署名がないために出る表示です。',
-    'es': 'Si Windows muestra «Windows protegió su PC», pulse «Más información» → «Ejecutar de todas formas». '
+    'es': 'Si Windows muestra «Windows protegió su PC», pulse «Más información» → «Ejecutar de todas formas».\n'
           'Aparece porque el instalador aún no tiene firma de código.',
 }
 
