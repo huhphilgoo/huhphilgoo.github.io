@@ -292,17 +292,14 @@ a.badge:hover{border-color:var(--accent)}
   background:var(--ink);color:var(--sheet);font-family:var(--util);font-size:.72rem;font-weight:700}
 .downloads{padding-top:48px}
 code.sha{font-size:.72rem;word-break:break-all;color:var(--muted)}
-.dl-group{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--sheet);overflow:hidden}
-.dl-group h2{display:flex;align-items:center;gap:9px;margin:0;padding:12px 16px;font-size:1.05rem;
-  border-bottom:1px solid var(--line)}
-.dl-group h2 svg{width:20px;height:20px;flex:none;color:var(--muted)}
-.dl-group ul{list-style:none;margin:0;padding:0}
-.dl-file{padding:12px 16px;border-top:1px solid var(--line)}
-.dl-file:first-child{border-top:0}
-.dl-name{font-weight:600;word-break:break-word}
-.dl-meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin:4px 0 0;font-size:.85rem;color:var(--muted)}
-.dl-sha{margin:6px 0 0;line-height:1.35}
-.dl-sha span{display:block;font-family:var(--util);font-size:.64rem;letter-spacing:.12em;color:var(--muted)}
+.dl-h{display:flex;align-items:center;gap:9px;margin:28px 0 0;font-size:1.1rem}
+.dl-h svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.dl-table{overflow-x:auto;margin-top:10px}
+.dl-table table{border-collapse:collapse;width:100%;min-width:640px;table-layout:fixed;font-size:.92rem}
+.dl-table th:nth-child(1){width:33%}.dl-table th:nth-child(2){width:14%}.dl-table th:nth-child(3){width:11%}.dl-table th:nth-child(4){width:15%}.dl-table th:nth-child(5){width:27%}
+.dl-table th,.dl-table td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.dl-table th{font-family:var(--util);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.dl-table td:not(:last-child){white-space:nowrap}
 .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
 .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .btn svg{width:17px;height:17px;flex:none}
@@ -988,28 +985,29 @@ def downloads_index(app):
     """/<slug>/downloads/ — every published file, newest first. No prose, no buttons."""
     def mb(n):
         return f'{n / 1_000_000:.1f} MB' if n else '—'
-    # One block per platform (owner, 2026-12-02: a single table mixing .dmg and .exe
-    # was hard to read). Each file is a small stack — name, then date · size · requires,
-    # then the SHA-256 on its own line so it can wrap on a phone.
+    # One table per platform, newest first (owner, 2026-12-02: one table mixing .dmg and
+    # .exe was hard to read; cards looked messy once files pile up). On a phone the
+    # table scrolls sideways inside its box and the SHA-256 wraps.
     icons = {
         'mac': '<path d="M4 6h16v10H4z"/><path d="M2 19h20"/>',
         'windows': '<path d="M3 4h18v12H3z"/><path d="M8 20h8M12 16v4"/>',
     }
     groups = []
     for plat, title in (('mac', 'Mac'), ('windows', 'Windows')):
-        files = published_downloads(app, plat)
+        files = sorted(published_downloads(app, plat), key=lambda v: v.get('date', ''), reverse=True)
         if not files:
             continue
-        items = ''.join(
-            f'<li class="dl-file"><a class="dl-name" href="{DL_DIRS[plat]}{E(v["version"])}/">{E(v["file"])}</a>'
-            f'<p class="dl-meta"><span>{E(v["date"])}</span><span>{mb(v.get("bytes"))}</span>'
-            f'<span>{DL_REQUIRES[plat]} {E(v.get("minOS", "12"))}+</span></p>'
-            f'<p class="dl-sha"><span>SHA-256</span><code class="sha">{E(v.get("sha256") or "—")}</code></p></li>'
+        rows = ''.join(
+            f'<tr><td><a href="{DL_DIRS[plat]}{E(v["version"])}/">{E(v["file"])}</a></td><td>{E(v["date"])}</td>'
+            f'<td>{mb(v.get("bytes"))}</td><td>{DL_REQUIRES[plat]} {E(v.get("minOS", "12"))}+</td>'
+            f'<td><code class="sha">{E(v.get("sha256") or "—")}</code></td></tr>'
             for v in files)
         groups.append(
-            f'<div class="dl-group"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'<h2 class="dl-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
             f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icons[plat]}</svg>'
-            f'{title}</h2><ul>{items}</ul></div>')
+            f'{title}</h2><div class="dl-table"><table>'
+            f'<thead><tr><th>File</th><th>Date</th><th>Size</th><th>Requires</th><th>SHA-256</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>')
     body = f"""<div class="wrap narrow">
 <section class="downloads">
   <p class="eyebrow"><a href="../">{E(app['name'])}</a> / downloads</p>
