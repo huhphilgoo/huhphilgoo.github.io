@@ -3908,7 +3908,7 @@
         },
         "light": {
           "--display": "ui-rounded,\"SF Pro Rounded\",\"Hiragino Maru Gothic ProN\",\"Apple SD Gothic Neo\",\"M PLUS Rounded 1c\",\"나눔스퀘어라운드\",system-ui,sans-serif",
-          "--body": "system-ui,-apple-system,\"Helvetica Neue\",\"Apple SD Gothic Neo\",\"Hiragino Kaku Gothic ProN\",\"Pretendard Variable\",\"Noto Sans JP\",sans-serif",
+          "--body": "-apple-system,BlinkMacSystemFont,\"Helvetica Neue\",\"Apple SD Gothic Neo\",\"Hiragino Kaku Gothic ProN\",\"Pretendard Variable\",\"Noto Sans JP\",system-ui,sans-serif",
           "--ground": "#F6F5F0",
           "--sheet": "#FFFFFF",
           "--ink": "#191D24",
