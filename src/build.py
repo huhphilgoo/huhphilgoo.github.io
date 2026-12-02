@@ -875,8 +875,8 @@ CTA_PLATFORM_DL = {
 
 
 # Quiet text link under the two buttons to the bare file list (owner, 2026-12-02).
-DL_ALL = {'en': 'All versions & checksums', 'ko': '모든 버전 · SHA-256',
-          'ja': 'すべてのバージョン · SHA-256', 'es': 'Todas las versiones y sumas SHA-256'}
+DL_ALL = {'en': 'All versions', 'ko': '모든 버전',
+          'ja': 'すべてのバージョン', 'es': 'Todas las versiones'}
 
 
 def platform_downloads(app, lang):
