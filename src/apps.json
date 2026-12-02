@@ -3881,14 +3881,14 @@
             "published": true
           }
         ],
-        "_windowsNote": "bytes/sha256 are filled from the uploaded VelozPad-Setup-1.0.0.exe before the site is pushed (2026-12-02). Not code-signed yet: SmartScreen shows 'unknown publisher' — the landing explains More info → Run anyway to Windows visitors.",
+        "_windowsNote": "bytes/sha256 from the VelozPad-Setup-1.0.0.exe built from macrokeyboard main 7374631 (2026-12-02). Not code-signed yet: SmartScreen shows 'unknown publisher' — the landing explains More info → Run anyway to Windows visitors.",
         "windows": [
           {
             "version": "1.0.0",
             "date": "2026-12-02",
             "file": "VelozPad-Setup-1.0.0.exe",
-            "bytes": null,
-            "sha256": null,
+            "bytes": 11361500,
+            "sha256": "c9e5150bcfae6d29e8f4e2f2d938fe48cb7fc14ba962fcd8bd55752d1c2670ed",
             "minOS": "10",
             "published": true
           }
