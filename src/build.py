@@ -267,7 +267,8 @@ a.badge:hover{border-color:var(--accent)}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:10px 22px;margin-top:30px}
 .hero-cta .cta-agent{margin-top:0}
 .hero-cta.solo{flex-direction:column;align-items:center;gap:4px}
-.hero-cta.solo .btn{min-width:240px;justify-content:center}
+.hero-cta.solo{gap:10px}
+.hero-cta.solo .btn{min-width:min(340px,100%);max-width:100%;height:64px;padding:0 44px;font-size:1.25rem;font-weight:700;border-radius:14px;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.14)}
 .dl-pair{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .dl-opt .btn{min-width:260px;justify-content:center}
 .dl-opt .cta-note{max-width:46ch;margin-top:8px}
