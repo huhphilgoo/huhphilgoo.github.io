@@ -1407,7 +1407,14 @@ def theme_head(app):
     if t.get('dark'):
         css += (f'@media (prefers-color-scheme:dark){{html:root:not([data-theme="light"]){{{decl(t["dark"])}}}}}'
                 f'html:root[data-theme="dark"]{{{decl(t["dark"])}}}')
-    return f'\n<style>{css}{THEMED_CSS}</style>'
+    # Per-language overrides — `html:root:lang(ko)` beats the `html:root` above.
+    for code, d in t.get('lang', {}).items():
+        css += f'html:root:lang({code}){{{decl(d)}}}'
+    # Web fonts for machines without the Apple fonts named first in the stacks
+    # (VelozPad, 2026-12-02). Only the small stylesheets load everywhere; a font file
+    # is fetched only when an earlier family lacks a character — never on a Mac.
+    links = ''.join(f'\n<link rel="stylesheet" href="{html.escape(u)}">' for u in t.get('fonts', []))
+    return f'{links}\n<style>{css}{THEMED_CSS}</style>'
 
 
 def landing_page(app, lang):

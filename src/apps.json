@@ -3895,7 +3895,20 @@
         ]
       },
       "theme": {
+        "_fonts": "Apple fonts stay first, so a Mac renders exactly as before and never fetches the web fonts (a web font file is only downloaded when an earlier family lacks a character). Windows and others fall through to the web fonts: body Pretendard (ko/en/es) + Noto Sans JP, headings M PLUS Rounded 1c (en/ja/es) + NanumSquareRound (ko). All OFL, display=swap. 2026-12-02",
+        "fonts": [
+          "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css",
+          "https://cdn.jsdelivr.net/npm/@kfonts/nanum-square-round@0.2.0/index.css",
+          "https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap"
+        ],
+        "lang": {
+          "ko": {
+            "--display": "ui-rounded,\"SF Pro Rounded\",\"Hiragino Maru Gothic ProN\",\"Apple SD Gothic Neo\",\"나눔스퀘어라운드\",\"M PLUS Rounded 1c\",system-ui,sans-serif"
+          }
+        },
         "light": {
+          "--display": "ui-rounded,\"SF Pro Rounded\",\"Hiragino Maru Gothic ProN\",\"Apple SD Gothic Neo\",\"M PLUS Rounded 1c\",\"나눔스퀘어라운드\",system-ui,sans-serif",
+          "--body": "system-ui,-apple-system,\"Helvetica Neue\",\"Apple SD Gothic Neo\",\"Hiragino Kaku Gothic ProN\",\"Pretendard Variable\",\"Noto Sans JP\",sans-serif",
           "--ground": "#F6F5F0",
           "--sheet": "#FFFFFF",
           "--ink": "#191D24",
