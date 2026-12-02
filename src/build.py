@@ -283,16 +283,26 @@ a.badge:hover{border-color:var(--accent)}
 .cta-alt a{color:var(--ink)}
 .cta-alt-soon{color:var(--muted)}
 .cta-note{margin:6px 0 0;font-size:.78rem;line-height:1.45;color:var(--muted)}
+.win-only{display:none}
+.is-win .win-only{display:block}
+.hero-cta .cta-note{flex:0 0 100%;box-sizing:border-box;margin:2px 0 0;padding:0 max(0px,calc(50% - 30ch));text-align:center;text-wrap:pretty}
+:lang(ko) .hero-cta .cta-note{word-break:keep-all}
 .cta-label{margin:0;display:flex;align-items:center;justify-content:center;gap:9px;font-size:.92rem;font-weight:600;color:var(--ink)}
 .cta-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
   background:var(--ink);color:var(--sheet);font-family:var(--util);font-size:.72rem;font-weight:700}
 .downloads{padding-top:48px}
-.dl-table{overflow-x:auto;margin-top:14px}
-.dl-table table{border-collapse:collapse;width:100%;font-size:.92rem}
-.dl-table th,.dl-table td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-.dl-table th{font-family:var(--util);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
-.dl-table td:not(:last-child){white-space:nowrap}
 code.sha{font-size:.72rem;word-break:break-all;color:var(--muted)}
+.dl-group{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--sheet);overflow:hidden}
+.dl-group h2{display:flex;align-items:center;gap:9px;margin:0;padding:12px 16px;font-size:1.05rem;
+  border-bottom:1px solid var(--line)}
+.dl-group h2 svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.dl-group ul{list-style:none;margin:0;padding:0}
+.dl-file{padding:12px 16px;border-top:1px solid var(--line)}
+.dl-file:first-child{border-top:0}
+.dl-name{font-weight:600;word-break:break-word}
+.dl-meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.dl-sha{margin:6px 0 0;line-height:1.35}
+.dl-sha span{display:block;font-family:var(--util);font-size:.64rem;letter-spacing:.12em;color:var(--muted)}
 .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
 .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .btn svg{width:17px;height:17px;flex:none}
@@ -763,7 +773,7 @@ def _store_button(app, key, lang, primary, short=False):
     return ''
 
 
-def agent_download(app, lang, keys):
+def agent_download(app, lang, keys, note_inside=True):
     """One "Download" button that picks the visitor's OS, with small per-OS links under it.
 
     Owner's request (2026-11-29): one button, chosen automatically — Mac gets the Mac
@@ -799,7 +809,7 @@ def agent_download(app, lang, keys):
     script = ('<script>(function(){var b=document.currentScript.parentNode,'
               'p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent;'
               'if(!/win/i.test(p))return;var u=b.getAttribute("data-winagent");if(u===null)return;'
-              'var w=b.querySelector("[data-win-note]");if(w&&u)w.hidden=false;'
+              'if(u)document.documentElement.classList.add("is-win");'
               'var o=b.querySelector("[data-agent-btn]"),n;'
               f'if(u){{n=document.createElement("a");n.className="btn btn-xl btn-dark";n.href=u;'
               f'n.textContent={json.dumps(CTA_DOWNLOAD[lang])};}}'
@@ -807,11 +817,17 @@ def agent_download(app, lang, keys):
               f'n.textContent=b.getAttribute("data-winagent-label")+" ";var q=document.createElement("span");'
               f'q.className="soon-pill";q.textContent={json.dumps(soon_txt)};n.appendChild(q);}}'
               'n.setAttribute("data-agent-btn","");o.replaceWith(n);})();</script>')
-    # Hidden until the script sees a Windows visitor; only when a Windows file exists.
-    note = (f'<p class="cta-note" data-win-note hidden>{E(WIN_SMARTSCREEN[lang])}</p>'
-            if urls.get('winAgent') else '')
+    # Hidden until the script sees a Windows visitor (`is-win` on <html>); only when a
+    # Windows file exists. The hero puts it on its own line below the button row
+    # instead ([hero_cta]) — inside the button column its one long line widened the
+    # column and pushed "How to set up" to the far edge (Windows, 2026-12-02).
+    note = win_note(lang) if note_inside and urls.get('winAgent') else ''
     return (f'<div class="cta-agent"{data}{labels}>{big(default)}'
             f'<p class="cta-alt">{" · ".join(small)}</p>{note}{script}</div>')
+
+
+def win_note(lang):
+    return f'<p class="cta-note win-only" data-win-note>{E(WIN_SMARTSCREEN[lang])}</p>'
 
 
 def has_agent(app):
@@ -827,9 +843,10 @@ def hero_cta(app, lang):
     stepped widget under the image read as bolted on)."""
     desktop = [k for k in ('macAgent', 'winAgent')
                if app['links'].get(k) or download_link(app, k, lang) or k in app.get('comingSoon', [])]
-    agent = agent_download(app, lang, desktop)
+    agent = agent_download(app, lang, desktop, note_inside=False)
+    note = win_note(lang) if (app['links'].get('winAgent') or download_link(app, 'winAgent', lang)) else ''
     return (f'<div class="hero-cta">{agent}'
-            f'<a class="howto" href="#start">{E(CTA_HOWTO[lang])} <span aria-hidden="true">↓</span></a></div>')
+            f'<a class="howto" href="#start">{E(CTA_HOWTO[lang])} <span aria-hidden="true">↓</span></a>{note}</div>')
 
 
 def setup_cards(app, lang):
@@ -971,18 +988,32 @@ def downloads_index(app):
     """/<slug>/downloads/ — every published file, newest first. No prose, no buttons."""
     def mb(n):
         return f'{n / 1_000_000:.1f} MB' if n else '—'
-    rows = ''.join(
-        f'<tr><td><a href="{DL_DIRS[plat]}{E(v["version"])}/">{E(v["file"])}</a></td><td>{E(v["date"])}</td>'
-        f'<td>{mb(v.get("bytes"))}</td><td>{DL_REQUIRES[plat]} {E(v.get("minOS", "12"))}+</td>'
-        f'<td><code class="sha">{E(v.get("sha256") or "—")}</code></td></tr>'
-        for plat in ('mac', 'windows') for v in published_downloads(app, plat))
+    # One block per platform (owner, 2026-12-02: a single table mixing .dmg and .exe
+    # was hard to read). Each file is a small stack — name, then date · size · requires,
+    # then the SHA-256 on its own line so it can wrap on a phone.
+    icons = {
+        'mac': '<path d="M4 6h16v10H4z"/><path d="M2 19h20"/>',
+        'windows': '<path d="M3 4h18v12H3z"/><path d="M8 20h8M12 16v4"/>',
+    }
+    groups = []
+    for plat, title in (('mac', 'Mac'), ('windows', 'Windows')):
+        files = published_downloads(app, plat)
+        if not files:
+            continue
+        items = ''.join(
+            f'<li class="dl-file"><a class="dl-name" href="{DL_DIRS[plat]}{E(v["version"])}/">{E(v["file"])}</a>'
+            f'<p class="dl-meta"><span>{E(v["date"])}</span><span>{mb(v.get("bytes"))}</span>'
+            f'<span>{DL_REQUIRES[plat]} {E(v.get("minOS", "12"))}+</span></p>'
+            f'<p class="dl-sha"><span>SHA-256</span><code class="sha">{E(v.get("sha256") or "—")}</code></p></li>'
+            for v in files)
+        groups.append(
+            f'<div class="dl-group"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icons[plat]}</svg>'
+            f'{title}</h2><ul>{items}</ul></div>')
     body = f"""<div class="wrap narrow">
 <section class="downloads">
   <p class="eyebrow"><a href="../">{E(app['name'])}</a> / downloads</p>
-  <div class="dl-table"><table>
-    <thead><tr><th>File</th><th>Date</th><th>Size</th><th>Requires</th><th>SHA-256</th></tr></thead>
-    <tbody>{rows}</tbody>
-  </table></div>
+  {''.join(groups)}
 </section>
 </div>"""
     return page(f'{app["name"]} downloads', body, 2, app.get('icon', '⬇️'), lang='en',

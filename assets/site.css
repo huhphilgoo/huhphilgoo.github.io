@@ -146,16 +146,26 @@ a.badge:hover{border-color:var(--accent)}
 .cta-alt a{color:var(--ink)}
 .cta-alt-soon{color:var(--muted)}
 .cta-note{margin:6px 0 0;font-size:.78rem;line-height:1.45;color:var(--muted)}
+.win-only{display:none}
+.is-win .win-only{display:block}
+.hero-cta .cta-note{flex:0 0 100%;box-sizing:border-box;margin:2px 0 0;padding:0 max(0px,calc(50% - 30ch));text-align:center;text-wrap:pretty}
+:lang(ko) .hero-cta .cta-note{word-break:keep-all}
 .cta-label{margin:0;display:flex;align-items:center;justify-content:center;gap:9px;font-size:.92rem;font-weight:600;color:var(--ink)}
 .cta-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
   background:var(--ink);color:var(--sheet);font-family:var(--util);font-size:.72rem;font-weight:700}
 .downloads{padding-top:48px}
-.dl-table{overflow-x:auto;margin-top:14px}
-.dl-table table{border-collapse:collapse;width:100%;font-size:.92rem}
-.dl-table th,.dl-table td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-.dl-table th{font-family:var(--util);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
-.dl-table td:not(:last-child){white-space:nowrap}
 code.sha{font-size:.72rem;word-break:break-all;color:var(--muted)}
+.dl-group{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--sheet);overflow:hidden}
+.dl-group h2{display:flex;align-items:center;gap:9px;margin:0;padding:12px 16px;font-size:1.05rem;
+  border-bottom:1px solid var(--line)}
+.dl-group h2 svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.dl-group ul{list-style:none;margin:0;padding:0}
+.dl-file{padding:12px 16px;border-top:1px solid var(--line)}
+.dl-file:first-child{border-top:0}
+.dl-name{font-weight:600;word-break:break-word}
+.dl-meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.dl-sha{margin:6px 0 0;line-height:1.35}
+.dl-sha span{display:block;font-family:var(--util);font-size:.64rem;letter-spacing:.12em;color:var(--muted)}
 .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
 .btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .btn svg{width:17px;height:17px;flex:none}
