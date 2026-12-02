@@ -50,6 +50,10 @@
 <li><strong>Las configuraciones de botones recibidas del teléfono</strong></li>
 <li><strong>Los scripts que usted ha registrado</strong> (nombre y ubicación del archivo)</li>
 </ul>
+<p><strong>Windows</strong> — en <code>%APPDATA%\com.philgooheo\macrokeyboard_agent</code></p><ul>
+<li><strong>El certificado y la clave privada de la conexión cifrada</strong> — la clave privada se guarda en el <strong>Administrador de credenciales</strong> de Windows (solo para su cuenta de usuario); el certificado es información pública y es un archivo de la carpeta anterior</li>
+<li><strong>La lista de dispositivos emparejados</strong>, <strong>las configuraciones de botones recibidas del teléfono</strong> y <strong>los scripts que usted ha registrado</strong> — lo mismo que en el Mac. La lista de dispositivos y la de scripts son archivos que solo su cuenta puede leer, y el token de acceso en sí no se guarda en el PC</li>
+</ul>
 <p>El registro de actividad de la ventana del agente se guarda solo en memoria, hasta las últimas 100 líneas, y desaparece al cerrar el agente.</p>
 <p>Solo se crea un archivo con sus botones <strong>cuando usted exporta una copia de seguridad</strong>, y usted decide adónde va.</p><h2>4. Permisos</h2><p><strong>App del teléfono</strong></p>
 <div class="tablewrap"><table>
@@ -63,7 +67,7 @@
 <p><strong>Agente para PC</strong></p>
 <div class="tablewrap"><table>
 <tr><th>Permiso</th><th>Finalidad</th><th>Nota</th></tr>
-<tr><td>Accesibilidad</td><td>Entregar atajos y texto escrito al Mac</td><td>Sin él, el agente no puede enviar pulsaciones. Solo lee las teclas pulsadas en el Mac mientras usted graba un atajo, y solo escucha: nunca las intercepta.</td></tr>
+<tr><td>Accesibilidad (Mac)</td><td>Entregar atajos y texto escrito al Mac</td><td>Sin él, el agente no puede enviar pulsaciones. Solo lee las teclas pulsadas en el Mac mientras usted graba un atajo, y solo escucha: nunca las intercepta.</td></tr><tr><td>Entrada de teclado (Windows)</td><td>Entregar atajos y texto escrito al PC</td><td>Windows no pide ningún permiso aparte. El agente solo lee las teclas pulsadas en el PC mientras usted graba un atajo, y solo escucha: nunca las intercepta.</td></tr>
 <tr><td>Conexiones de red entrantes</td><td>Aceptar la conexión de la app del teléfono</td><td>Solo los dispositivos emparejados pueden enviar órdenes.</td></tr>
 <tr><td>Abrir al iniciar sesión</td><td>Arrancar el agente al encender el PC</td><td>Solo si usted lo activa en los ajustes.</td></tr>
 </table></div>
@@ -84,7 +88,7 @@
 <p>Para solicitar la eliminación de datos recopilados por un tercero, escriba a <a href="mailto:pgmagician@gmail.com">pgmagician@gmail.com</a> y le indicaremos cómo hacerlo.</p><h2>7. Sus derechos y cómo borrar datos</h2><p>La app no tiene cuentas y el desarrollador no guarda nada que le identifique, así que no existe información personal en poder del desarrollador que usted pueda consultar o corregir. Los derechos siguientes se refieren a lo que se recopila a través de la publicidad.</p>
 <p><strong>Espacio Económico Europeo y Reino Unido.</strong> Según el RGPD y el RGPD del Reino Unido, puede solicitar acceso, rectificación, supresión, limitación del tratamiento, oposición y portabilidad, y puede <strong>retirar su consentimiento en cualquier momento</strong> desde la pantalla de <strong>Ajustes</strong> de la app; ello no hace ilícito el tratamiento realizado antes de la retirada. El responsable, Google LLC, está en Estados Unidos, por lo que los datos pueden transferirse fuera de su país. También tiene derecho a presentar una reclamación ante una autoridad de control.</p>
 <p><strong>Algunos estados de EE. UU., como California.</strong> Puede excluirse de la venta o el intercambio de información personal para publicidad personalizada desde la misma pantalla de <strong>Ajustes</strong>. Ejercer este derecho no le supondrá un peor servicio.</p>
-<p><strong>Borrar lo que hay en sus dispositivos.</strong> Todo lo del teléfono se elimina al borrar la app. En el PC, borre el agente y después la carpeta indicada en el apartado 3. Para desconectar un solo dispositivo, use <strong>Ajustes → El PC → Desvincular</strong> en la app, o bloquee el dispositivo en la lista del agente. Puede restablecer su identificador de publicidad en los ajustes del dispositivo.</p><h2>8. Privacidad de los menores</h2><p>Esta app no está dirigida a menores de 18 años, y el desarrollador no recopila a sabiendas información personal de ellos.</p><h2>9. Cambios y contacto</h2><p>Si esta política cambia, el cambio y su fecha de revisión se publicarán en esta página.</p>
+<p><strong>Borrar lo que hay en sus dispositivos.</strong> Todo lo del teléfono se elimina al borrar la app. En el PC, borre el agente y después la carpeta indicada en el apartado 3 y la entrada <code>com.philgooheo.macrokeyboardAgent</code> que guarda la clave privada en el llavero del Mac o en el Administrador de credenciales de Windows. Para desconectar un solo dispositivo, use <strong>Ajustes → El PC → Desvincular</strong> en la app, o bloquee el dispositivo en la lista del agente. Puede restablecer su identificador de publicidad en los ajustes del dispositivo.</p><h2>8. Privacidad de los menores</h2><p>Esta app no está dirigida a menores de 18 años, y el desarrollador no recopila a sabiendas información personal de ellos.</p><h2>9. Cambios y contacto</h2><p>Si esta política cambia, el cambio y su fecha de revisión se publicarán en esta página.</p>
 <p>Consultas: <a href="mailto:pgmagician@gmail.com">pgmagician@gmail.com</a></p>
 </section>
 <footer><span>VelozPad</span><span class="spacer"></span><a href="../../../velozpad/privacy/">Política de privacidad</a><a href="mailto:pgmagician@gmail.com">Contacto</a></footer>
