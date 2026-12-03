@@ -3887,8 +3887,8 @@
             "version": "1.0.0",
             "date": "2026-12-02",
             "file": "VelozPad-Setup-1.0.0.exe",
-            "bytes": 11361369,
-            "sha256": "10fb4e6d1c929bd13391eb134633c308b40714c62dc798dcd6b80a705cd305f0",
+            "bytes": 11635257,
+            "sha256": "4da35e7ceb2d546201dc0f31a489603231352c541335331bf4e5e790e953e128",
             "minOS": "10",
             "published": true
           }
