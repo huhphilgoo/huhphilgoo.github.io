@@ -38,67 +38,185 @@ html:root body{overflow-x:clip}
 .themed .year{color:var(--accent)}
 @media (max-width:480px){.themed .masthead .meta{display:none}}
 </style>
+<style>
+html:root{--ground:#E8EFFC;--ground-top:#EEF4FF;--sheet:#FFFFFF;--ink:#16233D;--muted:#4A5873;--soft:#5F6B7E;
+  --line:#DCE4F2;--line-soft:#DCE4F2;--accent:#6E4E19;--mark:rgba(232,163,23,.38);--btn:#2559C9;--btn-ink:#FFFFFF;
+  --cap-b:#E4EBFA;--cap-b-line:#C9D7F4;--cap-b-ink:#1E4BB0;--cap-a:#FDF1D6;--cap-a-line:#F5DDA6;--cap-a-ink:#3A2A06;
+  --cap-g:#E0F2EA;--cap-g-line:#B6E0CD;--cap-g-ink:#17694A;--cap-base:#C3CEE2;
+  --deck-shadow:0 18px 40px rgba(30,60,140,.10);--frame:#16233D;--link:#B57A06}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--ground:#0F1522;--ground-top:#121A2B;--sheet:#182033;--ink:#E7ECF6;--muted:#A3AEC4;--soft:#8D99B0;--line:#2A3550;--line-soft:#2A3550;--accent:#E8B45A;--mark:rgba(232,163,23,.42);--btn:#4F82F0;--btn-ink:#FFFFFF;--cap-b:#22304F;--cap-b-line:#34467A;--cap-b-ink:#BFD0FF;--cap-a:#4A3812;--cap-a-line:#7A5C1C;--cap-a-ink:#FCE7B8;--cap-g:#173A2E;--cap-g-line:#25624A;--cap-g-ink:#A8E6C9;--cap-base:#0A0F1A;--deck-shadow:0 18px 40px rgba(0,0,0,.45);--frame:#05080F;--link:#E8B45A}}
+html:root[data-theme="dark"]{--ground:#0F1522;--ground-top:#121A2B;--sheet:#182033;--ink:#E7ECF6;--muted:#A3AEC4;--soft:#8D99B0;--line:#2A3550;--line-soft:#2A3550;--accent:#E8B45A;--mark:rgba(232,163,23,.42);--btn:#4F82F0;--btn-ink:#FFFFFF;--cap-b:#22304F;--cap-b-line:#34467A;--cap-b-ink:#BFD0FF;--cap-a:#4A3812;--cap-a-line:#7A5C1C;--cap-a-ink:#FCE7B8;--cap-g:#173A2E;--cap-g-line:#25624A;--cap-g-ink:#A8E6C9;--cap-base:#0A0F1A;--deck-shadow:0 18px 40px rgba(0,0,0,.45);--frame:#05080F;--link:#E8B45A}
+html:root body{background:linear-gradient(180deg,var(--ground-top) 0,var(--ground) 720px) no-repeat,var(--ground)}
+.deckpage section{border-top:0;padding:64px 0}
+.deckpage h2{text-align:center;font-size:clamp(1.55rem,3.2vw,2.15rem)}
+.deckpage .lede{margin:14px auto 0;text-align:center;color:var(--muted);text-wrap:pretty}
+.deckpage h1,.deckpage h2,.deckpage h3,.deckpage .lede{word-break:keep-all;overflow-wrap:break-word}
+.deckpage .langnav{border:0;background:none;overflow:visible;gap:6px}
+.deckpage .langnav a{background:var(--sheet);border:1px solid var(--line);border-bottom:3px solid var(--cap-base);
+  border-radius:10px;color:var(--ink);font-weight:600;padding:3px 10px}
+.deckpage .langnav a+a{border-left:1px solid var(--line)}
+.deckpage .langnav a.on{background:var(--cap-a);border-color:var(--cap-a-line);color:var(--cap-a-ink);
+  border-bottom-width:1px;transform:translateY(2px)}
+.deckpage .masthead .meta{color:var(--soft)}
+.deck{background:var(--sheet);border:1px solid var(--line);border-radius:28px;box-shadow:var(--deck-shadow);
+  padding:28px;margin-top:34px}
+.d-hero{text-align:center;padding-top:60px!important;padding-bottom:30px!important}
+.d-hero h1{font-size:clamp(2.2rem,5.4vw,3.7rem);line-height:1.1;margin:0 auto 20px;max-width:18ch}
+.d-hero .mk{background:linear-gradient(transparent 64%,var(--mark) 64%,var(--mark) 90%,transparent 90%);
+  padding:0 .08em;border-radius:4px}
+.deckpage .btn-dark{background:var(--btn);color:var(--btn-ink)}
+.deckpage .hero-cta.solo .btn{height:56px;border-radius:16px;box-shadow:0 8px 20px rgba(37,89,201,.25)}
+/* the switcher */
+.d-switch{padding-top:20px!important}
+.d-sw{position:relative;max-width:1040px;margin-left:auto;margin-right:auto}
+.d-sw input{position:absolute;opacity:0;pointer-events:none}
+.sw-label{display:block;text-align:center;font-size:.86rem;font-weight:700;color:var(--soft);margin-bottom:12px}
+.caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:70px;
+  padding:10px 12px;border-radius:18px;background:var(--cap-b);border:1px solid var(--cap-b-line);
+  border-bottom:4px solid var(--cap-base);cursor:pointer;font-weight:700;color:var(--ink);text-align:center;
+  line-height:1.3;transition:transform .12s ease,background .12s ease,border-color .12s ease;user-select:none}
+.cap small{font-weight:500;font-size:.76rem;color:var(--soft)}
+.cap:hover{border-color:var(--cap-a-line)}
+.sw-arrow{display:flex;flex-direction:column;align-items:center;gap:2px;margin:16px 0 14px;color:var(--soft);
+  font-size:.86rem;font-weight:700}
+.sw-arrow svg{width:22px;height:22px;stroke:var(--link);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.d-phone{position:relative;max-width:880px;margin:0 auto;border:10px solid var(--frame);border-radius:44px;
+  overflow:hidden;background:#DDE8FB}
+.d-phone img{display:block;width:100%;height:auto;opacity:0;transition:opacity .2s ease}
+.d-phone img+img{position:absolute;inset:0}
+/* keys */
+.keys{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:30px;align-items:center}
+.kgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kcap{border-radius:18px;padding:18px 14px 16px;text-align:center;border:1px solid var(--cap-b-line);
+  border-bottom:4px solid var(--cap-base);background:var(--cap-b)}
+.kcap .ico{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0 auto 10px;
+  border-radius:50%;background:var(--sheet);font-weight:800;font-size:1.15rem;color:var(--cap-b-ink);
+  font-family:var(--display)}
+.kcap.k2{background:var(--cap-a);border-color:var(--cap-a-line)}
+.kcap.k2 .ico{color:#B57A06}
+.kcap.k3{background:var(--cap-g);border-color:var(--cap-g-line)}
+.kcap.k3 .ico{color:var(--cap-g-ink)}
+.kcap h3{font-size:1rem}
+.kcap p{font-size:.86rem;color:var(--muted);margin-top:4px;line-height:1.45;word-break:keep-all;overflow-wrap:break-word}
+.knob{margin:0;text-align:center}
+.knob img{display:block;width:100%;max-width:230px;height:auto;margin:0 auto;border-radius:18px}
+.knob h3{margin-top:10px;font-size:1.05rem}
+.knob p{font-size:.88rem;color:var(--muted);margin-top:4px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
+.extras{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:22px}
+.extras .more{font-size:.86rem;font-weight:700;color:var(--soft);margin-right:4px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--sheet);border:1px solid var(--line);
+  border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:600;color:var(--ink)}
+.pill svg{width:15px;height:15px;flex:none;stroke:var(--link);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* presets */
+.pre{max-width:760px;margin-left:auto;margin-right:auto;padding:0;overflow:hidden}
+.pre{position:relative}
+.pre img{display:block;width:100%;height:auto}
+.pre::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(rgba(255,255,255,0),var(--sheet));pointer-events:none}
+/* demo */
+.laptop{max-width:880px;margin:34px auto 0}
+.laptop .lid{border:14px solid var(--frame);border-bottom-width:18px;border-radius:22px 22px 6px 6px;
+  overflow:hidden;background:#000;box-shadow:var(--deck-shadow)}
+.laptop video{display:block;width:100%;aspect-ratio:16/9}
+.laptop .base{height:12px;margin:0 -5%;border-radius:0 0 14px 14px;background:var(--cap-base)}
+.laptop figcaption{text-align:center;color:var(--soft);font-size:.86rem;margin-top:14px}
+/* the wire */
+.wire{display:flex;align-items:center;justify-content:center;list-style:none;padding:0;margin:34px 0 0}
+.wire li{display:flex}
+.wire .dash{flex:0 1 56px;min-width:22px;border-top:2px dashed var(--cap-base);margin:0 6px}
+.wire .pill{padding:10px 18px;font-size:.95rem;box-shadow:var(--deck-shadow)}
+.safe{list-style:none;padding:0;margin:26px auto 0;max-width:640px;display:grid;gap:8px}
+.safe li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.94rem;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
+.safe svg{width:17px;height:17px;flex:none;margin-top:3px;stroke:var(--cap-g-ink);fill:none;stroke-width:2.2;
+  stroke-linecap:round;stroke-linejoin:round}
+/* install + privacy */
+.deckpage .setup .card{border-radius:28px;border-color:var(--line);box-shadow:var(--deck-shadow);padding:28px}
+.deckpage .setup .step{display:inline-block;align-self:flex-start;background:var(--cap-a);border:1px solid var(--cap-a-line);
+  border-bottom-width:3px;border-radius:9px;padding:1px 10px;color:var(--cap-a-ink);letter-spacing:.02em}
+.d-privacy .lede{max-width:64ch;font-size:1rem}
+.d-privacy .lede a{color:var(--ink)}
+.deckpage footer{border-top:1px solid var(--line)}
+@media (max-width:860px){
+  .keys{grid-template-columns:1fr}
+  .kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .caps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wire{flex-direction:column}
+  .wire .dash{flex:none;height:18px;min-width:0;border-top:0;border-left:2px dashed var(--cap-base);margin:4px 0}
+}
+@media (max-width:520px){
+  .deckpage section{padding:44px 0}
+  .deck{padding:16px;border-radius:22px}
+  .d-phone{border-width:6px;border-radius:24px}
+  .kcap{padding:14px 10px 12px}
+  .kcap .ico{width:44px;height:44px}
+  .knob img{max-width:170px}
+  .laptop .lid{border-width:8px;border-bottom-width:10px;border-radius:14px 14px 4px 4px}
+  .deckpage .setup .card{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){.d-phone img,.cap{transition:none}}
+#sw-0:checked~.sw-row label[for=sw-0]{background:var(--cap-a);border-color:var(--cap-a-line);border-bottom-width:2px;transform:translateY(2px);color:var(--cap-a-ink)}#sw-0:focus-visible~.sw-row label[for=sw-0]{outline:2px solid var(--btn);outline-offset:3px}#sw-0:checked~.d-phone .s0{opacity:1}#sw-1:checked~.sw-row label[for=sw-1]{background:var(--cap-a);border-color:var(--cap-a-line);border-bottom-width:2px;transform:translateY(2px);color:var(--cap-a-ink)}#sw-1:focus-visible~.sw-row label[for=sw-1]{outline:2px solid var(--btn);outline-offset:3px}#sw-1:checked~.d-phone .s1{opacity:1}#sw-2:checked~.sw-row label[for=sw-2]{background:var(--cap-a);border-color:var(--cap-a-line);border-bottom-width:2px;transform:translateY(2px);color:var(--cap-a-ink)}#sw-2:focus-visible~.sw-row label[for=sw-2]{outline:2px solid var(--btn);outline-offset:3px}#sw-2:checked~.d-phone .s2{opacity:1}#sw-3:checked~.sw-row label[for=sw-3]{background:var(--cap-a);border-color:var(--cap-a-line);border-bottom-width:2px;transform:translateY(2px);color:var(--cap-a-ink)}#sw-3:focus-visible~.sw-row label[for=sw-3]{outline:2px solid var(--btn);outline-offset:3px}#sw-3:checked~.d-phone .s3{opacity:1}</style>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⌨️</text></svg>">
 <link rel="stylesheet" href="../../assets/site.css?v=2068de5b">
 </head>
 <body>
-<div class="wrap themed">
+<div class="wrap themed deckpage">
 <div class="masthead"><span class="spacer"></span><nav class="langnav" aria-label="Language"><a href="../" hreflang="en">EN</a><a href="../ko/" hreflang="ko">KO</a><a href="./" hreflang="ja" class="on">JA</a><a href="../es/" hreflang="es">ES</a></nav><span class="meta">無料 · iOS · Android</span></div>
 
-<section class="hero hero-center">
-  <h1>アプリに合わせて変わる、
-    <span class="markword">マクロパッド<svg viewBox="0 0 340 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C58 6, 96 20, 150 12 C204 4, 246 18, 336 9"/></svg></span>.
-  </h1>
+<section class="d-hero">
+  <h1>アプリに合わせて変わる、 <span class="mk">マクロパッド</span></h1>
   <p class="lede">スマートフォンのボタンとノブで、隣のPCのショートカットを押し、文字を入力し、アプリを開き、スクリプトを実行します。PCでFinal Cutを前面に出すと、スマートフォンがFinal Cut用のボタンに切り替わります。</p>
   <div class="hero-cta solo"><a class="btn btn-xl btn-dark" href="#start" data-jump>無料ダウンロード</a><script>(function(){var t=document.getElementById("start");var still=matchMedia("(prefers-reduced-motion: reduce)").matches;document.querySelectorAll("[data-jump]").forEach(function(a){a.addEventListener("click",function(e){t=t||document.getElementById("start");if(!t)return;e.preventDefault();var y0=scrollY,y1=Math.max(0,t.getBoundingClientRect().top+scrollY-16),d=still?0:420,s=performance.now();function f(n){var k=d?Math.min(1,(n-s)/d):1,q=1-Math.pow(1-k,3);scrollTo(0,y0+(y1-y0)*q);if(k<1)requestAnimationFrame(f);else history.replaceState(null,"","#start");}requestAnimationFrame(f);});});})();</script></div>
-  <figure class="shot"><img src="../assets/c-hero_ja.jpg" alt="ノートPCの前に置かれたスマホ。カットボタンが光り、PCの動画タイムラインでは再生ヘッドの位置でクリップが分かれ、「カット ⌘B」と表示されている" loading="lazy"><figcaption class="caption">スマホでカットを押すと、PCのクリップが分かれます。</figcaption></figure>
 </section>
-<section>
+
+<section class="d-switch">
+  <h2>PCでアプリを切り替えると、スマホのボタンも切り替わります。</h2>
+  <p class="lede">アプリごとにボタン画面を1つずつ紐づけておきます。下でアプリを選んでみてください。</p>
+  <div class="deck d-sw"><input type="radio" name="sw" id="sw-0" checked><input type="radio" name="sw" id="sw-1"><input type="radio" name="sw" id="sw-2"><input type="radio" name="sw" id="sw-3">
+    <div class="sw-row"><span class="sw-label">PCの前面のアプリ</span><div class="caps"><label class="cap" for="sw-0">動画編集<small>Final Cut Pro</small></label><label class="cap" for="sw-1">Photoshop<small>Adobe Photoshop</small></label><label class="cap" for="sw-2">ブラウザ<small>Safari</small></label><label class="cap" for="sw-3">コードエディタ<small>Visual Studio Code</small></label></div></div>
+    <div class="sw-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg><span>スマホの画面</span></div>
+    <div class="d-phone"><img class="s0" src="../assets/app-hero_ja.jpg" alt="Final Cut Proが前面：そのアプリ用のスマホのボタン画面とノブ"><img class="s1" src="../assets/app-photo_ja.jpg" alt="Adobe Photoshopが前面：そのアプリ用のスマホのボタン画面とノブ" loading="lazy"><img class="s2" src="../assets/app-browser_ja.jpg" alt="Safariが前面：そのアプリ用のスマホのボタン画面とノブ" loading="lazy"><img class="s3" src="../assets/app-knob_ja.jpg" alt="Visual Studio Codeが前面：そのアプリ用のスマホのボタン画面とノブ" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="d-demo">
   <h2>動いているところ</h2>
-  <figure class="shot"><video src="../assets/velozpad-demo.mp4" poster="../assets/velozpad-demo-poster.jpg" autoplay muted loop playsinline controls preload="metadata" style="width:100%;display:block;border-radius:8px" aria-label="動いているところ"></video><figcaption class="caption">スマホとPC、34秒 — スマホのボタンがPCでショートカットを押します（英語字幕）</figcaption></figure>
+  <figure class="laptop"><div class="lid"><video src="../assets/velozpad-demo.mp4" poster="../assets/velozpad-demo-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="動いているところ"></video></div><div class="base"></div><figcaption>スマホとPC、34秒 — スマホのボタンがPCでショートカットを押します（英語字幕）</figcaption></figure>
 </section>
 
-<div class="feat">
-  <div class="pic"><img src="../assets/c-switch_ja.jpg" alt="上は動画編集ウィンドウの横にスマホの動画編集ボタン、下は画像編集ウィンドウの横にPhotoshopのボタン" loading="lazy"></div>
-  <div><span class="tag">アプリ別の自動切り替え</span><h2>前面のアプリに合わせて変わるボタン</h2><p class="lede">画面をFinal Cut、Photoshop、Safari、VS Codeに紐づけておきます。PCでそのアプリが前面に来るとスマートフォンがその画面に切り替わり、離れると決めておいた画面に移るか、そのまま残ります。</p><ul class="points"><li><span class="tick">+</span><span>どのアプリに合わせたか上に表示</span></li><li><span class="tick">+</span><span>アプリ1つに画面1つを紐づけ</span></li><li><span class="tick">+</span><span>WindowsのアプリもmacOSのアプリも</span></li></ul></div>
-</div>
-<div class="feat flip">
-  <div class="pic"><img src="../assets/c-knob_ja.jpg" alt="スマホのノブと、ゆっくり回すと1コマ、勢いよく回すと10コマ進むタイムライン" loading="lazy"></div>
-  <div><span class="tag">ノブ</span><h2>ついてくるノブ</h2><p class="lede">タイムライン、ブラシサイズ、タブ移動、ズームをノブで回します。速く回すと大きく進み、指を離すと数秒も転がり続けずにすぐ止まります。</p><ul class="points"><li><span class="tick">+</span><span>アプリごとにノブの役割を別々に</span></li><li><span class="tick">+</span><span>左右それぞれにショートカット</span></li><li><span class="tick">+</span><span>ノブを押すともう1つの動作</span></li></ul></div>
-</div>
-<div class="feat">
-  <div class="pic"><img src="../assets/c-record_ja.jpg" alt="押された⌘とCの2つのキーから、録画中のボタン編集画面へ矢印が伸び、動作欄に⌘Cが入っている" loading="lazy"></div>
-  <div><span class="tag">ショートカット録画</span><h2>キーコードは要りません</h2><p class="lede">スマートフォンで録画を押し、PCでキーを押してください。キーコードも、⌘記号を探す必要もありません。ボタンごとに名前・色・アイコンを決めます。</p><ul class="points"><li><span class="tick">+</span><span>ショートカット、文字入力、アプリを開く、再生・停止</span></li><li><span class="tick">+</span><span>複数のステップをまとめて一度に</span></li><li><span class="tick">+</span><span>ボタンをドラッグして並べ替え</span></li></ul></div>
-</div>
-<div class="feat flip">
-  <div class="pic"><img src="../assets/c-presets_ja.jpg" alt="Photoshop、動画編集、ブラウザの構成がボタンのプレビューと並ぶ、用意された構成の画面" loading="lazy"></div>
-  <div><span class="tag">用意された構成</span><h2>用意された構成からすぐに</h2><p class="lede">動画編集、Photoshop、ブラウザ、開発ツール。選ぶとボタン・ノブ・紐づけるアプリが一度に入ります。そのまま使って、後から変えても構いません。</p><ul class="points"><li><span class="tick">+</span><span>選ぶ前にボタンをプレビュー</span></li><li><span class="tick">+</span><span>紐づけるアプリも一緒に</span></li><li><span class="tick">+</span><span>空の画面から自分で作ってもOK</span></li></ul></div>
-</div>
-<div class="feat">
-  <div class="pic"><img src="../assets/c-safe_ja.jpg" alt="ペアリング用QRを表示したノートPCと、それを映すスマホのカメラ。暗号化接続と、登録したスクリプトだけ実行の2つの表示" loading="lazy"></div>
-  <div><span class="tag">安全</span><h2>QRコード1つでペアリング</h2><p class="lede">PCにスクリプトを登録すると、スマートフォンから名前で実行できます。スマートフォンはコマンドを送らず、どのボタンを押したかだけを送ります。ペアリングはPCの画面のQRコード1つで終わります。</p><ul class="points"><li><span class="tick">+</span><span>接続は暗号化、このPCだけに固定</span></li><li><span class="tick">+</span><span>ペアリングしていない端末は拒否</span></li><li><span class="tick">+</span><span>同じWi-Fi内で直接、間にサーバーなし</span></li></ul></div>
-</div>
-
-<section>
-  <p class="eyebrow">小さなことも</p>
-  <h2>毎日使いやすく。</h2>
-  <div class="grid"><div class="cell"><h3>画面いっぱいのキー</h3><p>キーの数を減らすと、キーが大きくなって画面を埋めます。ノブはオン・オフできます。</p></div><div class="cell"><h3>スマホでもタブレットでも</h3><p>横向きに置いて使います。タブレットや開いたフォルダブルでは、広い画面に合わせてキーが大きくなります。</p></div><div class="cell"><h3>画面をつけたままに</h3><p>使っている間、スマートフォンの画面が消えないようにできます。</p></div><div class="cell"><h3>バックアップと移行</h3><p>ボタンの構成をファイル1つに書き出し、別の端末で読み込みます。</p></div><div class="cell"><h3>macOSとWindows</h3><p>PC用エージェントは無料です。このページからダウンロードできます。</p></div><div class="cell"><h3>4つの言語</h3><p>日本語・韓国語・英語・スペイン語。端末の言語に従い、アプリ内でも変えられます。</p></div></div>
+<section class="d-keys">
+  <h2>ボタン1つに、仕事1つ。</h2>
+  <p class="lede">ボタンごとに名前・色・アイコンを決め、次のどれかを任せます。ショートカットはPCで実際に押して録画します。</p>
+  <div class="deck keys">
+    <div class="kgrid"><div class="kcap k1"><span class="ico" aria-hidden="true">⌘</span><h3>ショートカット</h3><p>PCで押して録画。キーコードは要りません。</p></div><div class="kcap k2"><span class="ico" aria-hidden="true">Aa</span><h3>文字入力</h3><p>よく使う文、署名、メールアドレス。</p></div><div class="kcap k3"><span class="ico" aria-hidden="true">↗</span><h3>アプリを開く</h3><p>PCのアプリをすぐ前面に。</p></div><div class="kcap k1"><span class="ico" aria-hidden="true">{ }</span><h3>登録したスクリプト</h3><p>PCに登録したスクリプトを名前で実行。</p></div><div class="kcap k2"><span class="ico" aria-hidden="true">▶</span><h3>再生・音量</h3><p>再生・停止、次の曲、音量。</p></div><div class="kcap k3"><span class="ico" aria-hidden="true">1·2</span><h3>複数のステップ</h3><p>いくつかの動作をまとめて一度に。</p></div></div>
+    <figure class="knob"><img src="../assets/app-knob-crop_ja.jpg" alt="スマホの画面のノブと、その下の「タイムライン」表示" loading="lazy">
+      <figcaption><h3>ノブ</h3><p>タイムライン、ブラシサイズ、タブ移動を回して。アプリごとに役割が変わり、指を離すとすぐ止まります。</p></figcaption></figure>
+  </div>
+  <div class="extras"><span class="more">ほかにも</span><span class="pill">タブレット・フォルダブル</span><span class="pill">画面いっぱいのキー</span><span class="pill">画面をつけたまま</span><span class="pill">バックアップと移行</span><span class="pill">macOS・Windows</span><span class="pill">4つの言語</span></div>
 </section>
 
-
-
-
-<section>
-  <p class="eyebrow">プライバシー</p>
-  <h2>キー入力は、あなたのネットワークの外に出ません。</h2>
-  <p class="lede" style="margin-top:14px">スマートフォンとPCは、あなたのネットワーク内で暗号化したまま直接やり取りします。あいだに開発者のサーバーもアカウントもありません。ボタンの構成とペアリングの情報は、あなたの端末にだけあります。アプリは無料で広告が表示されるため、Google AdMobが一般的な広告識別子と端末情報を収集しますが、あなたが押すボタンが広告に渡ることはありません。詳しくは<a href="../privacy/">プライバシーポリシー</a>にすべて書いてあります。</p>
+<section class="d-presets">
+  <h2>用意された構成からすぐに。</h2>
+  <p class="lede">動画編集、Photoshop、ブラウザ、開発ツール。選ぶとボタン・ノブ・紐づけるアプリが一度に入ります。そのまま使って、後から変えても構いません。</p>
+  <div class="deck pre"><img src="../assets/app-presets_ja.jpg" alt="用意された構成の画面：Photoshop、動画編集、ブラウザの構成がボタンのプレビューと並んでいる" loading="lazy"></div>
 </section>
 
-<section id="start">
+<section class="d-wire">
+  <h2>同じWi-Fiで、PCとスマホが直接。</h2>
+  <ol class="wire"><li><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>PCにエージェントを入れる</span></li><li class="dash" aria-hidden="true"></li><li><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>QRコード1つでペアリング</span></li><li class="dash" aria-hidden="true"></li><li><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>押すとPCで実行</span></li></ol>
+  <ul class="safe"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>スマホはコマンドではなく、どのボタンを押したかだけを送ります。</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>接続は暗号化され、このPCだけに固定されます。</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>間にサーバーはなく、ペアリングしていない端末は拒否します。</span></li></ul>
+</section>
+
+<section id="start" class="d-start">
   <h2>キーボードの隣に、マクロパッドを。</h2>
-  <p class="lede" style="margin-top:12px">アプリはまもなくApp StoreとGoogle Playで公開されます。あわせて必要なPC用エージェントは、このページから無料でダウンロードできます。macOS用とWindows用があります。</p>
+  <p class="lede">アプリはまもなくApp StoreとGoogle Playで公開されます。あわせて必要なPC用エージェントは、このページから無料でダウンロードできます。macOS用とWindows用があります。</p>
   <div class="two setup"><div class="card"><p class="step">1 · PC</p><h3>エージェント</h3><p class="desc">スマホで押したボタンを、このパソコンで実行します。無料です。</p><div class="dl-pair"><div class="dl-opt"><a class="btn btn-xl btn-dark" href="https://github.com/huhphilgoo/huhphilgoo.github.io/releases/download/velozpad-mac-1.0.0/VelozPad-1.0.0.dmg">Mac 版をダウンロード</a></div><div class="dl-opt"><a class="btn btn-xl btn-dark" href="https://github.com/huhphilgoo/huhphilgoo.github.io/releases/download/velozpad-win-1.0.0/VelozPad-Setup-1.0.0.exe">Windows 版をダウンロード</a><p class="cta-note">「WindowsによってPCが保護されました」と表示されたら、「詳細情報」→「実行」を押してください。インストーラーにまだコード署名がないために出る表示です。</p></div><a class="dl-all" href="/velozpad/downloads/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>すべてのバージョン <span aria-hidden="true">→</span></a></div></div><div class="card"><p class="step">2 · スマホ</p><h3>アプリ</h3><p class="desc">ボタンとノブのあるマクロパッドです。前面のアプリに合わせて切り替わります。</p><div class="cta"><span class="btn btn-soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.2 13 11.6l-9.4 9.4a1.6 1.6 0 0 1-.5-1.2V3.4c0-.5.2-.9.5-1.2Zm11 7.8L5.9 1.4l9.6 5.5 2 1.2-2.9 1.9Zm2.9 4.1-2-1.2-1.6 1.1 2.6 2.6 3.4-2c.9-.5.9-1.7 0-2.2l-3.4-2-.6.4 1.6 1.1c.9.5.9 1.7 0 2.2ZM5.9 22.6l8.7-8.7 2.9 1.9-11.6 6.8Z"/></svg>Google Play · 近日公開</span><span class="btn btn-soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.6 2.3 2.8 2.2 1.1 0 1.6-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.2 1.2-2.5 1.2-2.5 0 0-2.3-.9-2.3-3.6ZM14.2 5.4c.6-.8 1-1.9.9-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.9 1 .1 2.1-.5 2.7-1.3Z"/></svg>App Store · 近日公開</span></div></div></div>
-  
+</section>
+
+<section class="d-privacy">
+  <h2>キー入力は、あなたのネットワークの外に出ません。</h2>
+  <p class="lede">スマートフォンとPCは、あなたのネットワーク内で暗号化したまま直接やり取りします。あいだに開発者のサーバーもアカウントもありません。ボタンの構成とペアリングの情報は、あなたの端末にだけあります。アプリは無料で広告が表示されるため、Google AdMobが一般的な広告識別子と端末情報を収集しますが、あなたが押すボタンが広告に渡ることはありません。詳しくは<a href="../privacy/">プライバシーポリシー</a>にすべて書いてあります。</p>
 </section>
 
 <footer><span>VelozPad</span><span class="spacer"></span><a href="../../velozpad/privacy/">プライバシーポリシー</a><a href="mailto:pgmagician@gmail.com">お問い合わせ</a></footer>

@@ -1515,6 +1515,8 @@ def landing_page(app, lang):
         return studio_page(app, lang)
     if L.get('layout') == 'reel':
         return reel_page(app, lang)
+    if L.get('layout') == 'deck':
+        return deck_page(app, lang)
     T = L[lang]
     depth = 1 if lang == 'en' else 2
     up = '../' * (depth - 1)          # from this page back to the app's own directory
@@ -1637,20 +1639,6 @@ def landing_page(app, lang):
 </section>
 """
 
-    # Optional feature rows (VelozPad, 2026-12-03): the K-Pockit showcase rows — picture +
-    # tag + title + text + points, sides alternating — between the hero and the grid.
-    # `img` may hold `{lang}`. The grid below then reads as "the small things".
-    rows = []
-    for i, f in enumerate(T.get('showcase', [])):
-        pts = ''.join(f'<li><span class="tick">+</span><span>{E(x)}</span></li>' for x in f.get('points', []))
-        tag = f'<span class="tag">{E(f["tag"])}</span>' if f.get('tag') else ''
-        src = E(up + f['img'].replace('{lang}', lang))
-        rows.append(f"""<div class="feat{' flip' if i % 2 else ''}">
-  <div class="pic"><img src="{src}" alt="{E(f['alt'])}" loading="lazy"></div>
-  <div>{tag}<h2>{E(f['title'])}</h2><p class="lede">{E(f['text'])}</p><ul class="points">{pts}</ul></div>
-</div>""")
-    showcase_rows = '\n'.join(rows)
-
     # An app with a desktop agent centres its install steps; its headline follows so the
     # two line up (VelozPad, owner's call 2026-11-29). Other apps keep the left-aligned hero.
     hero_cls = 'hero hero-center' if has_agent(app) else 'hero'
@@ -1670,7 +1658,7 @@ def landing_page(app, lang):
   {hero_body}
 </section>
 {demo_section}
-{idea_section}{showcase_rows}
+{idea_section}
 
 <section>
   <p class="eyebrow">{E(feat['eyebrow'])}</p>
@@ -1701,6 +1689,276 @@ def landing_page(app, lang):
                'es': app.get('summaryEs')}.get(lang) or app['summary']
     return page(app['name'], body, depth, app.get('icon', '🎨'), summary,
                 lang=lang, head_extra=alternates + theme_head(app))
+
+
+# ── landing — "layout": "deck" (VelozPad, 2026-12-03) ─────────────────────────
+#
+# Owner (12-03): "pockit 을 따라 하지 말고 VelozPad 답게". The page is built from the
+# product's own parts — white boards like the app's pad, keycaps for every choice, and
+# the real app screens. Its face is the switcher: press an app on the "PC" row and the
+# phone below changes to that app's pad, the one thing VelozPad does that others don't.
+# Pure CSS (radio buttons), no script. Nothing here borrows the showcase rows, the
+# studio chips or the reel steps. The CSS is inline on these pages only, so site.css
+# and every other app's page stay byte-for-byte the same.
+
+DECK_SCREENS = ('hero', 'photo', 'browser', 'knob')   # app-<screen>_<lang>.jpg, in apps[] order
+DECK_GLYPHS = ('⌘', 'Aa', '↗', '{ }', '▶', '1·2')       # keys.items[] order
+
+_DECK_VARS_DARK = ('--ground:#0F1522;--ground-top:#121A2B;--sheet:#182033;--ink:#E7ECF6;--muted:#A3AEC4;'
+                   '--soft:#8D99B0;--line:#2A3550;--line-soft:#2A3550;--accent:#E8B45A;--mark:rgba(232,163,23,.42);'
+                   '--btn:#4F82F0;--btn-ink:#FFFFFF;--cap-b:#22304F;--cap-b-line:#34467A;--cap-b-ink:#BFD0FF;'
+                   '--cap-a:#4A3812;--cap-a-line:#7A5C1C;--cap-a-ink:#FCE7B8;--cap-g:#173A2E;--cap-g-line:#25624A;'
+                   '--cap-g-ink:#A8E6C9;--cap-base:#0A0F1A;--deck-shadow:0 18px 40px rgba(0,0,0,.45);'
+                   '--frame:#05080F;--link:#E8B45A')
+
+DECK_CSS = """
+html:root{--ground:#E8EFFC;--ground-top:#EEF4FF;--sheet:#FFFFFF;--ink:#16233D;--muted:#4A5873;--soft:#5F6B7E;
+  --line:#DCE4F2;--line-soft:#DCE4F2;--accent:#6E4E19;--mark:rgba(232,163,23,.38);--btn:#2559C9;--btn-ink:#FFFFFF;
+  --cap-b:#E4EBFA;--cap-b-line:#C9D7F4;--cap-b-ink:#1E4BB0;--cap-a:#FDF1D6;--cap-a-line:#F5DDA6;--cap-a-ink:#3A2A06;
+  --cap-g:#E0F2EA;--cap-g-line:#B6E0CD;--cap-g-ink:#17694A;--cap-base:#C3CEE2;
+  --deck-shadow:0 18px 40px rgba(30,60,140,.10);--frame:#16233D;--link:#B57A06}
+@media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){%DARK%}}
+html:root[data-theme="dark"]{%DARK%}
+html:root body{background:linear-gradient(180deg,var(--ground-top) 0,var(--ground) 720px) no-repeat,var(--ground)}
+.deckpage section{border-top:0;padding:64px 0}
+.deckpage h2{text-align:center;font-size:clamp(1.55rem,3.2vw,2.15rem)}
+.deckpage .lede{margin:14px auto 0;text-align:center;color:var(--muted);text-wrap:pretty}
+.deckpage h1,.deckpage h2,.deckpage h3,.deckpage .lede{word-break:keep-all;overflow-wrap:break-word}
+.deckpage .langnav{border:0;background:none;overflow:visible;gap:6px}
+.deckpage .langnav a{background:var(--sheet);border:1px solid var(--line);border-bottom:3px solid var(--cap-base);
+  border-radius:10px;color:var(--ink);font-weight:600;padding:3px 10px}
+.deckpage .langnav a+a{border-left:1px solid var(--line)}
+.deckpage .langnav a.on{background:var(--cap-a);border-color:var(--cap-a-line);color:var(--cap-a-ink);
+  border-bottom-width:1px;transform:translateY(2px)}
+.deckpage .masthead .meta{color:var(--soft)}
+.deck{background:var(--sheet);border:1px solid var(--line);border-radius:28px;box-shadow:var(--deck-shadow);
+  padding:28px;margin-top:34px}
+.d-hero{text-align:center;padding-top:60px!important;padding-bottom:30px!important}
+.d-hero h1{font-size:clamp(2.2rem,5.4vw,3.7rem);line-height:1.1;margin:0 auto 20px;max-width:18ch}
+.d-hero .mk{background:linear-gradient(transparent 64%,var(--mark) 64%,var(--mark) 90%,transparent 90%);
+  padding:0 .08em;border-radius:4px}
+.deckpage .btn-dark{background:var(--btn);color:var(--btn-ink)}
+.deckpage .hero-cta.solo .btn{height:56px;border-radius:16px;box-shadow:0 8px 20px rgba(37,89,201,.25)}
+/* the switcher */
+.d-switch{padding-top:20px!important}
+.d-sw{position:relative;max-width:1040px;margin-left:auto;margin-right:auto}
+.d-sw input{position:absolute;opacity:0;pointer-events:none}
+.sw-label{display:block;text-align:center;font-size:.86rem;font-weight:700;color:var(--soft);margin-bottom:12px}
+.caps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:70px;
+  padding:10px 12px;border-radius:18px;background:var(--cap-b);border:1px solid var(--cap-b-line);
+  border-bottom:4px solid var(--cap-base);cursor:pointer;font-weight:700;color:var(--ink);text-align:center;
+  line-height:1.3;transition:transform .12s ease,background .12s ease,border-color .12s ease;user-select:none}
+.cap small{font-weight:500;font-size:.76rem;color:var(--soft)}
+.cap:hover{border-color:var(--cap-a-line)}
+.sw-arrow{display:flex;flex-direction:column;align-items:center;gap:2px;margin:16px 0 14px;color:var(--soft);
+  font-size:.86rem;font-weight:700}
+.sw-arrow svg{width:22px;height:22px;stroke:var(--link);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.d-phone{position:relative;max-width:880px;margin:0 auto;border:10px solid var(--frame);border-radius:44px;
+  overflow:hidden;background:#DDE8FB}
+.d-phone img{display:block;width:100%;height:auto;opacity:0;transition:opacity .2s ease}
+.d-phone img+img{position:absolute;inset:0}
+/* keys */
+.keys{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:30px;align-items:center}
+.kgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kcap{border-radius:18px;padding:18px 14px 16px;text-align:center;border:1px solid var(--cap-b-line);
+  border-bottom:4px solid var(--cap-base);background:var(--cap-b)}
+.kcap .ico{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0 auto 10px;
+  border-radius:50%;background:var(--sheet);font-weight:800;font-size:1.15rem;color:var(--cap-b-ink);
+  font-family:var(--display)}
+.kcap.k2{background:var(--cap-a);border-color:var(--cap-a-line)}
+.kcap.k2 .ico{color:#B57A06}
+.kcap.k3{background:var(--cap-g);border-color:var(--cap-g-line)}
+.kcap.k3 .ico{color:var(--cap-g-ink)}
+.kcap h3{font-size:1rem}
+.kcap p{font-size:.86rem;color:var(--muted);margin-top:4px;line-height:1.45;word-break:keep-all;overflow-wrap:break-word}
+.knob{margin:0;text-align:center}
+.knob img{display:block;width:100%;max-width:230px;height:auto;margin:0 auto;border-radius:18px}
+.knob h3{margin-top:10px;font-size:1.05rem}
+.knob p{font-size:.88rem;color:var(--muted);margin-top:4px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
+.extras{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:22px}
+.extras .more{font-size:.86rem;font-weight:700;color:var(--soft);margin-right:4px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--sheet);border:1px solid var(--line);
+  border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:600;color:var(--ink)}
+.pill svg{width:15px;height:15px;flex:none;stroke:var(--link);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* presets */
+.pre{max-width:760px;margin-left:auto;margin-right:auto;padding:0;overflow:hidden}
+.pre{position:relative}
+.pre img{display:block;width:100%;height:auto}
+.pre::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(rgba(255,255,255,0),var(--sheet));pointer-events:none}
+/* demo */
+.laptop{max-width:880px;margin:34px auto 0}
+.laptop .lid{border:14px solid var(--frame);border-bottom-width:18px;border-radius:22px 22px 6px 6px;
+  overflow:hidden;background:#000;box-shadow:var(--deck-shadow)}
+.laptop video{display:block;width:100%;aspect-ratio:16/9}
+.laptop .base{height:12px;margin:0 -5%;border-radius:0 0 14px 14px;background:var(--cap-base)}
+.laptop figcaption{text-align:center;color:var(--soft);font-size:.86rem;margin-top:14px}
+/* the wire */
+.wire{display:flex;align-items:center;justify-content:center;list-style:none;padding:0;margin:34px 0 0}
+.wire li{display:flex}
+.wire .dash{flex:0 1 56px;min-width:22px;border-top:2px dashed var(--cap-base);margin:0 6px}
+.wire .pill{padding:10px 18px;font-size:.95rem;box-shadow:var(--deck-shadow)}
+.safe{list-style:none;padding:0;margin:26px auto 0;max-width:640px;display:grid;gap:8px}
+.safe li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.94rem;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
+.safe svg{width:17px;height:17px;flex:none;margin-top:3px;stroke:var(--cap-g-ink);fill:none;stroke-width:2.2;
+  stroke-linecap:round;stroke-linejoin:round}
+/* install + privacy */
+.deckpage .setup .card{border-radius:28px;border-color:var(--line);box-shadow:var(--deck-shadow);padding:28px}
+.deckpage .setup .step{display:inline-block;align-self:flex-start;background:var(--cap-a);border:1px solid var(--cap-a-line);
+  border-bottom-width:3px;border-radius:9px;padding:1px 10px;color:var(--cap-a-ink);letter-spacing:.02em}
+.d-privacy .lede{max-width:64ch;font-size:1rem}
+.d-privacy .lede a{color:var(--ink)}
+.deckpage footer{border-top:1px solid var(--line)}
+@media (max-width:860px){
+  .keys{grid-template-columns:1fr}
+  .kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .caps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wire{flex-direction:column}
+  .wire .dash{flex:none;height:18px;min-width:0;border-top:0;border-left:2px dashed var(--cap-base);margin:4px 0}
+}
+@media (max-width:520px){
+  .deckpage section{padding:44px 0}
+  .deck{padding:16px;border-radius:22px}
+  .d-phone{border-width:6px;border-radius:24px}
+  .kcap{padding:14px 10px 12px}
+  .kcap .ico{width:44px;height:44px}
+  .knob img{max-width:170px}
+  .laptop .lid{border-width:8px;border-bottom-width:10px;border-radius:14px 14px 4px 4px}
+  .deckpage .setup .card{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){.d-phone img,.cap{transition:none}}
+""".replace('%DARK%', _DECK_VARS_DARK)
+
+
+def _deck_switch_css(n):
+    """Per-choice rules for the switcher: the pressed cap and its screen."""
+    out = []
+    for i in range(n):
+        out.append(f'#sw-{i}:checked~.sw-row label[for=sw-{i}]{{background:var(--cap-a);border-color:var(--cap-a-line);'
+                   f'border-bottom-width:2px;transform:translateY(2px);color:var(--cap-a-ink)}}'
+                   f'#sw-{i}:focus-visible~.sw-row label[for=sw-{i}]{{outline:2px solid var(--btn);outline-offset:3px}}'
+                   f'#sw-{i}:checked~.d-phone .s{i}{{opacity:1}}')
+    return ''.join(out)
+
+
+LAZY = ' loading="lazy"'
+_ICON_LINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'
+_ICON_LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+_ICON_DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>'
+
+
+def deck_page(app, lang):
+    """Landing page for apps with `"layout": "deck"` (VelozPad, 2026-12-03). See DECK_CSS."""
+    L = app['landing']
+    T = L[lang]
+    depth = 1 if lang == 'en' else 2
+    up = '../' * (depth - 1)
+    base, slug = SITE['baseUrl'], app['slug']
+    A = f'{up}assets/'
+
+    head, mark, *rest = T['headline']
+    tail = rest[0] if rest else ''
+
+    sw = T['switcher']
+    radios = ''.join(f'<input type="radio" name="sw" id="sw-{i}"{" checked" if i == 0 else ""}>'
+                     for i in range(len(sw['apps'])))
+    caps = ''.join(f'<label class="cap" for="sw-{i}">{E(n)}<small>{E(app_name)}</small></label>'
+                   for i, (n, app_name) in enumerate(sw['apps']))
+    screens = ''.join(f'<img class="s{i}" src="{A}app-{DECK_SCREENS[i]}_{lang}.jpg" '
+                      f'alt="{E(sw["alt"].replace("{app}", app_name))}"{"" if i == 0 else LAZY}>'
+                      for i, (_, app_name) in enumerate(sw['apps']))
+
+    demo = L.get('demo')
+    demo_section = ''
+    if demo:
+        dtitle, dcap = demo[lang]
+        demo_section = (f'<section class="d-demo">\n  <h2>{E(dtitle)}</h2>\n'
+                        f'  <figure class="laptop"><div class="lid"><video src="{E(up + demo["src"])}" '
+                        f'poster="{E(up + demo["poster"])}" autoplay muted loop playsinline controls preload="metadata" '
+                        f'aria-label="{E(dtitle)}"></video></div><div class="base"></div>'
+                        f'<figcaption>{E(dcap)}</figcaption></figure>\n</section>\n')
+
+    K = T['keys']
+    kcaps = ''.join(f'<div class="kcap k{i % 3 + 1}"><span class="ico" aria-hidden="true">{E(DECK_GLYPHS[i])}</span>'
+                    f'<h3>{E(n)}</h3><p>{E(d)}</p></div>' for i, (n, d) in enumerate(K['items']))
+    extras = ''.join(f'<span class="pill">{E(x)}</span>' for x in K['extras'])
+
+    P, W = T['presets'], T['wire']
+    wire = '<li class="dash" aria-hidden="true"></li>'.join(
+        f'<li><span class="pill">{_ICON_LINK}{E(s)}</span></li>' for s in W['steps'])
+    safe = ''.join(f'<li>{_ICON_LOCK}<span>{E(s)}</span></li>' for s in W['safety'])
+
+    priv, close = T['privacySection'], T['close']
+    privacy_lede = priv['lede'].replace('{privacy}', f'<a href="{up}privacy/">{E(T["privacyLinkText"])}</a>')
+
+    hrefs = rel_hrefs(app, lang)
+    alternates = ''.join(f'\n<link rel="alternate" hreflang="{c}" href="{base}/{slug}/{lang_dir(c)}">'
+                         for c in langs_of(app))
+
+    body = f"""<div class="wrap themed deckpage">
+{masthead(depth, T['meta'], langnav(lang, hrefs))}
+
+<section class="d-hero">
+  <h1>{E(head)} <span class="mk">{E(mark)}</span>{E(tail)}</h1>
+  <p class="lede">{T['lede']}</p>
+  {hero_cta(app, lang)}
+</section>
+
+<section class="d-switch">
+  <h2>{E(sw['title'])}</h2>
+  <p class="lede">{E(sw['lede'])}</p>
+  <div class="deck d-sw">{radios}
+    <div class="sw-row"><span class="sw-label">{E(sw['label'])}</span><div class="caps">{caps}</div></div>
+    <div class="sw-arrow" aria-hidden="true">{_ICON_DOWN}<span>{E(sw['phone'])}</span></div>
+    <div class="d-phone">{screens}</div>
+  </div>
+</section>
+
+{demo_section}
+<section class="d-keys">
+  <h2>{E(K['title'])}</h2>
+  <p class="lede">{E(K['lede'])}</p>
+  <div class="deck keys">
+    <div class="kgrid">{kcaps}</div>
+    <figure class="knob"><img src="{A}app-knob-crop_{lang}.jpg" alt="{E(K['knobAlt'])}" loading="lazy">
+      <figcaption><h3>{E(K['knob'][0])}</h3><p>{E(K['knob'][1])}</p></figcaption></figure>
+  </div>
+  <div class="extras"><span class="more">{E(K['more'])}</span>{extras}</div>
+</section>
+
+<section class="d-presets">
+  <h2>{E(P['title'])}</h2>
+  <p class="lede">{E(P['lede'])}</p>
+  <div class="deck pre"><img src="{A}app-presets_{lang}.jpg" alt="{E(P['alt'])}" loading="lazy"></div>
+</section>
+
+<section class="d-wire">
+  <h2>{E(W['title'])}</h2>
+  <ol class="wire">{wire}</ol>
+  <ul class="safe">{safe}</ul>
+</section>
+
+<section id="start" class="d-start">
+  <h2>{E(close['title'])}</h2>
+  <p class="lede">{close['lede']}</p>
+  {setup_cards(app, lang)}
+</section>
+
+<section class="d-privacy">
+  <h2>{E(priv['title'])}</h2>
+  <p class="lede">{privacy_lede}</p>
+</section>
+
+{footer(depth, app, lang)}
+</div>"""
+
+    summary = {'ko': app.get('summaryKo'), 'ja': app.get('summaryJa'),
+               'es': app.get('summaryEs')}.get(lang) or app['summary']
+    style = f'\n<style>{DECK_CSS}{_deck_switch_css(len(sw["apps"]))}</style>'
+    return page(app['name'], body, depth, app.get('icon', '🎨'), summary,
+                lang=lang, head_extra=alternates + theme_head(app) + style)
 
 
 def showcase_page(app, lang):

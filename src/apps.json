@@ -4263,7 +4263,8 @@
         ]
       },
       "landing": {
-        "_note": "2026-12-03 대표님: 아이디어·연혁 구역 빼고 기능 위주(pockit·그림판프로 참고). showcase 행 = 그림 + 기능 설명, 아래 features 는 작은 기능 격자. 그림은 src/promo/velozpad (C안 앱 화면).",
+        "_note": "layout \"deck\" (2026-12-03, 대표님: pockit 따라 하지 말고 VelozPad 답게). build.py deck_page. 그림은 앱 화면 캡처(velozpad/assets/app-*). shots[0] 은 허브 카드·OG 용.",
+        "layout": "deck",
         "demo": {
           "src": "assets/velozpad-demo.mp4",
           "poster": "assets/velozpad-demo-poster.jpg",
@@ -4318,96 +4319,91 @@
             " that changes with the app you're in"
           ],
           "lede": "Buttons and a knob on your phone that press shortcuts, type text, open apps and run your scripts on the computer beside you. Bring Final Cut to the front and the phone turns into Final Cut's pad.",
-          "showcase": [
-            {
-              "img": "assets/c-switch_{lang}.jpg",
-              "tag": "Per-app switching",
-              "title": "Buttons that follow the app in front",
-              "text": "Link a pad to Final Cut, Photoshop, Safari or VS Code. When that app comes to the front on the computer, the phone switches to its pad; leave it and you land on the pad you chose, or stay where you were.",
-              "points": [
-                "The app it matched is shown at the top",
-                "One pad per app",
-                "Windows apps and macOS apps alike"
+          "switcher": {
+            "title": "Switch apps on the computer, and the phone switches too.",
+            "lede": "Link one pad to each app. Pick an app below.",
+            "label": "App in front on the PC",
+            "phone": "On the phone",
+            "apps": [
+              [
+                "Video editing",
+                "Final Cut Pro"
               ],
-              "alt": "Top: a video editor beside the phone's video buttons. Bottom: an image editor beside the Photoshop buttons"
-            },
-            {
-              "img": "assets/c-knob_{lang}.jpg",
-              "tag": "Knob",
-              "title": "A knob that keeps up",
-              "text": "Turn it for the timeline, brush size, tabs or zoom. Spin it fast and it takes big steps; lift your finger and it stops, instead of rolling on for seconds.",
-              "points": [
-                "A different job in each app",
-                "One shortcut for each direction",
-                "Press the knob for one more action"
+              [
+                "Photoshop",
+                "Adobe Photoshop"
               ],
-              "alt": "The phone's knob beside a timeline where a slow turn moves one frame and a fast spin moves ten"
-            },
-            {
-              "img": "assets/c-record_{lang}.jpg",
-              "tag": "Shortcut recording",
-              "title": "No key codes needed",
-              "text": "Tap record on the phone and press the keys on the computer. No key codes, no hunting for the ⌘ symbol. Give every button its own name, colour and icon.",
-              "points": [
-                "Shortcuts, typing, opening apps, play/pause",
-                "Chain several steps into one press",
-                "Drag buttons to rearrange them"
+              [
+                "Browser",
+                "Safari"
               ],
-              "alt": "Two pressed keys, ⌘ and C, with an arrow to the button editor marked Recording, where the Action field shows ⌘C"
-            },
-            {
-              "img": "assets/c-presets_{lang}.jpg",
-              "tag": "Ready-made setups",
-              "title": "Start from a ready-made setup",
-              "text": "Video editing, Photoshop, browsing and coding. Pick one and the buttons, the knob and the linked app all come in together. Use it as it is, or change it later.",
-              "points": [
-                "See the buttons before you pick",
-                "The linked app comes with it",
-                "Or start from an empty pad"
-              ],
-              "alt": "The ready-made setups sheet listing Photoshop, video editing and browser setups with button previews"
-            },
-            {
-              "img": "assets/c-safe_{lang}.jpg",
-              "tag": "Safety",
-              "title": "Pair once with a QR code",
-              "text": "Register a script on the computer and the phone can run it by name. The phone never sends a command, only which button was pressed. Pairing is one QR code on the computer's screen.",
-              "points": [
-                "Encrypted, and pinned to your computer",
-                "Devices you have not paired are turned away",
-                "Direct on your Wi-Fi, no server in between"
-              ],
-              "alt": "A laptop showing a pairing QR code and a phone's camera framing it, with two notes: encrypted; only scripts you registered run"
-            }
-          ],
-          "features": {
-            "eyebrow": "The small things",
-            "title": "Made for every day.",
+              [
+                "Code editor",
+                "Visual Studio Code"
+              ]
+            ],
+            "alt": "{app} in front: the phone shows the pad for that app, buttons and a knob"
+          },
+          "keys": {
+            "title": "One button, one job.",
+            "lede": "Give each button a name, colour and icon, and one of these jobs. Shortcuts are recorded by pressing them on the computer.",
             "items": [
               [
-                "Keys that fill the board",
-                "Choose fewer keys and they grow to fill the board. The knob can be turned off."
+                "Shortcuts",
+                "Press the keys on the computer to record. No key codes."
               ],
               [
-                "Phones and tablets",
-                "Lay it sideways. On tablets and unfolded phones the keys grow to fit the wider screen."
+                "Typing",
+                "Phrases you type often, a signature, an email address."
               ],
               [
-                "Keep the screen on",
-                "The phone can stay awake while you use it."
+                "Open an app",
+                "Bring an app on the computer straight to the front."
               ],
               [
-                "Back up and move",
-                "Export your buttons as one file and load them on another device."
+                "Your scripts",
+                "Run a script registered on the computer, by name."
               ],
               [
-                "macOS and Windows",
-                "The computer agent is free. Download it from this page."
+                "Play and volume",
+                "Play/pause, next track, volume."
               ],
               [
-                "Four languages",
-                "Korean, English, Japanese and Spanish. Follows your device, or change it in the app."
+                "Several steps",
+                "Chain actions into one press."
               ]
+            ],
+            "knob": [
+              "The knob",
+              "Turn it for the timeline, brush size or tabs. A different job in each app, and it stops the moment you let go."
+            ],
+            "knobAlt": "The knob on the phone, with \"Timeline\" under it",
+            "more": "Also",
+            "extras": [
+              "Tablets and foldables",
+              "Keys that fill the board",
+              "Keep the screen on",
+              "Back up and move",
+              "macOS and Windows",
+              "Four languages"
+            ]
+          },
+          "presets": {
+            "title": "Start from a ready-made setup.",
+            "lede": "Video editing, Photoshop, browsing and coding. Pick one and the buttons, the knob and the linked app come in together. Use it as it is, or change it later.",
+            "alt": "The ready-made setups screen: Photoshop, video editing and browser setups, each with a preview of its buttons"
+          },
+          "wire": {
+            "title": "Phone and computer, directly, on your Wi-Fi.",
+            "steps": [
+              "Install the agent on the PC",
+              "Pair once with a QR code",
+              "Press, and it runs on the PC"
+            ],
+            "safety": [
+              "The phone never sends commands, only which button was pressed.",
+              "The connection is encrypted and pinned to your computer.",
+              "No server in between, and devices you have not paired are turned away."
             ]
           },
           "privacySection": {
@@ -4428,96 +4424,91 @@
             "매크로패드"
           ],
           "lede": "휴대폰의 버튼과 노브로 옆에 있는 PC에서 단축키를 누르고, 글자를 입력하고, 앱을 열고, 스크립트를 실행합니다. PC에서 파이널컷을 앞으로 가져오면 휴대폰이 파이널컷 버튼으로 바뀝니다.",
-          "showcase": [
-            {
-              "img": "assets/c-switch_{lang}.jpg",
-              "tag": "앱별 자동 전환",
-              "title": "앞에 나온 앱에 맞춰 바뀌는 버튼",
-              "text": "화면을 파이널컷, 포토샵, Safari, VS Code에 연결해 두세요. PC에서 그 앱이 앞으로 나오면 휴대폰이 그 화면으로 바뀌고, 벗어나면 정해 둔 화면으로 가거나 그대로 머뭅니다.",
-              "points": [
-                "지금 어느 앱에 맞췄는지 맨 위에 표시",
-                "앱 하나에 화면 하나씩 연결",
-                "Windows 앱도 macOS 앱도"
+          "switcher": {
+            "title": "PC에서 앱을 바꾸면, 휴대폰 버튼도 바뀝니다.",
+            "lede": "앱마다 버튼 화면을 하나씩 연결해 두세요. 아래에서 앱을 골라 보세요.",
+            "label": "PC 앞 앱",
+            "phone": "휴대폰 화면",
+            "apps": [
+              [
+                "영상 편집",
+                "Final Cut Pro"
               ],
-              "alt": "위에는 영상 편집 창 옆에 휴대폰의 영상 편집 버튼, 아래에는 이미지 편집 창 옆에 포토샵 버튼"
-            },
-            {
-              "img": "assets/c-knob_{lang}.jpg",
-              "tag": "노브",
-              "title": "따라오는 노브",
-              "text": "타임라인, 브러시 크기, 탭 이동, 확대를 노브로 돌립니다. 빠르게 돌리면 크게 움직이고, 손을 떼면 몇 초씩 혼자 구르지 않고 바로 멈춥니다.",
-              "points": [
-                "앱마다 노브 역할을 따로",
-                "양쪽 방향에 단축키 하나씩",
-                "노브를 누르면 동작 하나 더"
+              [
+                "포토샵",
+                "Adobe Photoshop"
               ],
-              "alt": "휴대폰의 노브와, 천천히 돌리면 한 칸·확 돌리면 열 칸 가는 타임라인"
-            },
-            {
-              "img": "assets/c-record_{lang}.jpg",
-              "tag": "단축키 녹화",
-              "title": "키 코드는 몰라도 됩니다",
-              "text": "휴대폰에서 녹화를 누르고 PC에서 키를 누르세요. 키 코드도, ⌘ 기호 찾기도 필요 없습니다. 버튼마다 이름·색·아이콘을 정합니다.",
-              "points": [
-                "단축키, 글자 입력, 앱 열기, 재생·정지",
-                "여러 단계를 묶어 한 번에",
-                "버튼을 끌어서 자리 바꾸기"
+              [
+                "브라우저",
+                "Safari"
               ],
-              "alt": "눌린 ⌘, C 두 키에서 화살표가 녹화 중인 버튼 고치기 화면으로 이어지고, 동작 칸에 ⌘C가 들어가 있다"
-            },
-            {
-              "img": "assets/c-presets_{lang}.jpg",
-              "tag": "미리 만든 구성",
-              "title": "미리 만든 구성으로 바로",
-              "text": "영상 편집, 포토샵, 브라우저, 개발 도구. 고르면 버튼·노브·연결할 앱이 한 번에 들어옵니다. 그대로 쓰다가 고쳐도 됩니다.",
-              "points": [
-                "고르기 전에 버튼을 미리 보기",
-                "연결할 앱까지 함께 들어옴",
-                "빈 화면에서 직접 만들어도 됨"
-              ],
-              "alt": "포토샵, 영상 편집, 브라우저 구성이 버튼 미리보기와 함께 늘어선 미리 만들어 둔 구성 화면"
-            },
-            {
-              "img": "assets/c-safe_{lang}.jpg",
-              "tag": "안전",
-              "title": "QR 한 번으로 페어링",
-              "text": "PC에 스크립트를 등록하면 휴대폰에서 이름으로 실행합니다. 휴대폰은 명령을 보내지 않고 어느 버튼을 눌렀는지만 보냅니다. 페어링은 PC 화면의 QR 하나로 끝납니다.",
-              "points": [
-                "연결은 암호화, 이 PC에만 고정",
-                "페어링하지 않은 기기는 거절",
-                "같은 Wi-Fi 안에서 직접, 중간 서버 없음"
-              ],
-              "alt": "페어링 QR을 띄운 노트북과 그 QR을 비추는 휴대폰 카메라, 암호화 연결과 등록한 스크립트만 실행한다는 두 표시"
-            }
-          ],
-          "features": {
-            "eyebrow": "작은 것도 챙겼어요",
-            "title": "매일 쓰기 편하게.",
+              [
+                "코드 편집기",
+                "Visual Studio Code"
+              ]
+            ],
+            "alt": "{app} 앞: 그 앱에 맞춘 휴대폰 버튼 화면과 노브"
+          },
+          "keys": {
+            "title": "버튼 하나에 할 일 하나.",
+            "lede": "버튼마다 이름·색·아이콘을 정하고 아래 중 하나를 맡깁니다. 단축키는 PC에서 직접 눌러 녹화합니다.",
             "items": [
               [
-                "판을 꽉 채우는 키",
-                "칸 수를 줄이면 키가 커져 판을 꽉 채웁니다. 노브는 켜고 끌 수 있습니다."
+                "단축키",
+                "PC에서 눌러 녹화. 키 코드는 몰라도 됩니다."
               ],
               [
-                "휴대폰도 태블릿도",
-                "가로로 놓고 씁니다. 태블릿과 펼치는 폰에서는 키가 넓은 화면에 맞춰 커집니다."
+                "글자 입력",
+                "자주 쓰는 문장, 서명, 이메일 주소."
               ],
               [
-                "화면 켜 두기",
-                "쓰는 동안 휴대폰 화면이 꺼지지 않게 둘 수 있습니다."
+                "앱 열기",
+                "PC의 앱을 바로 앞으로 가져옵니다."
               ],
               [
-                "백업과 옮기기",
-                "버튼 구성을 파일 하나로 내보내고 다른 기기에서 불러옵니다."
+                "등록한 스크립트",
+                "PC에 등록한 스크립트를 이름으로 실행."
               ],
               [
-                "macOS와 Windows",
-                "PC용 에이전트는 무료입니다. 이 페이지에서 받습니다."
+                "재생·볼륨",
+                "재생·정지, 다음 곡, 소리 크기."
               ],
               [
-                "네 가지 언어",
-                "한국어·영어·일본어·스페인어. 기기 언어를 따르고, 앱 안에서도 바꿉니다."
+                "여러 단계",
+                "여러 동작을 묶어 한 번에."
               ]
+            ],
+            "knob": [
+              "노브",
+              "타임라인, 브러시 크기, 탭 이동을 돌려서. 앱마다 역할이 다르고, 손을 떼면 바로 멈춥니다."
+            ],
+            "knobAlt": "휴대폰 화면의 노브와 그 아래 \"타임라인\" 표시",
+            "more": "그리고",
+            "extras": [
+              "태블릿·펼치는 폰",
+              "판을 꽉 채우는 키",
+              "화면 켜 두기",
+              "백업과 옮기기",
+              "macOS·Windows",
+              "4개 언어"
+            ]
+          },
+          "presets": {
+            "title": "미리 만든 구성으로 바로 시작.",
+            "lede": "영상 편집, 포토샵, 브라우저, 개발 도구. 고르면 버튼·노브·연결할 앱이 한 번에 들어옵니다. 그대로 쓰다가 고쳐도 됩니다.",
+            "alt": "미리 만들어 둔 구성 화면: 포토샵, 영상 편집, 브라우저 구성이 버튼 미리보기와 함께 늘어서 있다"
+          },
+          "wire": {
+            "title": "같은 Wi-Fi에서 PC와 휴대폰이 직접.",
+            "steps": [
+              "PC에 에이전트 설치",
+              "QR 한 번으로 페어링",
+              "누르면 PC에서 실행"
+            ],
+            "safety": [
+              "휴대폰은 명령이 아니라 어느 버튼을 눌렀는지만 보냅니다.",
+              "연결은 암호화되고 이 PC에만 고정됩니다.",
+              "중간 서버가 없고, 페어링하지 않은 기기는 거절합니다."
             ]
           },
           "privacySection": {
@@ -4538,96 +4529,91 @@
             "マクロパッド"
           ],
           "lede": "スマートフォンのボタンとノブで、隣のPCのショートカットを押し、文字を入力し、アプリを開き、スクリプトを実行します。PCでFinal Cutを前面に出すと、スマートフォンがFinal Cut用のボタンに切り替わります。",
-          "showcase": [
-            {
-              "img": "assets/c-switch_{lang}.jpg",
-              "tag": "アプリ別の自動切り替え",
-              "title": "前面のアプリに合わせて変わるボタン",
-              "text": "画面をFinal Cut、Photoshop、Safari、VS Codeに紐づけておきます。PCでそのアプリが前面に来るとスマートフォンがその画面に切り替わり、離れると決めておいた画面に移るか、そのまま残ります。",
-              "points": [
-                "どのアプリに合わせたか上に表示",
-                "アプリ1つに画面1つを紐づけ",
-                "WindowsのアプリもmacOSのアプリも"
+          "switcher": {
+            "title": "PCでアプリを切り替えると、スマホのボタンも切り替わります。",
+            "lede": "アプリごとにボタン画面を1つずつ紐づけておきます。下でアプリを選んでみてください。",
+            "label": "PCの前面のアプリ",
+            "phone": "スマホの画面",
+            "apps": [
+              [
+                "動画編集",
+                "Final Cut Pro"
               ],
-              "alt": "上は動画編集ウィンドウの横にスマホの動画編集ボタン、下は画像編集ウィンドウの横にPhotoshopのボタン"
-            },
-            {
-              "img": "assets/c-knob_{lang}.jpg",
-              "tag": "ノブ",
-              "title": "ついてくるノブ",
-              "text": "タイムライン、ブラシサイズ、タブ移動、ズームをノブで回します。速く回すと大きく進み、指を離すと数秒も転がり続けずにすぐ止まります。",
-              "points": [
-                "アプリごとにノブの役割を別々に",
-                "左右それぞれにショートカット",
-                "ノブを押すともう1つの動作"
+              [
+                "Photoshop",
+                "Adobe Photoshop"
               ],
-              "alt": "スマホのノブと、ゆっくり回すと1コマ、勢いよく回すと10コマ進むタイムライン"
-            },
-            {
-              "img": "assets/c-record_{lang}.jpg",
-              "tag": "ショートカット録画",
-              "title": "キーコードは要りません",
-              "text": "スマートフォンで録画を押し、PCでキーを押してください。キーコードも、⌘記号を探す必要もありません。ボタンごとに名前・色・アイコンを決めます。",
-              "points": [
-                "ショートカット、文字入力、アプリを開く、再生・停止",
-                "複数のステップをまとめて一度に",
-                "ボタンをドラッグして並べ替え"
+              [
+                "ブラウザ",
+                "Safari"
               ],
-              "alt": "押された⌘とCの2つのキーから、録画中のボタン編集画面へ矢印が伸び、動作欄に⌘Cが入っている"
-            },
-            {
-              "img": "assets/c-presets_{lang}.jpg",
-              "tag": "用意された構成",
-              "title": "用意された構成からすぐに",
-              "text": "動画編集、Photoshop、ブラウザ、開発ツール。選ぶとボタン・ノブ・紐づけるアプリが一度に入ります。そのまま使って、後から変えても構いません。",
-              "points": [
-                "選ぶ前にボタンをプレビュー",
-                "紐づけるアプリも一緒に",
-                "空の画面から自分で作ってもOK"
-              ],
-              "alt": "Photoshop、動画編集、ブラウザの構成がボタンのプレビューと並ぶ、用意された構成の画面"
-            },
-            {
-              "img": "assets/c-safe_{lang}.jpg",
-              "tag": "安全",
-              "title": "QRコード1つでペアリング",
-              "text": "PCにスクリプトを登録すると、スマートフォンから名前で実行できます。スマートフォンはコマンドを送らず、どのボタンを押したかだけを送ります。ペアリングはPCの画面のQRコード1つで終わります。",
-              "points": [
-                "接続は暗号化、このPCだけに固定",
-                "ペアリングしていない端末は拒否",
-                "同じWi-Fi内で直接、間にサーバーなし"
-              ],
-              "alt": "ペアリング用QRを表示したノートPCと、それを映すスマホのカメラ。暗号化接続と、登録したスクリプトだけ実行の2つの表示"
-            }
-          ],
-          "features": {
-            "eyebrow": "小さなことも",
-            "title": "毎日使いやすく。",
+              [
+                "コードエディタ",
+                "Visual Studio Code"
+              ]
+            ],
+            "alt": "{app}が前面：そのアプリ用のスマホのボタン画面とノブ"
+          },
+          "keys": {
+            "title": "ボタン1つに、仕事1つ。",
+            "lede": "ボタンごとに名前・色・アイコンを決め、次のどれかを任せます。ショートカットはPCで実際に押して録画します。",
             "items": [
               [
-                "画面いっぱいのキー",
-                "キーの数を減らすと、キーが大きくなって画面を埋めます。ノブはオン・オフできます。"
+                "ショートカット",
+                "PCで押して録画。キーコードは要りません。"
               ],
               [
-                "スマホでもタブレットでも",
-                "横向きに置いて使います。タブレットや開いたフォルダブルでは、広い画面に合わせてキーが大きくなります。"
+                "文字入力",
+                "よく使う文、署名、メールアドレス。"
               ],
               [
-                "画面をつけたままに",
-                "使っている間、スマートフォンの画面が消えないようにできます。"
+                "アプリを開く",
+                "PCのアプリをすぐ前面に。"
               ],
               [
-                "バックアップと移行",
-                "ボタンの構成をファイル1つに書き出し、別の端末で読み込みます。"
+                "登録したスクリプト",
+                "PCに登録したスクリプトを名前で実行。"
               ],
               [
-                "macOSとWindows",
-                "PC用エージェントは無料です。このページからダウンロードできます。"
+                "再生・音量",
+                "再生・停止、次の曲、音量。"
               ],
               [
-                "4つの言語",
-                "日本語・韓国語・英語・スペイン語。端末の言語に従い、アプリ内でも変えられます。"
+                "複数のステップ",
+                "いくつかの動作をまとめて一度に。"
               ]
+            ],
+            "knob": [
+              "ノブ",
+              "タイムライン、ブラシサイズ、タブ移動を回して。アプリごとに役割が変わり、指を離すとすぐ止まります。"
+            ],
+            "knobAlt": "スマホの画面のノブと、その下の「タイムライン」表示",
+            "more": "ほかにも",
+            "extras": [
+              "タブレット・フォルダブル",
+              "画面いっぱいのキー",
+              "画面をつけたまま",
+              "バックアップと移行",
+              "macOS・Windows",
+              "4つの言語"
+            ]
+          },
+          "presets": {
+            "title": "用意された構成からすぐに。",
+            "lede": "動画編集、Photoshop、ブラウザ、開発ツール。選ぶとボタン・ノブ・紐づけるアプリが一度に入ります。そのまま使って、後から変えても構いません。",
+            "alt": "用意された構成の画面：Photoshop、動画編集、ブラウザの構成がボタンのプレビューと並んでいる"
+          },
+          "wire": {
+            "title": "同じWi-Fiで、PCとスマホが直接。",
+            "steps": [
+              "PCにエージェントを入れる",
+              "QRコード1つでペアリング",
+              "押すとPCで実行"
+            ],
+            "safety": [
+              "スマホはコマンドではなく、どのボタンを押したかだけを送ります。",
+              "接続は暗号化され、このPCだけに固定されます。",
+              "間にサーバーはなく、ペアリングしていない端末は拒否します。"
             ]
           },
           "privacySection": {
@@ -4649,96 +4635,91 @@
             " que cambia con la app que usa"
           ],
           "lede": "Botones y una rueda en el teléfono que pulsan atajos, escriben texto, abren apps y ejecutan sus scripts en el ordenador que tiene al lado. Traiga Final Cut al frente y el teléfono se convierte en el panel de Final Cut.",
-          "showcase": [
-            {
-              "img": "assets/c-switch_{lang}.jpg",
-              "tag": "Cambio por app",
-              "title": "Botones que siguen a la app que tiene delante",
-              "text": "Vincule un panel a Final Cut, Photoshop, Safari o VS Code. Cuando esa app pasa al frente en el ordenador, el teléfono cambia a su panel; al salir, va al panel que usted eligió o se queda donde estaba.",
-              "points": [
-                "Arriba se ve a qué app se ajustó",
-                "Un panel para cada app",
-                "Apps de Windows y de macOS"
+          "switcher": {
+            "title": "Cambie de app en el ordenador y el teléfono cambia también.",
+            "lede": "Vincule un panel a cada app. Elija una app aquí abajo.",
+            "label": "App al frente en el PC",
+            "phone": "En el teléfono",
+            "apps": [
+              [
+                "Edición de vídeo",
+                "Final Cut Pro"
               ],
-              "alt": "Arriba, un editor de vídeo junto a los botones de vídeo del teléfono; abajo, un editor de imagen junto a los botones de Photoshop"
-            },
-            {
-              "img": "assets/c-knob_{lang}.jpg",
-              "tag": "Rueda",
-              "title": "Una rueda que responde",
-              "text": "Gírela para la línea de tiempo, el tamaño del pincel, las pestañas o el zoom. Si gira rápido avanza a pasos largos; al levantar el dedo se detiene, en vez de seguir rodando varios segundos.",
-              "points": [
-                "Una función distinta en cada app",
-                "Un atajo para cada sentido",
-                "Pulse la rueda para una acción más"
+              [
+                "Photoshop",
+                "Adobe Photoshop"
               ],
-              "alt": "La rueda del teléfono junto a una línea de tiempo donde un giro lento avanza un cuadro y uno rápido avanza diez"
-            },
-            {
-              "img": "assets/c-record_{lang}.jpg",
-              "tag": "Grabar atajos",
-              "title": "Sin códigos de tecla",
-              "text": "Toque grabar en el teléfono y pulse las teclas en el ordenador. Sin códigos de tecla ni buscar el símbolo ⌘. Cada botón con su nombre, color e icono.",
-              "points": [
-                "Atajos, texto, abrir apps, reproducir o pausar",
-                "Encadene varios pasos en una pulsación",
-                "Arrastre los botones para reordenarlos"
+              [
+                "Navegador",
+                "Safari"
               ],
-              "alt": "Dos teclas pulsadas, ⌘ y C, con una flecha hacia el editor de botones marcado Grabando, donde el campo Acción muestra ⌘C"
-            },
-            {
-              "img": "assets/c-presets_{lang}.jpg",
-              "tag": "Configuraciones listas",
-              "title": "Empiece con una configuración lista",
-              "text": "Edición de vídeo, Photoshop, navegador y programación. Elija una y entran a la vez los botones, la rueda y la app vinculada. Úsela tal cual o cámbiela después.",
-              "points": [
-                "Vea los botones antes de elegir",
-                "La app vinculada viene incluida",
-                "O empiece desde un panel vacío"
-              ],
-              "alt": "La hoja de configuraciones listas con Photoshop, edición de vídeo y navegador, cada una con la vista previa de sus botones"
-            },
-            {
-              "img": "assets/c-safe_{lang}.jpg",
-              "tag": "Seguridad",
-              "title": "Empareje con un solo código QR",
-              "text": "Registre un script en el ordenador y el teléfono podrá ejecutarlo por su nombre. El teléfono nunca envía una orden: solo qué botón se pulsó. El emparejamiento es un código QR en la pantalla del ordenador.",
-              "points": [
-                "Conexión cifrada y ligada a su ordenador",
-                "Se rechazan los dispositivos no emparejados",
-                "Directo en su Wi-Fi, sin servidor en medio"
-              ],
-              "alt": "Un portátil con un código QR de emparejamiento y la cámara de un teléfono enfocándolo, con dos notas: conexión cifrada; solo se ejecutan sus scripts registrados"
-            }
-          ],
-          "features": {
-            "eyebrow": "Los detalles",
-            "title": "Hecho para el día a día.",
+              [
+                "Editor de código",
+                "Visual Studio Code"
+              ]
+            ],
+            "alt": "{app} al frente: el teléfono muestra el panel de esa app, con botones y rueda"
+          },
+          "keys": {
+            "title": "Un botón, una tarea.",
+            "lede": "Dé a cada botón un nombre, un color y un icono, y una de estas tareas. Los atajos se graban pulsándolos en el ordenador.",
             "items": [
               [
-                "Teclas que llenan el panel",
-                "Elija menos teclas y crecen hasta llenar el panel. La rueda se puede quitar."
+                "Atajos",
+                "Púlselos en el ordenador para grabarlos. Sin códigos de tecla."
               ],
               [
-                "Teléfonos y tabletas",
-                "Se usa en horizontal. En tabletas y teléfonos desplegados, las teclas crecen con la pantalla."
+                "Escribir texto",
+                "Frases frecuentes, una firma, un correo."
               ],
               [
-                "Pantalla encendida",
-                "El teléfono puede mantener la pantalla encendida mientras lo usa."
+                "Abrir una app",
+                "Trae al frente una app del ordenador."
               ],
               [
-                "Copia y traslado",
-                "Exporte sus botones en un solo archivo y cárguelos en otro dispositivo."
+                "Sus scripts",
+                "Ejecuta por su nombre un script registrado en el ordenador."
               ],
               [
-                "macOS y Windows",
-                "El agente para el ordenador es gratis. Descárguelo desde esta página."
+                "Reproducción y volumen",
+                "Reproducir/pausa, siguiente pista, volumen."
               ],
               [
-                "Cuatro idiomas",
-                "Coreano, inglés, japonés y español. Sigue el idioma del dispositivo o cámbielo en la app."
+                "Varios pasos",
+                "Encadene acciones en una pulsación."
               ]
+            ],
+            "knob": [
+              "La rueda",
+              "Gírela para la línea de tiempo, el pincel o las pestañas. Cambia de función en cada app y se detiene al soltarla."
+            ],
+            "knobAlt": "La rueda del teléfono, con \"Línea de tiempo\" debajo",
+            "more": "Además",
+            "extras": [
+              "Tabletas y plegables",
+              "Teclas que llenan el panel",
+              "Pantalla encendida",
+              "Copia y traslado",
+              "macOS y Windows",
+              "Cuatro idiomas"
+            ]
+          },
+          "presets": {
+            "title": "Empiece con una configuración lista.",
+            "lede": "Edición de vídeo, Photoshop, navegador y programación. Elija una y entran a la vez los botones, la rueda y la app vinculada. Úsela tal cual o cámbiela después.",
+            "alt": "La pantalla de configuraciones listas: Photoshop, edición de vídeo y navegador, cada una con una vista previa de sus botones"
+          },
+          "wire": {
+            "title": "Teléfono y ordenador, directamente, en su Wi-Fi.",
+            "steps": [
+              "Instale el agente en el PC",
+              "Empareje con un código QR",
+              "Pulse y se ejecuta en el PC"
+            ],
+            "safety": [
+              "El teléfono nunca envía órdenes: solo qué botón se pulsó.",
+              "La conexión va cifrada y ligada a su ordenador.",
+              "Sin servidor en medio; se rechazan los dispositivos no emparejados."
             ]
           },
           "privacySection": {
