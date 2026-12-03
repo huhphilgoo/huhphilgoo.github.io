@@ -4263,221 +4263,150 @@
         ]
       },
       "landing": {
+        "_note": "2026-12-03 대표님: 아이디어·연혁 구역 빼고 기능 위주(pockit·그림판프로 참고). showcase 행 = 그림 + 기능 설명, 아래 features 는 작은 기능 격자. 그림은 src/promo/velozpad (C안 앱 화면).",
         "demo": {
           "src": "assets/velozpad-demo.mp4",
           "poster": "assets/velozpad-demo-poster.jpg",
-          "en": ["See it work", "Phone and PC, 34 seconds — the phone's buttons press shortcuts on the PC"],
-          "ko": ["실제로 움직이는 모습", "휴대폰과 PC, 34초 — 휴대폰 버튼이 PC에서 단축키를 누릅니다 (영어 자막)"],
-          "ja": ["動いているところ", "スマホとPC、34秒 — スマホのボタンがPCでショートカットを押します（英語字幕）"],
-          "es": ["Míralo en acción", "Móvil y PC, 34 segundos: los botones del móvil pulsan atajos en el PC (subtítulos en inglés)"]
+          "en": [
+            "See it work",
+            "Phone and PC, 34 seconds — the phone's buttons press shortcuts on the PC"
+          ],
+          "ko": [
+            "실제로 움직이는 모습",
+            "휴대폰과 PC, 34초 — 휴대폰 버튼이 PC에서 단축키를 누릅니다 (영어 자막)"
+          ],
+          "ja": [
+            "動いているところ",
+            "スマホとPC、34秒 — スマホのボタンがPCでショートカットを押します（英語字幕）"
+          ],
+          "es": [
+            "Míralo en acción",
+            "Móvil y PC, 34 segundos: los botones del móvil pulsan atajos en el PC (subtítulos en inglés)"
+          ]
         },
         "shots": [
           {
             "src": {
-              "en": "assets/ad-hero_en.jpg",
-              "ko": "assets/ad-hero_ko.jpg",
-              "ja": "assets/ad-hero_ja.jpg",
-              "es": "assets/ad-hero_es.jpg"
+              "en": "assets/c-hero_en.jpg",
+              "ko": "assets/c-hero_ko.jpg",
+              "ja": "assets/c-hero_ja.jpg",
+              "es": "assets/c-hero_es.jpg"
             },
             "en": [
               "A phone lying in front of a laptop. The phone's Cut button glows; on the laptop's video timeline a clip is split at the playhead, with a 'Cut ⌘B' label",
               "Press Cut on the phone, and the clip on the computer splits."
             ],
             "ko": [
-              "노트북 앞에 놓인 폰. 폰의 컷 버튼이 빛나고, 노트북 영상 타임라인에서 재생 헤드 자리의 클립이 잘려 있으며 '컷 ⌘B' 표시가 떠 있다",
-              "폰에서 컷을 누르면, 컴퓨터의 클립이 잘립니다."
+              "노트북 앞에 놓인 휴대폰. 휴대폰의 컷 버튼이 빛나고, 노트북 영상 타임라인에서 재생 헤드 자리의 클립이 잘려 있으며 '컷 ⌘B' 표시가 떠 있다",
+              "휴대폰에서 컷을 누르면, PC의 클립이 잘립니다."
             ],
             "ja": [
               "ノートPCの前に置かれたスマホ。カットボタンが光り、PCの動画タイムラインでは再生ヘッドの位置でクリップが分かれ、「カット ⌘B」と表示されている",
               "スマホでカットを押すと、PCのクリップが分かれます。"
             ],
             "es": [
-              "Un móvil delante de un portátil. El botón Cortar del móvil brilla; en la línea de tiempo del portátil un clip queda dividido en el cabezal, con la etiqueta 'Cortar ⌘B'",
-              "Pulsa Cortar en el móvil y el clip del ordenador se divide."
-            ]
-          },
-          {
-            "src": {
-              "en": "assets/ad-switch_en.jpg",
-              "ko": "assets/ad-switch_ko.jpg",
-              "ja": "assets/ad-switch_ja.jpg",
-              "es": "assets/ad-switch_es.jpg"
-            },
-            "en": [
-              "Two rows: a video editor window beside the phone's video buttons, and an image editor window beside the phone's brush buttons",
-              "Change the app in front and the buttons change with it."
-            ],
-            "ko": [
-              "두 줄. 영상 편집 창 옆에는 폰의 영상 버튼, 이미지 편집 창 옆에는 폰의 브러시 버튼",
-              "앞에 나온 앱이 바뀌면 버튼도 따라 바뀝니다."
-            ],
-            "ja": [
-              "2段の図。動画編集ウィンドウの横にスマホの動画ボタン、画像編集ウィンドウの横にスマホのブラシボタン",
-              "前面のアプリが替わると、ボタンもついてきます。"
-            ],
-            "es": [
-              "Dos filas: una ventana de edición de vídeo junto a los botones de vídeo del móvil, y una de edición de imagen junto a los botones de pincel",
-              "Cambia la app que tienes delante y los botones cambian con ella."
-            ]
-          },
-          {
-            "src": {
-              "en": "assets/ad-safe_en.jpg",
-              "ko": "assets/ad-safe_ko.jpg",
-              "ja": "assets/ad-safe_ja.jpg",
-              "es": "assets/ad-safe_es.jpg"
-            },
-            "en": [
-              "A laptop showing a pairing QR code, and a phone's camera framing it, with two notes: encrypted, paired devices only; only scripts you registered run",
-              "One QR code to pair. What runs is decided on the computer."
-            ],
-            "ko": [
-              "페어링 QR을 띄운 노트북과, 그 QR을 비추는 폰 카메라. '암호화 연결 · 페어링한 기기만', 'PC에 등록한 스크립트만 실행' 두 표시",
-              "QR 한 번으로 페어링. 무엇을 실행할지는 컴퓨터가 정합니다."
-            ],
-            "ja": [
-              "ペアリング用QRを表示したノートPCと、それを映すスマホのカメラ。「暗号化接続 · ペアリングした端末だけ」「PCに登録したスクリプトだけ実行」の2つの表示",
-              "QRひとつでペアリング。何を実行するかはPCが決めます。"
-            ],
-            "es": [
-              "Un portátil con un código QR de emparejamiento y la cámara de un móvil enfocándolo, con dos notas: conexión cifrada solo con dispositivos emparejados; solo se ejecutan tus scripts registrados",
-              "Un QR para emparejar. Qué se ejecuta lo decide el ordenador."
-            ]
-          },
-          {
-            "src": {
-              "en": "assets/ad-record_en.jpg",
-              "ko": "assets/ad-record_ko.jpg",
-              "ja": "assets/ad-record_ja.jpg",
-              "es": "assets/ad-record_es.jpg"
-            },
-            "en": [
-              "Two keycaps, ⌘ and C, pressed down, with an arrow to the button editor marked Recording, where the Action field shows ⌘C",
-              "Press the shortcut on the computer; the editor records it."
-            ],
-            "ko": [
-              "눌린 ⌘, C 두 키캡에서 화살표가 '녹화 중' 표시가 붙은 버튼 편집 화면으로 이어지고, 동작 칸에 ⌘C가 들어가 있다",
-              "컴퓨터에서 단축키를 누르면 편집 화면이 그대로 받아 적습니다."
-            ],
-            "ja": [
-              "押された⌘とCの2つのキーから、「録画中」のボタン編集画面へ矢印が伸び、動作欄に⌘Cが入っている",
-              "PCでショートカットを押すと、編集画面がそのまま記録します。"
-            ],
-            "es": [
-              "Dos teclas pulsadas, ⌘ y C, con una flecha hacia el editor de botones marcado Grabando, donde el campo Acción muestra ⌘C",
-              "Pulsa el atajo en el ordenador y el editor lo registra."
-            ]
-          },
-          {
-            "src": {
-              "en": "assets/ad-knob_en.jpg",
-              "ko": "assets/ad-knob_ko.jpg",
-              "ja": "assets/ad-knob_ja.jpg",
-              "es": "assets/ad-knob_es.jpg"
-            },
-            "en": [
-              "The phone's aluminium knob with a motion arc, beside a timeline where a slow turn moves one frame and a fast spin moves ten",
-              "A slow turn moves one frame; a fast spin moves ten."
-            ],
-            "ko": [
-              "움직임 호가 그려진 폰의 알루미늄 노브와, 천천히 돌리면 한 칸·확 돌리면 열 칸 가는 타임라인",
-              "천천히 돌리면 한 칸, 확 돌리면 열 칸."
-            ],
-            "ja": [
-              "動きの弧が描かれたスマホのアルミのノブと、ゆっくり回すと1コマ、勢いよく回すと10コマ進むタイムライン",
-              "ゆっくり回せば1コマ、勢いよく回せば10コマ。"
-            ],
-            "es": [
-              "La rueda de aluminio del móvil con un arco de movimiento, junto a una línea de tiempo donde un giro lento avanza un cuadro y uno rápido avanza diez",
-              "Un giro lento avanza un cuadro; uno rápido, diez."
+              "Un teléfono delante de un portátil. El botón Cortar del teléfono brilla; en la línea de tiempo del portátil un clip queda dividido en el cabezal, con la etiqueta 'Cortar ⌘B'",
+              "Pulse Cortar en el teléfono y el clip del ordenador se divide."
             ]
           }
         ],
         "en": {
-          "meta": "Free · iPhone &amp; Android",
+          "meta": "Free · iOS &amp; Android",
           "headline": [
             "A",
             "macro pad",
             " that changes with the app you're in"
           ],
           "lede": "Buttons and a knob on your phone that press shortcuts, type text, open apps and run your scripts on the computer beside you. Bring Final Cut to the front and the phone turns into Final Cut's pad.",
-          "idea": {
-            "eyebrow": "The idea",
-            "title": "A macro pad should know which app you are in.",
-            "lede": "A hardware pad holds one set of keys until you change it yourself. VelozPad watches which app is in front on the computer and swaps the phone's buttons to match — timeline keys in Final Cut, brushes in Photoshop. The pad is the phone you already carry."
-          },
-          "leftOutTitle": "Deliberately left out",
-          "leftOut": [
-            "Typing shell commands on the phone",
-            "Accounts and sign-in",
-            "A server in the middle of your keystrokes",
-            "Config files to set it up",
-            "Key codes you have to look up",
-            "Another gadget on the desk"
-          ],
-          "remainsTitle": "What's left",
-          "remains": [
-            "Up to fifteen buttons and a knob on each pad",
-            "Pads that follow the app in front on the computer",
-            "Shortcuts recorded by pressing them on the computer",
-            "Text, app launch, media keys and multi-step sequences",
-            "Scripts you register on the computer, run by name",
-            "Korean, English, Japanese and Spanish"
+          "showcase": [
+            {
+              "img": "assets/c-switch_{lang}.jpg",
+              "tag": "Per-app switching",
+              "title": "Buttons that follow the app in front",
+              "text": "Link a pad to Final Cut, Photoshop, Safari or VS Code. When that app comes to the front on the computer, the phone switches to its pad; leave it and you land on the pad you chose, or stay where you were.",
+              "points": [
+                "The app it matched is shown at the top",
+                "One pad per app",
+                "Windows apps and macOS apps alike"
+              ],
+              "alt": "Top: a video editor beside the phone's video buttons. Bottom: an image editor beside the Photoshop buttons"
+            },
+            {
+              "img": "assets/c-knob_{lang}.jpg",
+              "tag": "Knob",
+              "title": "A knob that keeps up",
+              "text": "Turn it for the timeline, brush size, tabs or zoom. Spin it fast and it takes big steps; lift your finger and it stops, instead of rolling on for seconds.",
+              "points": [
+                "A different job in each app",
+                "One shortcut for each direction",
+                "Press the knob for one more action"
+              ],
+              "alt": "The phone's knob beside a timeline where a slow turn moves one frame and a fast spin moves ten"
+            },
+            {
+              "img": "assets/c-record_{lang}.jpg",
+              "tag": "Shortcut recording",
+              "title": "No key codes needed",
+              "text": "Tap record on the phone and press the keys on the computer. No key codes, no hunting for the ⌘ symbol. Give every button its own name, colour and icon.",
+              "points": [
+                "Shortcuts, typing, opening apps, play/pause",
+                "Chain several steps into one press",
+                "Drag buttons to rearrange them"
+              ],
+              "alt": "Two pressed keys, ⌘ and C, with an arrow to the button editor marked Recording, where the Action field shows ⌘C"
+            },
+            {
+              "img": "assets/c-presets_{lang}.jpg",
+              "tag": "Ready-made setups",
+              "title": "Start from a ready-made setup",
+              "text": "Video editing, Photoshop, browsing and coding. Pick one and the buttons, the knob and the linked app all come in together. Use it as it is, or change it later.",
+              "points": [
+                "See the buttons before you pick",
+                "The linked app comes with it",
+                "Or start from an empty pad"
+              ],
+              "alt": "The ready-made setups sheet listing Photoshop, video editing and browser setups with button previews"
+            },
+            {
+              "img": "assets/c-safe_{lang}.jpg",
+              "tag": "Safety",
+              "title": "Pair once with a QR code",
+              "text": "Register a script on the computer and the phone can run it by name. The phone never sends a command, only which button was pressed. Pairing is one QR code on the computer's screen.",
+              "points": [
+                "Encrypted, and pinned to your computer",
+                "Devices you have not paired are turned away",
+                "Direct on your Wi-Fi, no server in between"
+              ],
+              "alt": "A laptop showing a pairing QR code and a phone's camera framing it, with two notes: encrypted; only scripts you registered run"
+            }
           ],
           "features": {
-            "eyebrow": "What's in it",
-            "title": "Six things, done properly.",
+            "eyebrow": "The small things",
+            "title": "Made for every day.",
             "items": [
               [
-                "It follows the app in front",
-                "Link a pad to Final Cut, Photoshop, Safari or VS Code. When that app comes to the front, the phone switches to its pad; leave it and you land on the pad you chose, or stay where you were."
+                "Keys that fill the board",
+                "Choose fewer keys and they grow to fill the board. The knob can be turned off."
               ],
               [
-                "A knob that keeps up",
-                "Turn it for the timeline, brush size or volume. Spin it fast and it takes big steps; lift your finger and it stops, instead of rolling on for seconds."
+                "Phones and tablets",
+                "Lay it sideways. On tablets and unfolded phones the keys grow to fit the wider screen."
               ],
               [
-                "Record a shortcut by pressing it",
-                "Tap record on the phone and press the keys on the computer. No key codes, no hunting for the ⌘ symbol."
+                "Keep the screen on",
+                "The phone can stay awake while you use it."
               ],
               [
-                "More than one key",
-                "Type a line of text, open an app, play or pause, or chain steps: open the app, wait, press the shortcut."
+                "Back up and move",
+                "Export your buttons as one file and load them on another device."
               ],
               [
-                "Scripts stay on the computer",
-                "Register a script on the computer and the phone can run it by name. The phone never sends a command — only which button was pressed."
+                "macOS and Windows",
+                "The computer agent is free. Download it from this page."
               ],
               [
-                "Paired, not just connected",
-                "Pairing is a QR code on the computer's screen. After that the connection is encrypted and pinned to your computer, and a device you have not paired is turned away."
-              ]
-            ]
-          },
-          "story": {
-            "eyebrow": "Where it came from",
-            "title": "Built for one desk, then made safe.",
-            "paragraphs": [
-              "It started with one question: could a button on a phone press <strong>⌘C</strong> on a computer? The first build did exactly that, over the local network, in <strong>September 2026</strong>.",
-              "Everything after that was about not being dangerous. A phone that can make a computer do things is a remote control for it, so pairing, encryption and a rule that <strong>scripts live only on the computer</strong> came before any of the features above.",
-              "Then the part that makes it worth having: the pad follows the app in front. It has since driven the same computer from both iOS and Android devices."
-            ],
-            "timeline": [
-              [
-                "2026.09",
-                "A button on a phone presses ⌘C on a computer"
-              ],
-              [
-                "2026.09",
-                "Pairing, encryption and switching by app"
-              ],
-              [
-                "2026.09",
-                "Running on an Android tablet"
-              ],
-              [
-                "Now",
-                "Coming to the App Store and Google Play"
+                "Four languages",
+                "Korean, English, Japanese and Spanish. Follows your device, or change it in the app."
               ]
             ]
           },
@@ -4493,89 +4422,101 @@
           }
         },
         "ko": {
-          "meta": "무료 · iPhone · Android",
+          "meta": "무료 · iOS · Android",
           "headline": [
             "지금 쓰는 앱에 맞춰 바뀌는",
             "매크로패드"
           ],
           "lede": "휴대폰의 버튼과 노브로 옆에 있는 PC에서 단축키를 누르고, 글자를 입력하고, 앱을 열고, 스크립트를 실행합니다. PC에서 파이널컷을 앞으로 가져오면 휴대폰이 파이널컷 버튼으로 바뀝니다.",
-          "idea": {
-            "eyebrow": "아이디어",
-            "title": "매크로패드는 지금 어느 앱인지 알아야 합니다.",
-            "lede": "하드웨어 매크로패드는 손으로 바꾸기 전까지 같은 키를 들고 있습니다. VelozPad는 PC에서 앞에 나온 앱을 보고 휴대폰의 버튼을 그 앱에 맞게 바꿉니다. 파이널컷에서는 타임라인, 포토샵에서는 브러시. 매크로패드는 이미 들고 다니는 휴대폰입니다."
-          },
-          "leftOutTitle": "일부러 뺀 것",
-          "leftOut": [
-            "휴대폰에서 셸 명령 입력",
-            "계정과 로그인",
-            "키 입력 사이에 끼는 서버",
-            "설정 파일 편집",
-            "찾아봐야 하는 키 코드",
-            "책상 위의 또 다른 기기"
-          ],
-          "remainsTitle": "그래서 남은 것",
-          "remains": [
-            "화면마다 버튼 최대 15개와 노브 하나",
-            "PC에서 앞에 나온 앱을 따라가는 화면",
-            "PC에서 직접 눌러 녹화하는 단축키",
-            "텍스트 입력, 앱 실행, 미디어 키, 여러 단계 묶기",
-            "PC에 등록한 스크립트를 이름으로 실행",
-            "한국어·영어·일본어·스페인어"
+          "showcase": [
+            {
+              "img": "assets/c-switch_{lang}.jpg",
+              "tag": "앱별 자동 전환",
+              "title": "앞에 나온 앱에 맞춰 바뀌는 버튼",
+              "text": "화면을 파이널컷, 포토샵, Safari, VS Code에 연결해 두세요. PC에서 그 앱이 앞으로 나오면 휴대폰이 그 화면으로 바뀌고, 벗어나면 정해 둔 화면으로 가거나 그대로 머뭅니다.",
+              "points": [
+                "지금 어느 앱에 맞췄는지 맨 위에 표시",
+                "앱 하나에 화면 하나씩 연결",
+                "Windows 앱도 macOS 앱도"
+              ],
+              "alt": "위에는 영상 편집 창 옆에 휴대폰의 영상 편집 버튼, 아래에는 이미지 편집 창 옆에 포토샵 버튼"
+            },
+            {
+              "img": "assets/c-knob_{lang}.jpg",
+              "tag": "노브",
+              "title": "따라오는 노브",
+              "text": "타임라인, 브러시 크기, 탭 이동, 확대를 노브로 돌립니다. 빠르게 돌리면 크게 움직이고, 손을 떼면 몇 초씩 혼자 구르지 않고 바로 멈춥니다.",
+              "points": [
+                "앱마다 노브 역할을 따로",
+                "양쪽 방향에 단축키 하나씩",
+                "노브를 누르면 동작 하나 더"
+              ],
+              "alt": "휴대폰의 노브와, 천천히 돌리면 한 칸·확 돌리면 열 칸 가는 타임라인"
+            },
+            {
+              "img": "assets/c-record_{lang}.jpg",
+              "tag": "단축키 녹화",
+              "title": "키 코드는 몰라도 됩니다",
+              "text": "휴대폰에서 녹화를 누르고 PC에서 키를 누르세요. 키 코드도, ⌘ 기호 찾기도 필요 없습니다. 버튼마다 이름·색·아이콘을 정합니다.",
+              "points": [
+                "단축키, 글자 입력, 앱 열기, 재생·정지",
+                "여러 단계를 묶어 한 번에",
+                "버튼을 끌어서 자리 바꾸기"
+              ],
+              "alt": "눌린 ⌘, C 두 키에서 화살표가 녹화 중인 버튼 고치기 화면으로 이어지고, 동작 칸에 ⌘C가 들어가 있다"
+            },
+            {
+              "img": "assets/c-presets_{lang}.jpg",
+              "tag": "미리 만든 구성",
+              "title": "미리 만든 구성으로 바로",
+              "text": "영상 편집, 포토샵, 브라우저, 개발 도구. 고르면 버튼·노브·연결할 앱이 한 번에 들어옵니다. 그대로 쓰다가 고쳐도 됩니다.",
+              "points": [
+                "고르기 전에 버튼을 미리 보기",
+                "연결할 앱까지 함께 들어옴",
+                "빈 화면에서 직접 만들어도 됨"
+              ],
+              "alt": "포토샵, 영상 편집, 브라우저 구성이 버튼 미리보기와 함께 늘어선 미리 만들어 둔 구성 화면"
+            },
+            {
+              "img": "assets/c-safe_{lang}.jpg",
+              "tag": "안전",
+              "title": "QR 한 번으로 페어링",
+              "text": "PC에 스크립트를 등록하면 휴대폰에서 이름으로 실행합니다. 휴대폰은 명령을 보내지 않고 어느 버튼을 눌렀는지만 보냅니다. 페어링은 PC 화면의 QR 하나로 끝납니다.",
+              "points": [
+                "연결은 암호화, 이 PC에만 고정",
+                "페어링하지 않은 기기는 거절",
+                "같은 Wi-Fi 안에서 직접, 중간 서버 없음"
+              ],
+              "alt": "페어링 QR을 띄운 노트북과 그 QR을 비추는 휴대폰 카메라, 암호화 연결과 등록한 스크립트만 실행한다는 두 표시"
+            }
           ],
           "features": {
-            "eyebrow": "들어 있는 것",
-            "title": "여섯 가지, 제대로.",
+            "eyebrow": "작은 것도 챙겼어요",
+            "title": "매일 쓰기 편하게.",
             "items": [
               [
-                "앞에 나온 앱을 따라갑니다",
-                "화면을 파이널컷, 포토샵, Safari, VS Code에 연결해 두세요. 그 앱이 앞으로 나오면 휴대폰이 그 화면으로 바뀌고, 벗어나면 정해 둔 화면으로 가거나 그대로 머뭅니다."
+                "판을 꽉 채우는 키",
+                "칸 수를 줄이면 키가 커져 판을 꽉 채웁니다. 노브는 켜고 끌 수 있습니다."
               ],
               [
-                "따라오는 노브",
-                "타임라인, 브러시 크기, 볼륨을 돌립니다. 빠르게 돌리면 크게 움직이고, 손을 떼면 몇 초씩 혼자 구르지 않고 바로 멈춥니다."
+                "휴대폰도 태블릿도",
+                "가로로 놓고 씁니다. 태블릿과 펼치는 폰에서는 키가 넓은 화면에 맞춰 커집니다."
               ],
               [
-                "눌러서 녹화하는 단축키",
-                "휴대폰에서 녹화를 누르고 PC에서 키를 누르세요. 키 코드도, ⌘ 기호 찾기도 필요 없습니다."
+                "화면 켜 두기",
+                "쓰는 동안 휴대폰 화면이 꺼지지 않게 둘 수 있습니다."
               ],
               [
-                "키 하나 이상",
-                "글자 한 줄 입력, 앱 열기, 재생·정지, 그리고 여러 단계 묶기. 앱을 열고, 기다렸다가, 단축키를 누릅니다."
+                "백업과 옮기기",
+                "버튼 구성을 파일 하나로 내보내고 다른 기기에서 불러옵니다."
               ],
               [
-                "스크립트는 PC에만",
-                "PC에 스크립트를 등록하면 휴대폰에서 이름으로 실행할 수 있습니다. 휴대폰은 명령을 보내지 않습니다. 어느 버튼을 눌렀는지만 보냅니다."
+                "macOS와 Windows",
+                "PC용 에이전트는 무료입니다. 이 페이지에서 받습니다."
               ],
               [
-                "연결이 아니라 페어링",
-                "페어링은 PC 화면의 QR 코드 하나로 끝납니다. 그 뒤로 연결은 암호화되고 이용자의 PC에만 고정되며, 페어링하지 않은 기기는 들어오지 못합니다."
-              ]
-            ]
-          },
-          "story": {
-            "eyebrow": "어디서 왔나",
-            "title": "책상 하나를 위해 만들고, 안전하게 다듬었습니다.",
-            "paragraphs": [
-              "질문 하나에서 시작했습니다. 휴대폰의 버튼이 PC에서 <strong>⌘C</strong>를 누를 수 있을까? 첫 빌드가 로컬 네트워크로 바로 그 일을 해낸 것이 <strong>2026년 9월</strong>입니다.",
-              "그다음은 전부 위험하지 않게 만드는 일이었습니다. PC를 움직이는 휴대폰은 그 PC의 리모컨이기 때문에, 페어링과 암호화, 그리고 <strong>스크립트는 PC에만 둔다</strong>는 원칙이 위의 어떤 기능보다 먼저 들어갔습니다.",
-              "그리고 이 앱을 가질 이유가 되는 부분, 앞에 나온 앱을 따라가는 화면이 붙었습니다. 지금은 같은 PC를 iOS와 Android 기기 양쪽에서 움직여 봤습니다."
-            ],
-            "timeline": [
-              [
-                "2026.09",
-                "휴대폰 버튼으로 PC에서 ⌘C"
-              ],
-              [
-                "2026.09",
-                "페어링, 암호화, 앱별 자동 전환"
-              ],
-              [
-                "2026.09",
-                "Android 태블릿에서 동작"
-              ],
-              [
-                "지금",
-                "App Store · Google Play 출시 준비 중"
+                "네 가지 언어",
+                "한국어·영어·일본어·스페인어. 기기 언어를 따르고, 앱 안에서도 바꿉니다."
               ]
             ]
           },
@@ -4591,89 +4532,101 @@
           }
         },
         "ja": {
-          "meta": "無料 · iPhone · Android",
+          "meta": "無料 · iOS · Android",
           "headline": [
             "アプリに合わせて変わる、",
             "マクロパッド"
           ],
           "lede": "スマートフォンのボタンとノブで、隣のPCのショートカットを押し、文字を入力し、アプリを開き、スクリプトを実行します。PCでFinal Cutを前面に出すと、スマートフォンがFinal Cut用のボタンに切り替わります。",
-          "idea": {
-            "eyebrow": "アイデア",
-            "title": "マクロパッドは、いまどのアプリなのかを知っているべきです。",
-            "lede": "ハードウェアのマクロパッドは、自分で切り替えるまで同じキーのままです。VelozPadはPCで前面にあるアプリを見て、スマートフォンのボタンをそのアプリに合わせて入れ替えます。Final Cutならタイムライン、Photoshopならブラシ。マクロパッドは、いつも持ち歩いているスマートフォンです。"
-          },
-          "leftOutTitle": "あえて入れなかったもの",
-          "leftOut": [
-            "スマートフォンからのシェルコマンド入力",
-            "アカウントとログイン",
-            "キー入力のあいだに挟まるサーバー",
-            "設定ファイルの編集",
-            "調べないとわからないキーコード",
-            "机の上にもう1台の機械"
-          ],
-          "remainsTitle": "そうして残ったもの",
-          "remains": [
-            "画面ごとに最大15個のボタンとノブが1つ",
-            "PCで前面のアプリについていく画面",
-            "PCで実際に押して録画するショートカット",
-            "テキスト入力、アプリ起動、メディアキー、複数ステップのまとめ",
-            "PCに登録したスクリプトを名前で実行",
-            "韓国語・英語・日本語・スペイン語"
+          "showcase": [
+            {
+              "img": "assets/c-switch_{lang}.jpg",
+              "tag": "アプリ別の自動切り替え",
+              "title": "前面のアプリに合わせて変わるボタン",
+              "text": "画面をFinal Cut、Photoshop、Safari、VS Codeに紐づけておきます。PCでそのアプリが前面に来るとスマートフォンがその画面に切り替わり、離れると決めておいた画面に移るか、そのまま残ります。",
+              "points": [
+                "どのアプリに合わせたか上に表示",
+                "アプリ1つに画面1つを紐づけ",
+                "WindowsのアプリもmacOSのアプリも"
+              ],
+              "alt": "上は動画編集ウィンドウの横にスマホの動画編集ボタン、下は画像編集ウィンドウの横にPhotoshopのボタン"
+            },
+            {
+              "img": "assets/c-knob_{lang}.jpg",
+              "tag": "ノブ",
+              "title": "ついてくるノブ",
+              "text": "タイムライン、ブラシサイズ、タブ移動、ズームをノブで回します。速く回すと大きく進み、指を離すと数秒も転がり続けずにすぐ止まります。",
+              "points": [
+                "アプリごとにノブの役割を別々に",
+                "左右それぞれにショートカット",
+                "ノブを押すともう1つの動作"
+              ],
+              "alt": "スマホのノブと、ゆっくり回すと1コマ、勢いよく回すと10コマ進むタイムライン"
+            },
+            {
+              "img": "assets/c-record_{lang}.jpg",
+              "tag": "ショートカット録画",
+              "title": "キーコードは要りません",
+              "text": "スマートフォンで録画を押し、PCでキーを押してください。キーコードも、⌘記号を探す必要もありません。ボタンごとに名前・色・アイコンを決めます。",
+              "points": [
+                "ショートカット、文字入力、アプリを開く、再生・停止",
+                "複数のステップをまとめて一度に",
+                "ボタンをドラッグして並べ替え"
+              ],
+              "alt": "押された⌘とCの2つのキーから、録画中のボタン編集画面へ矢印が伸び、動作欄に⌘Cが入っている"
+            },
+            {
+              "img": "assets/c-presets_{lang}.jpg",
+              "tag": "用意された構成",
+              "title": "用意された構成からすぐに",
+              "text": "動画編集、Photoshop、ブラウザ、開発ツール。選ぶとボタン・ノブ・紐づけるアプリが一度に入ります。そのまま使って、後から変えても構いません。",
+              "points": [
+                "選ぶ前にボタンをプレビュー",
+                "紐づけるアプリも一緒に",
+                "空の画面から自分で作ってもOK"
+              ],
+              "alt": "Photoshop、動画編集、ブラウザの構成がボタンのプレビューと並ぶ、用意された構成の画面"
+            },
+            {
+              "img": "assets/c-safe_{lang}.jpg",
+              "tag": "安全",
+              "title": "QRコード1つでペアリング",
+              "text": "PCにスクリプトを登録すると、スマートフォンから名前で実行できます。スマートフォンはコマンドを送らず、どのボタンを押したかだけを送ります。ペアリングはPCの画面のQRコード1つで終わります。",
+              "points": [
+                "接続は暗号化、このPCだけに固定",
+                "ペアリングしていない端末は拒否",
+                "同じWi-Fi内で直接、間にサーバーなし"
+              ],
+              "alt": "ペアリング用QRを表示したノートPCと、それを映すスマホのカメラ。暗号化接続と、登録したスクリプトだけ実行の2つの表示"
+            }
           ],
           "features": {
-            "eyebrow": "入っているもの",
-            "title": "6つを、きちんと。",
+            "eyebrow": "小さなことも",
+            "title": "毎日使いやすく。",
             "items": [
               [
-                "前面のアプリについていく",
-                "画面をFinal Cut、Photoshop、Safari、VS Codeに紐づけておきます。そのアプリが前面に来るとスマートフォンがその画面に切り替わり、離れると決めておいた画面に移るか、そのまま残ります。"
+                "画面いっぱいのキー",
+                "キーの数を減らすと、キーが大きくなって画面を埋めます。ノブはオン・オフできます。"
               ],
               [
-                "ついてくるノブ",
-                "タイムライン、ブラシサイズ、音量を回します。速く回すと大きく進み、指を離すと数秒も転がり続けずにすぐ止まります。"
+                "スマホでもタブレットでも",
+                "横向きに置いて使います。タブレットや開いたフォルダブルでは、広い画面に合わせてキーが大きくなります。"
               ],
               [
-                "押して録画するショートカット",
-                "スマートフォンで録画を押し、PCでキーを押してください。キーコードも、⌘記号を探す必要もありません。"
+                "画面をつけたままに",
+                "使っている間、スマートフォンの画面が消えないようにできます。"
               ],
               [
-                "キー1つでは終わらない",
-                "テキストの入力、アプリを開く、再生・停止、そして複数ステップのまとめ。アプリを開き、待って、ショートカットを押します。"
+                "バックアップと移行",
+                "ボタンの構成をファイル1つに書き出し、別の端末で読み込みます。"
               ],
               [
-                "スクリプトはPCだけに",
-                "PCにスクリプトを登録すると、スマートフォンから名前で実行できます。スマートフォンがコマンドを送ることはありません。送るのはどのボタンを押したかだけです。"
+                "macOSとWindows",
+                "PC用エージェントは無料です。このページからダウンロードできます。"
               ],
               [
-                "接続ではなく、ペアリング",
-                "ペアリングはPCの画面のQRコード1つで終わります。その後の接続は暗号化され、あなたのPCだけに固定されます。ペアリングしていない端末は入れません。"
-              ]
-            ]
-          },
-          "story": {
-            "eyebrow": "どこから来たか",
-            "title": "1つの机のために作り、安全に仕上げました。",
-            "paragraphs": [
-              "始まりは1つの問いでした。スマートフォンのボタンでPCの<strong>⌘C</strong>を押せるだろうか。最初のビルドがローカルネットワーク越しにまさにそれをやってのけたのが<strong>2026年9月</strong>です。",
-              "その後はすべて、危なくないものにするための作業でした。PCを動かすスマートフォンは、そのPCのリモコンです。だからペアリングと暗号化、そして<strong>スクリプトはPCだけに置く</strong>という原則が、上のどの機能よりも先に入りました。",
-              "そしてこのアプリを持つ理由になる部分、前面のアプリについていく画面が加わりました。いまは同じPCを、iOSからもAndroidからも動かしています。"
-            ],
-            "timeline": [
-              [
-                "2026.09",
-                "スマホのボタンでPCの⌘C"
-              ],
-              [
-                "2026.09",
-                "ペアリング、暗号化、アプリごとの自動切り替え"
-              ],
-              [
-                "2026.09",
-                "Androidタブレットで動作"
-              ],
-              [
-                "いま",
-                "App Store・Google Playでの公開準備中"
+                "4つの言語",
+                "日本語・韓国語・英語・スペイン語。端末の言語に従い、アプリ内でも変えられます。"
               ]
             ]
           },
@@ -4689,90 +4642,102 @@
           }
         },
         "es": {
-          "meta": "Gratis · iPhone y Android",
+          "meta": "Gratis · iOS y Android",
           "headline": [
             "Un",
             "teclado de macros",
             " que cambia con la app que usa"
           ],
           "lede": "Botones y una rueda en el teléfono que pulsan atajos, escriben texto, abren apps y ejecutan sus scripts en el ordenador que tiene al lado. Traiga Final Cut al frente y el teléfono se convierte en el panel de Final Cut.",
-          "idea": {
-            "eyebrow": "La idea",
-            "title": "Un teclado de macros debería saber en qué app está usted.",
-            "lede": "Un teclado de macros físico mantiene las mismas teclas hasta que usted lo cambia. VelozPad mira qué app está delante en el ordenador y cambia los botones del teléfono para que encajen: línea de tiempo en Final Cut, pinceles en Photoshop. El teclado es el teléfono que ya lleva encima."
-          },
-          "leftOutTitle": "Dejado fuera a propósito",
-          "leftOut": [
-            "Escribir comandos de shell en el teléfono",
-            "Cuentas e inicio de sesión",
-            "Un servidor en medio de sus pulsaciones",
-            "Archivos de configuración",
-            "Códigos de tecla que hay que buscar",
-            "Otro aparato encima de la mesa"
-          ],
-          "remainsTitle": "Lo que queda",
-          "remains": [
-            "Hasta quince botones y una rueda en cada panel",
-            "Paneles que siguen a la app que está delante en el ordenador",
-            "Atajos que se graban pulsándolos en el ordenador",
-            "Texto, abrir apps, teclas multimedia y secuencias de varios pasos",
-            "Scripts registrados en el ordenador, ejecutados por su nombre",
-            "Coreano, inglés, japonés y español"
+          "showcase": [
+            {
+              "img": "assets/c-switch_{lang}.jpg",
+              "tag": "Cambio por app",
+              "title": "Botones que siguen a la app que tiene delante",
+              "text": "Vincule un panel a Final Cut, Photoshop, Safari o VS Code. Cuando esa app pasa al frente en el ordenador, el teléfono cambia a su panel; al salir, va al panel que usted eligió o se queda donde estaba.",
+              "points": [
+                "Arriba se ve a qué app se ajustó",
+                "Un panel para cada app",
+                "Apps de Windows y de macOS"
+              ],
+              "alt": "Arriba, un editor de vídeo junto a los botones de vídeo del teléfono; abajo, un editor de imagen junto a los botones de Photoshop"
+            },
+            {
+              "img": "assets/c-knob_{lang}.jpg",
+              "tag": "Rueda",
+              "title": "Una rueda que responde",
+              "text": "Gírela para la línea de tiempo, el tamaño del pincel, las pestañas o el zoom. Si gira rápido avanza a pasos largos; al levantar el dedo se detiene, en vez de seguir rodando varios segundos.",
+              "points": [
+                "Una función distinta en cada app",
+                "Un atajo para cada sentido",
+                "Pulse la rueda para una acción más"
+              ],
+              "alt": "La rueda del teléfono junto a una línea de tiempo donde un giro lento avanza un cuadro y uno rápido avanza diez"
+            },
+            {
+              "img": "assets/c-record_{lang}.jpg",
+              "tag": "Grabar atajos",
+              "title": "Sin códigos de tecla",
+              "text": "Toque grabar en el teléfono y pulse las teclas en el ordenador. Sin códigos de tecla ni buscar el símbolo ⌘. Cada botón con su nombre, color e icono.",
+              "points": [
+                "Atajos, texto, abrir apps, reproducir o pausar",
+                "Encadene varios pasos en una pulsación",
+                "Arrastre los botones para reordenarlos"
+              ],
+              "alt": "Dos teclas pulsadas, ⌘ y C, con una flecha hacia el editor de botones marcado Grabando, donde el campo Acción muestra ⌘C"
+            },
+            {
+              "img": "assets/c-presets_{lang}.jpg",
+              "tag": "Configuraciones listas",
+              "title": "Empiece con una configuración lista",
+              "text": "Edición de vídeo, Photoshop, navegador y programación. Elija una y entran a la vez los botones, la rueda y la app vinculada. Úsela tal cual o cámbiela después.",
+              "points": [
+                "Vea los botones antes de elegir",
+                "La app vinculada viene incluida",
+                "O empiece desde un panel vacío"
+              ],
+              "alt": "La hoja de configuraciones listas con Photoshop, edición de vídeo y navegador, cada una con la vista previa de sus botones"
+            },
+            {
+              "img": "assets/c-safe_{lang}.jpg",
+              "tag": "Seguridad",
+              "title": "Empareje con un solo código QR",
+              "text": "Registre un script en el ordenador y el teléfono podrá ejecutarlo por su nombre. El teléfono nunca envía una orden: solo qué botón se pulsó. El emparejamiento es un código QR en la pantalla del ordenador.",
+              "points": [
+                "Conexión cifrada y ligada a su ordenador",
+                "Se rechazan los dispositivos no emparejados",
+                "Directo en su Wi-Fi, sin servidor en medio"
+              ],
+              "alt": "Un portátil con un código QR de emparejamiento y la cámara de un teléfono enfocándolo, con dos notas: conexión cifrada; solo se ejecutan sus scripts registrados"
+            }
           ],
           "features": {
-            "eyebrow": "Lo que incluye",
-            "title": "Seis cosas, bien hechas.",
+            "eyebrow": "Los detalles",
+            "title": "Hecho para el día a día.",
             "items": [
               [
-                "Sigue a la app que tiene delante",
-                "Vincule un panel a Final Cut, Photoshop, Safari o VS Code. Cuando esa app pasa al frente, el teléfono cambia a su panel; al salir, va al panel que usted eligió o se queda donde estaba."
+                "Teclas que llenan el panel",
+                "Elija menos teclas y crecen hasta llenar el panel. La rueda se puede quitar."
               ],
               [
-                "Una rueda que responde",
-                "Gírela para la línea de tiempo, el tamaño del pincel o el volumen. Si gira rápido avanza a pasos largos; al levantar el dedo se detiene, en vez de seguir rodando varios segundos."
+                "Teléfonos y tabletas",
+                "Se usa en horizontal. En tabletas y teléfonos desplegados, las teclas crecen con la pantalla."
               ],
               [
-                "Grabe un atajo pulsándolo",
-                "Toque grabar en el teléfono y pulse las teclas en el ordenador. Sin códigos de tecla ni buscar el símbolo ⌘."
+                "Pantalla encendida",
+                "El teléfono puede mantener la pantalla encendida mientras lo usa."
               ],
               [
-                "Más que una tecla",
-                "Escribir una línea de texto, abrir una app, reproducir o pausar, o encadenar pasos: abrir la app, esperar, pulsar el atajo."
+                "Copia y traslado",
+                "Exporte sus botones en un solo archivo y cárguelos en otro dispositivo."
               ],
               [
-                "Los scripts se quedan en el ordenador",
-                "Registre un script en el ordenador y el teléfono podrá ejecutarlo por su nombre. El teléfono nunca envía una orden: solo qué botón se pulsó."
+                "macOS y Windows",
+                "El agente para el ordenador es gratis. Descárguelo desde esta página."
               ],
               [
-                "Emparejado, no solo conectado",
-                "El emparejamiento es un código QR en la pantalla del ordenador. A partir de ahí la conexión va cifrada y ligada a su ordenador, y un dispositivo no emparejado se rechaza."
-              ]
-            ]
-          },
-          "story": {
-            "eyebrow": "De dónde viene",
-            "title": "Hecho para una mesa y después, seguro.",
-            "paragraphs": [
-              "Empezó con una pregunta: ¿puede un botón del móvil pulsar <strong>⌘C</strong> en un ordenador? La primera versión hizo exactamente eso, por la red local, en <strong>septiembre de 2026</strong>.",
-              "Todo lo que vino después fue para que no fuera peligroso. Un teléfono capaz de mover un ordenador es su mando a distancia, así que el emparejamiento, el cifrado y la regla de que <strong>los scripts viven solo en el ordenador</strong> llegaron antes que cualquiera de las funciones de arriba.",
-              "Luego llegó lo que hace que valga la pena: el panel sigue a la app que está delante. Desde entonces ha manejado el mismo ordenador desde dispositivos iOS y Android."
-            ],
-            "timeline": [
-              [
-                "2026.09",
-                "Un botón del móvil pulsa ⌘C en el ordenador"
-              ],
-              [
-                "2026.09",
-                "Emparejamiento, cifrado y cambio por app"
-              ],
-              [
-                "2026.09",
-                "Funcionando en una tableta Android"
-              ],
-              [
-                "Ahora",
-                "Próximamente en App Store y Google Play"
+                "Cuatro idiomas",
+                "Coreano, inglés, japonés y español. Sigue el idioma del dispositivo o cámbielo en la app."
               ]
             ]
           },

@@ -2,8 +2,9 @@
 <!--
   VelozPad 광고 이미지 틀. 1600×1000 한 장 = 장면 하나.
   주소 뒤에 #scene=hero&lang=ko 처럼 붙여 장면과 언어를 고른다.
-  장면: hero · switch · record · knob · safe      언어: ko · en · ja · es
-  앱 화면은 raw/ 의 실제 캡처(앱 위젯을 테스트로 그린 것)만 쓴다.
+  장면: hero · switch · record · knob · presets · safe      언어: ko · en · ja · es
+  앱 화면은 raw/ 의 실제 캡처(앱 위젯을 테스트로 그린 것)만 쓴다. 2026-12-03 C안 — 원본이 안전 영역까지 든 전체 화면이라
+  폰 화면 비율을 원본(1688×780)에 맞췄다.
 -->
 <html><head><meta charset="utf-8">
 <style>
@@ -66,7 +67,7 @@ html:lang(ja) body{font-family:"Hiragino Sans",system-ui,sans-serif}
   box-shadow:0 0 0 3px #3a3f48,0 40px 80px rgba(30,35,45,.3)}
 .phone .glass{width:100%;height:100%;border-radius:42px;overflow:hidden;background:#f1f2f5;position:relative}
 .phone .island{position:absolute;left:22px;top:50%;width:24px;height:88px;margin-top:-44px;border-radius:13px;background:#0b0c0f;z-index:2}
-.phone .scr{position:absolute;left:54px;right:0;top:0;bottom:0}
+.phone .scr{position:absolute;left:0;right:0;top:0;bottom:0}
 .phone .scr img{width:100%;height:100%;display:block}
 /* 버튼 위의 빛 — 앱의 성공 플래시처럼 타일 색이 번진다 */
 .glow{position:absolute;border-radius:22%;
@@ -113,8 +114,8 @@ kbd{font-family:"Apple Symbols","Helvetica Neue",-apple-system;font-weight:700;b
     </div></div><div class="base"></div>
   </div>
   <div class="chip" style="left:250px;top:440px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f2b544" stroke-width="2.4" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1.3" fill="#f2b544" stroke="none"/></svg><span data-t="wifi"></span></div>
-  <div class="phone" style="left:110px;top:548px;width:790px;height:362px;transform:rotate(-4deg);z-index:3">
-    <div class="glass"><div class="island"></div><div class="scr"><img data-src="pad"><div class="glow" style="left:24.2%;top:12.6%;width:16.6%;height:35.9%"></div></div></div>
+  <div class="phone" style="left:110px;top:540px;width:790px;height:381px;transform:rotate(-4deg);z-index:3">
+    <div class="glass"><div class="island"></div><div class="scr"><img data-src="pad"><div class="glow" style="left:26.4%;top:20.1%;width:17%;height:31.4%;border-radius:17%"></div></div></div>
   </div>
 </section>
 
@@ -130,8 +131,8 @@ kbd{font-family:"Apple Symbols","Helvetica Neue",-apple-system;font-weight:700;b
     </div></div><div class="base" style="height:16px"></div>
   </div>
   <div class="arrow" style="left:620px;top:450px;width:130px"></div>
-  <div class="phone" style="left:790px;top:330px;width:660px;height:300px;padding:12px;border-radius:46px">
-    <div class="glass" style="border-radius:35px"><div class="island" style="left:18px;width:20px;height:72px;margin-top:-36px"></div><div class="scr" style="left:44px"><img data-src="pad"></div></div>
+  <div class="phone" style="left:790px;top:316px;width:660px;height:318px;padding:12px;border-radius:46px">
+    <div class="glass" style="border-radius:35px"><div class="island" style="left:18px;width:20px;height:72px;margin-top:-36px"></div><div class="scr"><img data-src="pad"></div></div>
   </div>
   <!-- 아랫줄: 이미지 편집 → 브러시 버튼 -->
   <div class="laptop" style="left:150px;top:650px;width:420px">
@@ -142,8 +143,8 @@ kbd{font-family:"Apple Symbols","Helvetica Neue",-apple-system;font-weight:700;b
     </div></div><div class="base" style="height:16px"></div>
   </div>
   <div class="arrow" style="left:620px;top:800px;width:130px"></div>
-  <div class="phone" style="left:790px;top:680px;width:660px;height:300px;padding:12px;border-radius:46px">
-    <div class="glass" style="border-radius:35px"><div class="island" style="left:18px;width:20px;height:72px;margin-top:-36px"></div><div class="scr" style="left:44px"><img data-src="pad_ps"></div></div>
+  <div class="phone" style="left:790px;top:664px;width:660px;height:318px;padding:12px;border-radius:46px">
+    <div class="glass" style="border-radius:35px"><div class="island" style="left:18px;width:20px;height:72px;margin-top:-36px"></div><div class="scr"><img data-src="pad_ps"></div></div>
   </div>
 </section>
 
@@ -156,7 +157,7 @@ kbd{font-family:"Apple Symbols","Helvetica Neue",-apple-system;font-weight:700;b
   <div class="arrow" style="left:548px;top:620px;width:110px"></div>
   <div class="card" style="left:690px;top:460px;width:850px">
     <img data-src="editor_crop">
-    <div class="glow" style="left:17.8%;top:58.7%;width:39.1%;height:12.9%;border-radius:12px"></div>
+    <div class="glow" style="left:30.8%;top:54.4%;width:28.3%;height:12.6%;border-radius:14px"></div>
   </div>
   <div class="rec" style="left:690px;top:396px" data-t="recording"></div>
 </section>
@@ -164,7 +165,7 @@ kbd{font-family:"Apple Symbols","Helvetica Neue",-apple-system;font-weight:700;b
 <!-- 4. 노브 ─────────────────────────────────────── -->
 <section class="scene" id="knob">
   <div class="head"><h1 data-t="knob.h"></h1><p data-t="knob.p"></p></div>
-  <div class="card" style="left:150px;top:320px;width:500px;border-radius:40px;background:#f7f8fa">
+  <div class="card" style="left:150px;top:320px;width:500px;border-radius:40px;background:#fff">
     <img data-src="knob">
   </div>
   <svg style="position:absolute;left:110px;top:280px" width="580" height="660" viewBox="0 0 580 660">
@@ -194,7 +195,15 @@ kbd{font-family:"Apple Symbols","Helvetica Neue",-apple-system;font-weight:700;b
   </div>
 </section>
 
-<!-- 5. 안전 ─────────────────────────────────────── -->
+<!-- 5. 미리 만든 구성 (2026-12-03) ─────────────────── -->
+<section class="scene" id="presets">
+  <div class="head"><h1 data-t="presets.h"></h1><p data-t="presets.p"></p></div>
+  <div class="phone" style="left:260px;top:310px;width:1080px;height:515px;padding:15px">
+    <div class="glass"><div class="island"></div><div class="scr"><img data-src="presets"></div></div>
+  </div>
+</section>
+
+<!-- 6. 안전 ─────────────────────────────────────── -->
 <section class="scene" id="safe">
   <div class="head"><h1 data-t="safe.h"></h1><p data-t="safe.p"></p></div>
   <div class="laptop" style="left:170px;top:330px;width:640px">
@@ -219,7 +228,8 @@ kbd{font-family:"Apple Symbols","Helvetica Neue",-apple-system;font-weight:700;b
 
 <script>
 const COPY = {
- ko:{ 'hero.h':'휴대폰이 PC의 <em>매크로패드</em>로', 'hero.p':'버튼 하나로 단축키 · 텍스트 · 앱 실행 · 스크립트까지',
+ ko:{ 'presets.h':'고르기만 하면 <em>바로 시작</em>', 'presets.p':'영상 편집 · 포토샵 · 브라우저 · 개발 도구 구성이 준비되어 있습니다',
+      'hero.h':'휴대폰이 PC의 <em>매크로패드</em>로', 'hero.p':'버튼 하나로 단축키 · 텍스트 · 앱 실행 · 스크립트까지',
       'switch.h':'앱을 바꾸면, <em>버튼도</em> 바뀝니다', 'switch.p':'영상 편집에선 타임라인, 이미지 편집에선 브러시 — 알아서',
       'record.h':'단축키는 <em>눌러서</em> 녹화', 'record.p':'키 코드를 몰라도 됩니다. PC에서 누르면 그대로 담깁니다',
       'knob.h':'돌리면 한 칸, <em>확 돌리면</em> 멀리', 'knob.p':'손을 떼면 바로 멈춥니다',
@@ -227,7 +237,8 @@ const COPY = {
       video:'영상 편집', image:'이미지 편집', cut:'컷', wifi:'같은 Wi-Fi · <b>암호화 연결</b>',
       pressHere:'PC에서 누르면', recording:'녹화 중', slow:'천천히 — 한 칸씩', fast:'확 — 열 칸씩',
       addDevice:'기기 추가', encrypted:'<b>암호화</b> 연결 · 페어링한 기기만', onlyScripts:'PC에 <b>등록한 스크립트</b>만 실행' },
- en:{ 'hero.h':'Your phone, a <em>macro pad</em> for your computer', 'hero.p':'Shortcuts, text, apps and scripts — one button each',
+ en:{ 'presets.h':'Pick a setup and <em>go</em>', 'presets.p':'Ready-made for video editing, Photoshop, browsing and coding',
+      'hero.h':'Your phone, a <em>macro pad</em> for your computer', 'hero.p':'Shortcuts, text, apps and scripts — one button each',
       'switch.h':'Switch apps, and <em>the buttons follow</em>', 'switch.p':'Timeline keys for video, brushes for images — on their own',
       'record.h':'Record a shortcut by <em>pressing it</em>', 'record.p':'No key codes. Press it on the computer and it is saved',
       'knob.h':'Turn for a frame, <em>spin</em> to fly', 'knob.p':'Let go and it stops — right away',
@@ -235,7 +246,8 @@ const COPY = {
       video:'Video editor', image:'Image editor', cut:'Cut', wifi:'Same Wi-Fi · <b>encrypted</b>',
       pressHere:'Press it on the computer', recording:'Recording', slow:'Slowly — one frame at a time', fast:'Fast — ten frames at a time',
       addDevice:'Add device', encrypted:'<b>Encrypted</b> · paired devices only', onlyScripts:'Only <b>scripts you registered</b> run' },
- ja:{ 'hero.h':'スマホが、PCの<em>マクロパッド</em>に', 'hero.p':'ショートカットも文字も、アプリもスクリプトも、ボタンひとつで',
+ ja:{ 'presets.h':'選ぶだけで<em>すぐ使える</em>', 'presets.p':'動画編集・Photoshop・ブラウザ・開発ツールの構成を用意',
+      'hero.h':'スマホが、PCの<em>マクロパッド</em>に', 'hero.p':'ショートカットも文字も、アプリもスクリプトも、ボタンひとつで',
       'switch.h':'アプリを替えると、<em>ボタンも</em>替わる', 'switch.p':'動画編集ならタイムライン、画像編集ならブラシ — 自動で',
       'record.h':'ショートカットは<em>押して</em>録画', 'record.p':'キーコードは要りません。PCで押せば、そのまま登録',
       'knob.h':'回せば1コマ、<em>勢いよく</em>回せば遠くへ', 'knob.p':'指を離せば、すぐ止まる',
@@ -243,7 +255,8 @@ const COPY = {
       video:'動画編集', image:'画像編集', cut:'カット', wifi:'同じWi-Fi · <b>暗号化接続</b>',
       pressHere:'PCで押すと', recording:'録画中', slow:'ゆっくり — 1コマずつ', fast:'勢いよく — 10コマずつ',
       addDevice:'端末を追加', encrypted:'<b>暗号化</b>接続 · ペアリングした端末だけ', onlyScripts:'PCに<b>登録したスクリプト</b>だけ実行' },
- es:{ 'hero.h':'Tu móvil, un <em>teclado de macros</em> para tu ordenador', 'hero.p':'Atajos, texto, apps y scripts, cada uno con un botón',
+ es:{ 'presets.h':'Elige una configuración y <em>listo</em>', 'presets.p':'Listas para vídeo, Photoshop, navegador y programación',
+      'hero.h':'Tu móvil, un <em>teclado de macros</em> para tu ordenador', 'hero.p':'Atajos, texto, apps y scripts, cada uno con un botón',
       'switch.h':'Cambia de app y <em>los botones te siguen</em>', 'switch.p':'Línea de tiempo para vídeo, pinceles para imagen, sin tocar nada',
       'record.h':'Graba un atajo <em>pulsándolo</em>', 'record.p':'Sin códigos de tecla. Púlsalo en el ordenador y queda guardado',
       'knob.h':'Gira para un cuadro, <em>dale fuerte</em> para volar', 'knob.p':'Suelta y se detiene al instante',

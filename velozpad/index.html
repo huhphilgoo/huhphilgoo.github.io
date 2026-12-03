@@ -43,7 +43,7 @@ html:root body{overflow-x:clip}
 </head>
 <body>
 <div class="wrap themed">
-<div class="masthead"><span class="spacer"></span><nav class="langnav" aria-label="Language"><a href="./" hreflang="en" class="on">EN</a><a href="ko/" hreflang="ko">KO</a><a href="ja/" hreflang="ja">JA</a><a href="es/" hreflang="es">ES</a></nav><span class="meta">Free · iPhone &amp; Android</span></div>
+<div class="masthead"><span class="spacer"></span><nav class="langnav" aria-label="Language"><a href="./" hreflang="en" class="on">EN</a><a href="ko/" hreflang="ko">KO</a><a href="ja/" hreflang="ja">JA</a><a href="es/" hreflang="es">ES</a></nav><span class="meta">Free · iOS &amp; Android</span></div>
 
 <section class="hero hero-center">
   <h1>A
@@ -51,40 +51,42 @@ html:root body{overflow-x:clip}
   </h1>
   <p class="lede">Buttons and a knob on your phone that press shortcuts, type text, open apps and run your scripts on the computer beside you. Bring Final Cut to the front and the phone turns into Final Cut's pad.</p>
   <div class="hero-cta solo"><a class="btn btn-xl btn-dark" href="#start" data-jump>Download Free</a><script>(function(){var t=document.getElementById("start");var still=matchMedia("(prefers-reduced-motion: reduce)").matches;document.querySelectorAll("[data-jump]").forEach(function(a){a.addEventListener("click",function(e){t=t||document.getElementById("start");if(!t)return;e.preventDefault();var y0=scrollY,y1=Math.max(0,t.getBoundingClientRect().top+scrollY-16),d=still?0:420,s=performance.now();function f(n){var k=d?Math.min(1,(n-s)/d):1,q=1-Math.pow(1-k,3);scrollTo(0,y0+(y1-y0)*q);if(k<1)requestAnimationFrame(f);else history.replaceState(null,"","#start");}requestAnimationFrame(f);});});})();</script></div>
-  <figure class="shot"><img src="assets/ad-hero_en.jpg" alt="A phone lying in front of a laptop. The phone&#x27;s Cut button glows; on the laptop&#x27;s video timeline a clip is split at the playhead, with a &#x27;Cut ⌘B&#x27; label" loading="lazy"><figcaption class="caption">Press Cut on the phone, and the clip on the computer splits.</figcaption></figure>
+  <figure class="shot"><img src="assets/c-hero_en.jpg" alt="A phone lying in front of a laptop. The phone&#x27;s Cut button glows; on the laptop&#x27;s video timeline a clip is split at the playhead, with a &#x27;Cut ⌘B&#x27; label" loading="lazy"><figcaption class="caption">Press Cut on the phone, and the clip on the computer splits.</figcaption></figure>
 </section>
 <section>
   <h2>See it work</h2>
   <figure class="shot"><video src="assets/velozpad-demo.mp4" poster="assets/velozpad-demo-poster.jpg" autoplay muted loop playsinline controls preload="metadata" style="width:100%;display:block;border-radius:8px" aria-label="See it work"></video><figcaption class="caption">Phone and PC, 34 seconds — the phone&#x27;s buttons press shortcuts on the PC</figcaption></figure>
 </section>
 
-<section>
-  <p class="eyebrow">The idea</p>
-  <h2>A macro pad should know which app you are in.</h2>
-  <p class="lede" style="margin-top:14px">A hardware pad holds one set of keys until you change it yourself. VelozPad watches which app is in front on the computer and swaps the phone's buttons to match — timeline keys in Final Cut, brushes in Photoshop. The pad is the phone you already carry.</p>
-  <div class="two">
-    <div class="card"><h3>Deliberately left out</h3><ul class="list"><li><span class="cross">—</span><span class="gone">Typing shell commands on the phone</span></li><li><span class="cross">—</span><span class="gone">Accounts and sign-in</span></li><li><span class="cross">—</span><span class="gone">A server in the middle of your keystrokes</span></li><li><span class="cross">—</span><span class="gone">Config files to set it up</span></li><li><span class="cross">—</span><span class="gone">Key codes you have to look up</span></li><li><span class="cross">—</span><span class="gone">Another gadget on the desk</span></li></ul></div>
-    <div class="card"><h3>What&#x27;s left</h3><ul class="list"><li><span class="tick">+</span><span>Up to fifteen buttons and a knob on each pad</span></li><li><span class="tick">+</span><span>Pads that follow the app in front on the computer</span></li><li><span class="tick">+</span><span>Shortcuts recorded by pressing them on the computer</span></li><li><span class="tick">+</span><span>Text, app launch, media keys and multi-step sequences</span></li><li><span class="tick">+</span><span>Scripts you register on the computer, run by name</span></li><li><span class="tick">+</span><span>Korean, English, Japanese and Spanish</span></li></ul></div>
-  </div>
-</section>
+<div class="feat">
+  <div class="pic"><img src="assets/c-switch_en.jpg" alt="Top: a video editor beside the phone&#x27;s video buttons. Bottom: an image editor beside the Photoshop buttons" loading="lazy"></div>
+  <div><span class="tag">Per-app switching</span><h2>Buttons that follow the app in front</h2><p class="lede">Link a pad to Final Cut, Photoshop, Safari or VS Code. When that app comes to the front on the computer, the phone switches to its pad; leave it and you land on the pad you chose, or stay where you were.</p><ul class="points"><li><span class="tick">+</span><span>The app it matched is shown at the top</span></li><li><span class="tick">+</span><span>One pad per app</span></li><li><span class="tick">+</span><span>Windows apps and macOS apps alike</span></li></ul></div>
+</div>
+<div class="feat flip">
+  <div class="pic"><img src="assets/c-knob_en.jpg" alt="The phone&#x27;s knob beside a timeline where a slow turn moves one frame and a fast spin moves ten" loading="lazy"></div>
+  <div><span class="tag">Knob</span><h2>A knob that keeps up</h2><p class="lede">Turn it for the timeline, brush size, tabs or zoom. Spin it fast and it takes big steps; lift your finger and it stops, instead of rolling on for seconds.</p><ul class="points"><li><span class="tick">+</span><span>A different job in each app</span></li><li><span class="tick">+</span><span>One shortcut for each direction</span></li><li><span class="tick">+</span><span>Press the knob for one more action</span></li></ul></div>
+</div>
+<div class="feat">
+  <div class="pic"><img src="assets/c-record_en.jpg" alt="Two pressed keys, ⌘ and C, with an arrow to the button editor marked Recording, where the Action field shows ⌘C" loading="lazy"></div>
+  <div><span class="tag">Shortcut recording</span><h2>No key codes needed</h2><p class="lede">Tap record on the phone and press the keys on the computer. No key codes, no hunting for the ⌘ symbol. Give every button its own name, colour and icon.</p><ul class="points"><li><span class="tick">+</span><span>Shortcuts, typing, opening apps, play/pause</span></li><li><span class="tick">+</span><span>Chain several steps into one press</span></li><li><span class="tick">+</span><span>Drag buttons to rearrange them</span></li></ul></div>
+</div>
+<div class="feat flip">
+  <div class="pic"><img src="assets/c-presets_en.jpg" alt="The ready-made setups sheet listing Photoshop, video editing and browser setups with button previews" loading="lazy"></div>
+  <div><span class="tag">Ready-made setups</span><h2>Start from a ready-made setup</h2><p class="lede">Video editing, Photoshop, browsing and coding. Pick one and the buttons, the knob and the linked app all come in together. Use it as it is, or change it later.</p><ul class="points"><li><span class="tick">+</span><span>See the buttons before you pick</span></li><li><span class="tick">+</span><span>The linked app comes with it</span></li><li><span class="tick">+</span><span>Or start from an empty pad</span></li></ul></div>
+</div>
+<div class="feat">
+  <div class="pic"><img src="assets/c-safe_en.jpg" alt="A laptop showing a pairing QR code and a phone&#x27;s camera framing it, with two notes: encrypted; only scripts you registered run" loading="lazy"></div>
+  <div><span class="tag">Safety</span><h2>Pair once with a QR code</h2><p class="lede">Register a script on the computer and the phone can run it by name. The phone never sends a command, only which button was pressed. Pairing is one QR code on the computer&#x27;s screen.</p><ul class="points"><li><span class="tick">+</span><span>Encrypted, and pinned to your computer</span></li><li><span class="tick">+</span><span>Devices you have not paired are turned away</span></li><li><span class="tick">+</span><span>Direct on your Wi-Fi, no server in between</span></li></ul></div>
+</div>
 
 <section>
-  <p class="eyebrow">What&#x27;s in it</p>
-  <h2>Six things, done properly.</h2>
-  <div class="grid"><div class="cell"><h3>It follows the app in front</h3><p>Link a pad to Final Cut, Photoshop, Safari or VS Code. When that app comes to the front, the phone switches to its pad; leave it and you land on the pad you chose, or stay where you were.</p></div><div class="cell"><h3>A knob that keeps up</h3><p>Turn it for the timeline, brush size or volume. Spin it fast and it takes big steps; lift your finger and it stops, instead of rolling on for seconds.</p></div><div class="cell"><h3>Record a shortcut by pressing it</h3><p>Tap record on the phone and press the keys on the computer. No key codes, no hunting for the ⌘ symbol.</p></div><div class="cell"><h3>More than one key</h3><p>Type a line of text, open an app, play or pause, or chain steps: open the app, wait, press the shortcut.</p></div><div class="cell"><h3>Scripts stay on the computer</h3><p>Register a script on the computer and the phone can run it by name. The phone never sends a command — only which button was pressed.</p></div><div class="cell"><h3>Paired, not just connected</h3><p>Pairing is a QR code on the computer&#x27;s screen. After that the connection is encrypted and pinned to your computer, and a device you have not paired is turned away.</p></div></div><figure class="shot"><img src="assets/ad-switch_en.jpg" alt="Two rows: a video editor window beside the phone&#x27;s video buttons, and an image editor window beside the phone&#x27;s brush buttons" loading="lazy"><figcaption class="caption">Change the app in front and the buttons change with it.</figcaption></figure><figure class="shot"><img src="assets/ad-record_en.jpg" alt="Two keycaps, ⌘ and C, pressed down, with an arrow to the button editor marked Recording, where the Action field shows ⌘C" loading="lazy"><figcaption class="caption">Press the shortcut on the computer; the editor records it.</figcaption></figure><figure class="shot"><img src="assets/ad-knob_en.jpg" alt="The phone&#x27;s aluminium knob with a motion arc, beside a timeline where a slow turn moves one frame and a fast spin moves ten" loading="lazy"><figcaption class="caption">A slow turn moves one frame; a fast spin moves ten.</figcaption></figure>
+  <p class="eyebrow">The small things</p>
+  <h2>Made for every day.</h2>
+  <div class="grid"><div class="cell"><h3>Keys that fill the board</h3><p>Choose fewer keys and they grow to fill the board. The knob can be turned off.</p></div><div class="cell"><h3>Phones and tablets</h3><p>Lay it sideways. On tablets and unfolded phones the keys grow to fit the wider screen.</p></div><div class="cell"><h3>Keep the screen on</h3><p>The phone can stay awake while you use it.</p></div><div class="cell"><h3>Back up and move</h3><p>Export your buttons as one file and load them on another device.</p></div><div class="cell"><h3>macOS and Windows</h3><p>The computer agent is free. Download it from this page.</p></div><div class="cell"><h3>Four languages</h3><p>Korean, English, Japanese and Spanish. Follows your device, or change it in the app.</p></div></div>
 </section>
 
 
 
-<section>
-  <p class="eyebrow">Where it came from</p>
-  <h2>Built for one desk, then made safe.</h2>
-  <div class="story">
-    <div><p>It started with one question: could a button on a phone press <strong>⌘C</strong> on a computer? The first build did exactly that, over the local network, in <strong>September 2026</strong>.</p><p>Everything after that was about not being dangerous. A phone that can make a computer do things is a remote control for it, so pairing, encryption and a rule that <strong>scripts live only on the computer</strong> came before any of the features above.</p><p>Then the part that makes it worth having: the pad follows the app in front. It has since driven the same computer from both iOS and Android devices.</p></div>
-    <div><div class="rule"><span class="year">2026.09</span><span>A button on a phone presses ⌘C on a computer</span></div><div class="rule"><span class="year">2026.09</span><span>Pairing, encryption and switching by app</span></div><div class="rule"><span class="year">2026.09</span><span>Running on an Android tablet</span></div><div class="rule"><span class="year">Now</span><span>Coming to the App Store and Google Play</span></div></div>
-  </div>
-  
-</section>
 
 <section>
   <p class="eyebrow">Privacy</p>
@@ -96,7 +98,7 @@ html:root body{overflow-x:clip}
   <h2>Put the pad next to the keyboard.</h2>
   <p class="lede" style="margin-top:12px">The app is coming to the App Store and Google Play. The agent it needs on the computer is a free download from this page, for macOS and Windows.</p>
   <div class="two setup"><div class="card"><p class="step">1 · PC</p><h3>The agent</h3><p class="desc">Runs the buttons you press on your phone, on this computer. Free.</p><div class="dl-pair"><div class="dl-opt"><a class="btn btn-xl btn-dark" href="https://github.com/huhphilgoo/huhphilgoo.github.io/releases/download/velozpad-mac-1.0.0/VelozPad-1.0.0.dmg">Download for Mac</a></div><div class="dl-opt"><a class="btn btn-xl btn-dark" href="https://github.com/huhphilgoo/huhphilgoo.github.io/releases/download/velozpad-win-1.0.0/VelozPad-Setup-1.0.0.exe">Download for Windows</a><p class="cta-note">If Windows shows “Windows protected your PC”, click More info → Run anyway. It appears because the installer is not code-signed yet.</p></div><a class="dl-all" href="/velozpad/downloads/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>All versions <span aria-hidden="true">→</span></a></div></div><div class="card"><p class="step">2 · Phone</p><h3>The app</h3><p class="desc">The pad itself — buttons and a knob that follow the app in front.</p><div class="cta"><span class="btn btn-soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.2 13 11.6l-9.4 9.4a1.6 1.6 0 0 1-.5-1.2V3.4c0-.5.2-.9.5-1.2Zm11 7.8L5.9 1.4l9.6 5.5 2 1.2-2.9 1.9Zm2.9 4.1-2-1.2-1.6 1.1 2.6 2.6 3.4-2c.9-.5.9-1.7 0-2.2l-3.4-2-.6.4 1.6 1.1c.9.5.9 1.7 0 2.2ZM5.9 22.6l8.7-8.7 2.9 1.9-11.6 6.8Z"/></svg>Google Play · Coming soon</span><span class="btn btn-soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.6 2.3 2.8 2.2 1.1 0 1.6-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.2 1.2-2.5 1.2-2.5 0 0-2.3-.9-2.3-3.6ZM14.2 5.4c.6-.8 1-1.9.9-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.9 1 .1 2.1-.5 2.7-1.3Z"/></svg>App Store · Coming soon</span></div></div></div>
-  <figure class="shot"><img src="assets/ad-safe_en.jpg" alt="A laptop showing a pairing QR code, and a phone&#x27;s camera framing it, with two notes: encrypted, paired devices only; only scripts you registered run" loading="lazy"><figcaption class="caption">One QR code to pair. What runs is decided on the computer.</figcaption></figure>
+  
 </section>
 
 <footer><span>VelozPad</span><span class="spacer"></span><a href="../velozpad/privacy/">Privacy policy</a><a href="mailto:pgmagician@gmail.com">Contact</a></footer>

@@ -17,6 +17,8 @@ src/promo/
 
 1. **앱 화면 원본을 뽑는다** — `capture_test.dart` 를 앱의 `test/` 에 잠깐 복사해 언어마다 돌린다
    (파일 맨 위 주석에 명령이 있다). 끝나면 앱 저장소에서 지운다.
+   VelozPad(2026-12-03 C안)은 맥에 붙이지 않고 앱 본 화면을 그대로 그린다 — "연결됨 + 앞 앱 이름"만 가짜.
+   글꼴 폴더(`SHOT_FONTS`)에 한국어·일본어 시스템 글꼴을 굵기별 ttf 로 풀어 두고 돌린다(파일 맨 위 주석)
 2. **렌더한다** — `python3 src/promo/render.py <slug>` (Google Chrome, Pillow 필요). **이미지를 바꿨으면 `promo.json` 의 `prefix` 도 바꾼다** — 이름이 같으면 브라우저가 옛 그림을 계속 보여 준다
 3. **`apps.json` 의 `landing.shots`** 에 이미지와 언어별 `[alt, 캡션]` 을 적고 `python3 src/build.py`
 

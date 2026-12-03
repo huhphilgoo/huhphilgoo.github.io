@@ -1,9 +1,40 @@
 {
-  "prefix": "ad-",
-  "scenes": ["hero", "switch", "record", "knob", "safe"],
-  "langs": ["ko", "en", "ja", "es"],
+  "prefix": "c-",
+  "scenes": [
+    "hero",
+    "switch",
+    "record",
+    "knob",
+    "presets",
+    "safe"
+  ],
+  "langs": [
+    "ko",
+    "en",
+    "ja",
+    "es"
+  ],
   "crops": [
-    { "name": "editor_crop", "from": "editor", "trimTop": true },
-    { "name": "knob", "from": "pad", "box": [1110, 80, 1648, 700] }
-  ]
+    {
+      "name": "editor_crop",
+      "from": "editor",
+      "box": [
+        204,
+        100,
+        1484,
+        780
+      ]
+    },
+    {
+      "name": "knob",
+      "from": "pad",
+      "box": [
+        1060,
+        125,
+        1570,
+        705
+      ]
+    }
+  ],
+  "_note": "2026-12-03 C안: 원본은 capture_test.dart(앱 C안 화면, 844x390 @2 전체 화면). 예전 ad- 이미지는 A안."
 }

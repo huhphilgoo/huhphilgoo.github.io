@@ -43,7 +43,7 @@ html:root body{overflow-x:clip}
 </head>
 <body>
 <div class="wrap themed">
-<div class="masthead"><span class="spacer"></span><nav class="langnav" aria-label="Language"><a href="../" hreflang="en">EN</a><a href="../ko/" hreflang="ko">KO</a><a href="./" hreflang="ja" class="on">JA</a><a href="../es/" hreflang="es">ES</a></nav><span class="meta">無料 · iPhone · Android</span></div>
+<div class="masthead"><span class="spacer"></span><nav class="langnav" aria-label="Language"><a href="../" hreflang="en">EN</a><a href="../ko/" hreflang="ko">KO</a><a href="./" hreflang="ja" class="on">JA</a><a href="../es/" hreflang="es">ES</a></nav><span class="meta">無料 · iOS · Android</span></div>
 
 <section class="hero hero-center">
   <h1>アプリに合わせて変わる、
@@ -51,40 +51,42 @@ html:root body{overflow-x:clip}
   </h1>
   <p class="lede">スマートフォンのボタンとノブで、隣のPCのショートカットを押し、文字を入力し、アプリを開き、スクリプトを実行します。PCでFinal Cutを前面に出すと、スマートフォンがFinal Cut用のボタンに切り替わります。</p>
   <div class="hero-cta solo"><a class="btn btn-xl btn-dark" href="#start" data-jump>無料ダウンロード</a><script>(function(){var t=document.getElementById("start");var still=matchMedia("(prefers-reduced-motion: reduce)").matches;document.querySelectorAll("[data-jump]").forEach(function(a){a.addEventListener("click",function(e){t=t||document.getElementById("start");if(!t)return;e.preventDefault();var y0=scrollY,y1=Math.max(0,t.getBoundingClientRect().top+scrollY-16),d=still?0:420,s=performance.now();function f(n){var k=d?Math.min(1,(n-s)/d):1,q=1-Math.pow(1-k,3);scrollTo(0,y0+(y1-y0)*q);if(k<1)requestAnimationFrame(f);else history.replaceState(null,"","#start");}requestAnimationFrame(f);});});})();</script></div>
-  <figure class="shot"><img src="../assets/ad-hero_ja.jpg" alt="ノートPCの前に置かれたスマホ。カットボタンが光り、PCの動画タイムラインでは再生ヘッドの位置でクリップが分かれ、「カット ⌘B」と表示されている" loading="lazy"><figcaption class="caption">スマホでカットを押すと、PCのクリップが分かれます。</figcaption></figure>
+  <figure class="shot"><img src="../assets/c-hero_ja.jpg" alt="ノートPCの前に置かれたスマホ。カットボタンが光り、PCの動画タイムラインでは再生ヘッドの位置でクリップが分かれ、「カット ⌘B」と表示されている" loading="lazy"><figcaption class="caption">スマホでカットを押すと、PCのクリップが分かれます。</figcaption></figure>
 </section>
 <section>
   <h2>動いているところ</h2>
   <figure class="shot"><video src="../assets/velozpad-demo.mp4" poster="../assets/velozpad-demo-poster.jpg" autoplay muted loop playsinline controls preload="metadata" style="width:100%;display:block;border-radius:8px" aria-label="動いているところ"></video><figcaption class="caption">スマホとPC、34秒 — スマホのボタンがPCでショートカットを押します（英語字幕）</figcaption></figure>
 </section>
 
-<section>
-  <p class="eyebrow">アイデア</p>
-  <h2>マクロパッドは、いまどのアプリなのかを知っているべきです。</h2>
-  <p class="lede" style="margin-top:14px">ハードウェアのマクロパッドは、自分で切り替えるまで同じキーのままです。VelozPadはPCで前面にあるアプリを見て、スマートフォンのボタンをそのアプリに合わせて入れ替えます。Final Cutならタイムライン、Photoshopならブラシ。マクロパッドは、いつも持ち歩いているスマートフォンです。</p>
-  <div class="two">
-    <div class="card"><h3>あえて入れなかったもの</h3><ul class="list"><li><span class="cross">—</span><span class="gone">スマートフォンからのシェルコマンド入力</span></li><li><span class="cross">—</span><span class="gone">アカウントとログイン</span></li><li><span class="cross">—</span><span class="gone">キー入力のあいだに挟まるサーバー</span></li><li><span class="cross">—</span><span class="gone">設定ファイルの編集</span></li><li><span class="cross">—</span><span class="gone">調べないとわからないキーコード</span></li><li><span class="cross">—</span><span class="gone">机の上にもう1台の機械</span></li></ul></div>
-    <div class="card"><h3>そうして残ったもの</h3><ul class="list"><li><span class="tick">+</span><span>画面ごとに最大15個のボタンとノブが1つ</span></li><li><span class="tick">+</span><span>PCで前面のアプリについていく画面</span></li><li><span class="tick">+</span><span>PCで実際に押して録画するショートカット</span></li><li><span class="tick">+</span><span>テキスト入力、アプリ起動、メディアキー、複数ステップのまとめ</span></li><li><span class="tick">+</span><span>PCに登録したスクリプトを名前で実行</span></li><li><span class="tick">+</span><span>韓国語・英語・日本語・スペイン語</span></li></ul></div>
-  </div>
-</section>
+<div class="feat">
+  <div class="pic"><img src="../assets/c-switch_ja.jpg" alt="上は動画編集ウィンドウの横にスマホの動画編集ボタン、下は画像編集ウィンドウの横にPhotoshopのボタン" loading="lazy"></div>
+  <div><span class="tag">アプリ別の自動切り替え</span><h2>前面のアプリに合わせて変わるボタン</h2><p class="lede">画面をFinal Cut、Photoshop、Safari、VS Codeに紐づけておきます。PCでそのアプリが前面に来るとスマートフォンがその画面に切り替わり、離れると決めておいた画面に移るか、そのまま残ります。</p><ul class="points"><li><span class="tick">+</span><span>どのアプリに合わせたか上に表示</span></li><li><span class="tick">+</span><span>アプリ1つに画面1つを紐づけ</span></li><li><span class="tick">+</span><span>WindowsのアプリもmacOSのアプリも</span></li></ul></div>
+</div>
+<div class="feat flip">
+  <div class="pic"><img src="../assets/c-knob_ja.jpg" alt="スマホのノブと、ゆっくり回すと1コマ、勢いよく回すと10コマ進むタイムライン" loading="lazy"></div>
+  <div><span class="tag">ノブ</span><h2>ついてくるノブ</h2><p class="lede">タイムライン、ブラシサイズ、タブ移動、ズームをノブで回します。速く回すと大きく進み、指を離すと数秒も転がり続けずにすぐ止まります。</p><ul class="points"><li><span class="tick">+</span><span>アプリごとにノブの役割を別々に</span></li><li><span class="tick">+</span><span>左右それぞれにショートカット</span></li><li><span class="tick">+</span><span>ノブを押すともう1つの動作</span></li></ul></div>
+</div>
+<div class="feat">
+  <div class="pic"><img src="../assets/c-record_ja.jpg" alt="押された⌘とCの2つのキーから、録画中のボタン編集画面へ矢印が伸び、動作欄に⌘Cが入っている" loading="lazy"></div>
+  <div><span class="tag">ショートカット録画</span><h2>キーコードは要りません</h2><p class="lede">スマートフォンで録画を押し、PCでキーを押してください。キーコードも、⌘記号を探す必要もありません。ボタンごとに名前・色・アイコンを決めます。</p><ul class="points"><li><span class="tick">+</span><span>ショートカット、文字入力、アプリを開く、再生・停止</span></li><li><span class="tick">+</span><span>複数のステップをまとめて一度に</span></li><li><span class="tick">+</span><span>ボタンをドラッグして並べ替え</span></li></ul></div>
+</div>
+<div class="feat flip">
+  <div class="pic"><img src="../assets/c-presets_ja.jpg" alt="Photoshop、動画編集、ブラウザの構成がボタンのプレビューと並ぶ、用意された構成の画面" loading="lazy"></div>
+  <div><span class="tag">用意された構成</span><h2>用意された構成からすぐに</h2><p class="lede">動画編集、Photoshop、ブラウザ、開発ツール。選ぶとボタン・ノブ・紐づけるアプリが一度に入ります。そのまま使って、後から変えても構いません。</p><ul class="points"><li><span class="tick">+</span><span>選ぶ前にボタンをプレビュー</span></li><li><span class="tick">+</span><span>紐づけるアプリも一緒に</span></li><li><span class="tick">+</span><span>空の画面から自分で作ってもOK</span></li></ul></div>
+</div>
+<div class="feat">
+  <div class="pic"><img src="../assets/c-safe_ja.jpg" alt="ペアリング用QRを表示したノートPCと、それを映すスマホのカメラ。暗号化接続と、登録したスクリプトだけ実行の2つの表示" loading="lazy"></div>
+  <div><span class="tag">安全</span><h2>QRコード1つでペアリング</h2><p class="lede">PCにスクリプトを登録すると、スマートフォンから名前で実行できます。スマートフォンはコマンドを送らず、どのボタンを押したかだけを送ります。ペアリングはPCの画面のQRコード1つで終わります。</p><ul class="points"><li><span class="tick">+</span><span>接続は暗号化、このPCだけに固定</span></li><li><span class="tick">+</span><span>ペアリングしていない端末は拒否</span></li><li><span class="tick">+</span><span>同じWi-Fi内で直接、間にサーバーなし</span></li></ul></div>
+</div>
 
 <section>
-  <p class="eyebrow">入っているもの</p>
-  <h2>6つを、きちんと。</h2>
-  <div class="grid"><div class="cell"><h3>前面のアプリについていく</h3><p>画面をFinal Cut、Photoshop、Safari、VS Codeに紐づけておきます。そのアプリが前面に来るとスマートフォンがその画面に切り替わり、離れると決めておいた画面に移るか、そのまま残ります。</p></div><div class="cell"><h3>ついてくるノブ</h3><p>タイムライン、ブラシサイズ、音量を回します。速く回すと大きく進み、指を離すと数秒も転がり続けずにすぐ止まります。</p></div><div class="cell"><h3>押して録画するショートカット</h3><p>スマートフォンで録画を押し、PCでキーを押してください。キーコードも、⌘記号を探す必要もありません。</p></div><div class="cell"><h3>キー1つでは終わらない</h3><p>テキストの入力、アプリを開く、再生・停止、そして複数ステップのまとめ。アプリを開き、待って、ショートカットを押します。</p></div><div class="cell"><h3>スクリプトはPCだけに</h3><p>PCにスクリプトを登録すると、スマートフォンから名前で実行できます。スマートフォンがコマンドを送ることはありません。送るのはどのボタンを押したかだけです。</p></div><div class="cell"><h3>接続ではなく、ペアリング</h3><p>ペアリングはPCの画面のQRコード1つで終わります。その後の接続は暗号化され、あなたのPCだけに固定されます。ペアリングしていない端末は入れません。</p></div></div><figure class="shot"><img src="../assets/ad-switch_ja.jpg" alt="2段の図。動画編集ウィンドウの横にスマホの動画ボタン、画像編集ウィンドウの横にスマホのブラシボタン" loading="lazy"><figcaption class="caption">前面のアプリが替わると、ボタンもついてきます。</figcaption></figure><figure class="shot"><img src="../assets/ad-record_ja.jpg" alt="押された⌘とCの2つのキーから、「録画中」のボタン編集画面へ矢印が伸び、動作欄に⌘Cが入っている" loading="lazy"><figcaption class="caption">PCでショートカットを押すと、編集画面がそのまま記録します。</figcaption></figure><figure class="shot"><img src="../assets/ad-knob_ja.jpg" alt="動きの弧が描かれたスマホのアルミのノブと、ゆっくり回すと1コマ、勢いよく回すと10コマ進むタイムライン" loading="lazy"><figcaption class="caption">ゆっくり回せば1コマ、勢いよく回せば10コマ。</figcaption></figure>
+  <p class="eyebrow">小さなことも</p>
+  <h2>毎日使いやすく。</h2>
+  <div class="grid"><div class="cell"><h3>画面いっぱいのキー</h3><p>キーの数を減らすと、キーが大きくなって画面を埋めます。ノブはオン・オフできます。</p></div><div class="cell"><h3>スマホでもタブレットでも</h3><p>横向きに置いて使います。タブレットや開いたフォルダブルでは、広い画面に合わせてキーが大きくなります。</p></div><div class="cell"><h3>画面をつけたままに</h3><p>使っている間、スマートフォンの画面が消えないようにできます。</p></div><div class="cell"><h3>バックアップと移行</h3><p>ボタンの構成をファイル1つに書き出し、別の端末で読み込みます。</p></div><div class="cell"><h3>macOSとWindows</h3><p>PC用エージェントは無料です。このページからダウンロードできます。</p></div><div class="cell"><h3>4つの言語</h3><p>日本語・韓国語・英語・スペイン語。端末の言語に従い、アプリ内でも変えられます。</p></div></div>
 </section>
 
 
 
-<section>
-  <p class="eyebrow">どこから来たか</p>
-  <h2>1つの机のために作り、安全に仕上げました。</h2>
-  <div class="story">
-    <div><p>始まりは1つの問いでした。スマートフォンのボタンでPCの<strong>⌘C</strong>を押せるだろうか。最初のビルドがローカルネットワーク越しにまさにそれをやってのけたのが<strong>2026年9月</strong>です。</p><p>その後はすべて、危なくないものにするための作業でした。PCを動かすスマートフォンは、そのPCのリモコンです。だからペアリングと暗号化、そして<strong>スクリプトはPCだけに置く</strong>という原則が、上のどの機能よりも先に入りました。</p><p>そしてこのアプリを持つ理由になる部分、前面のアプリについていく画面が加わりました。いまは同じPCを、iOSからもAndroidからも動かしています。</p></div>
-    <div><div class="rule"><span class="year">2026.09</span><span>スマホのボタンでPCの⌘C</span></div><div class="rule"><span class="year">2026.09</span><span>ペアリング、暗号化、アプリごとの自動切り替え</span></div><div class="rule"><span class="year">2026.09</span><span>Androidタブレットで動作</span></div><div class="rule"><span class="year">いま</span><span>App Store・Google Playでの公開準備中</span></div></div>
-  </div>
-  
-</section>
 
 <section>
   <p class="eyebrow">プライバシー</p>
@@ -96,7 +98,7 @@ html:root body{overflow-x:clip}
   <h2>キーボードの隣に、マクロパッドを。</h2>
   <p class="lede" style="margin-top:12px">アプリはまもなくApp StoreとGoogle Playで公開されます。あわせて必要なPC用エージェントは、このページから無料でダウンロードできます。macOS用とWindows用があります。</p>
   <div class="two setup"><div class="card"><p class="step">1 · PC</p><h3>エージェント</h3><p class="desc">スマホで押したボタンを、このパソコンで実行します。無料です。</p><div class="dl-pair"><div class="dl-opt"><a class="btn btn-xl btn-dark" href="https://github.com/huhphilgoo/huhphilgoo.github.io/releases/download/velozpad-mac-1.0.0/VelozPad-1.0.0.dmg">Mac 版をダウンロード</a></div><div class="dl-opt"><a class="btn btn-xl btn-dark" href="https://github.com/huhphilgoo/huhphilgoo.github.io/releases/download/velozpad-win-1.0.0/VelozPad-Setup-1.0.0.exe">Windows 版をダウンロード</a><p class="cta-note">「WindowsによってPCが保護されました」と表示されたら、「詳細情報」→「実行」を押してください。インストーラーにまだコード署名がないために出る表示です。</p></div><a class="dl-all" href="/velozpad/downloads/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>すべてのバージョン <span aria-hidden="true">→</span></a></div></div><div class="card"><p class="step">2 · スマホ</p><h3>アプリ</h3><p class="desc">ボタンとノブのあるマクロパッドです。前面のアプリに合わせて切り替わります。</p><div class="cta"><span class="btn btn-soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.2 13 11.6l-9.4 9.4a1.6 1.6 0 0 1-.5-1.2V3.4c0-.5.2-.9.5-1.2Zm11 7.8L5.9 1.4l9.6 5.5 2 1.2-2.9 1.9Zm2.9 4.1-2-1.2-1.6 1.1 2.6 2.6 3.4-2c.9-.5.9-1.7 0-2.2l-3.4-2-.6.4 1.6 1.1c.9.5.9 1.7 0 2.2ZM5.9 22.6l8.7-8.7 2.9 1.9-11.6 6.8Z"/></svg>Google Play · 近日公開</span><span class="btn btn-soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.6 2.3 2.8 2.2 1.1 0 1.6-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.2.9-1.2 1.2-2.5 1.2-2.5 0 0-2.3-.9-2.3-3.6ZM14.2 5.4c.6-.8 1-1.9.9-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.9 1 .1 2.1-.5 2.7-1.3Z"/></svg>App Store · 近日公開</span></div></div></div>
-  <figure class="shot"><img src="../assets/ad-safe_ja.jpg" alt="ペアリング用QRを表示したノートPCと、それを映すスマホのカメラ。「暗号化接続 · ペアリングした端末だけ」「PCに登録したスクリプトだけ実行」の2つの表示" loading="lazy"><figcaption class="caption">QRひとつでペアリング。何を実行するかはPCが決めます。</figcaption></figure>
+  
 </section>
 
 <footer><span>VelozPad</span><span class="spacer"></span><a href="../../velozpad/privacy/">プライバシーポリシー</a><a href="mailto:pgmagician@gmail.com">お問い合わせ</a></footer>

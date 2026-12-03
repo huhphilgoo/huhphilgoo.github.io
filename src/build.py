@@ -1561,21 +1561,24 @@ def landing_page(app, lang):
                 f'<figcaption class="caption">{E(cap)}</figcaption></figure>')
 
     left = ''.join(f'<li><span class="cross">—</span><span class="gone">{E(x)}</span></li>'
-                   for x in T['leftOut'])
+                   for x in T.get('leftOut', []))
     def soon(parts):
         return (f'<span class="soon">{E(FEATURE_SOON_LABELS[lang])}</span>'
                 if parts and parts[-1] == 'soon' else '')
 
     keep = ''.join(
         f'<li><span class="tick">+</span><span>{E(x[0])}{soon(x[1:])}</span></li>'
-        for x in ([x] if isinstance(x, str) else x for x in T['remains']))
+        for x in ([x] if isinstance(x, str) else x for x in T.get('remains', [])))
     cells = ''.join(f'<div class="cell"><h3>{E(it[0])}{soon(it[2:])}</h3><p>{E(it[1])}</p></div>'
                     for it in T['features']['items'])
     sw = ''.join(f'<span class="sw" style="background:{c}" data-hex="{c}"></span>'
                  for c in L.get('palette', []))
-    paras = ''.join(f'<p>{t}</p>' for t in T['story']['paragraphs'])
+    # "idea" (left out / kept) and "story" (origin + timeline) are optional — VelozPad dropped
+    # both for a feature-first page (owner, 2026-12-03). Other apps keep them unchanged.
+    story_t = T.get('story') or {}
+    paras = ''.join(f'<p>{t}</p>' for t in story_t.get('paragraphs', []))
     rules = ''.join(f'<div class="rule"><span class="year">{E(y)}</span><span>{E(t)}</span></div>'
-                    for y, t in T['story']['timeline'])
+                    for y, t in story_t.get('timeline', []))
 
     palette_section = ''
     if sw:
@@ -1593,8 +1596,8 @@ def landing_page(app, lang):
     # an app with three shots or fewer renders exactly as before.
     feature_shot = ('' if sw else shot(1)) + ''.join(shot(i) for i in range(3, len(shots)))
 
-    sibling = (f'<p class="lede" style="margin-top:18px">{T["story"]["sibling"]}</p>'
-               if T['story'].get('sibling') else '')
+    sibling = (f'<p class="lede" style="margin-top:18px">{story_t["sibling"]}</p>'
+               if story_t.get('sibling') else '')
 
     privacy_href = f'{up}privacy/'
     privacy_lede = T['privacySection']['lede'].replace(
@@ -1606,8 +1609,47 @@ def landing_page(app, lang):
         f'\n<link rel="alternate" hreflang="{c}" href="{base}/{slug}/{lang_dir(c)}">'
         for c in langs_of(app))
 
-    idea, feat, story, priv, close = (T['idea'], T['features'], T['story'],
-                                      T['privacySection'], T['close'])
+    feat, priv, close = T['features'], T['privacySection'], T['close']
+
+    idea_section = ''
+    if T.get('idea'):
+        idea = T['idea']
+        idea_section = f"""<section>
+  <p class="eyebrow">{E(idea['eyebrow'])}</p>
+  <h2>{E(idea['title'])}</h2>
+  <p class="lede" style="margin-top:14px">{idea['lede']}</p>
+  <div class="two">
+    <div class="card"><h3>{E(T['leftOutTitle'])}</h3><ul class="list">{left}</ul></div>
+    <div class="card"><h3>{E(T['remainsTitle'])}</h3><ul class="list">{keep}</ul></div>
+  </div>
+</section>"""
+
+    story_section = ''
+    if story_t:
+        story_section = f"""<section>
+  <p class="eyebrow">{E(story_t['eyebrow'])}</p>
+  <h2>{E(story_t['title'])}</h2>
+  <div class="story">
+    <div>{paras}</div>
+    <div>{rules}</div>
+  </div>
+  {sibling}
+</section>
+"""
+
+    # Optional feature rows (VelozPad, 2026-12-03): the K-Pockit showcase rows — picture +
+    # tag + title + text + points, sides alternating — between the hero and the grid.
+    # `img` may hold `{lang}`. The grid below then reads as "the small things".
+    rows = []
+    for i, f in enumerate(T.get('showcase', [])):
+        pts = ''.join(f'<li><span class="tick">+</span><span>{E(x)}</span></li>' for x in f.get('points', []))
+        tag = f'<span class="tag">{E(f["tag"])}</span>' if f.get('tag') else ''
+        src = E(up + f['img'].replace('{lang}', lang))
+        rows.append(f"""<div class="feat{' flip' if i % 2 else ''}">
+  <div class="pic"><img src="{src}" alt="{E(f['alt'])}" loading="lazy"></div>
+  <div>{tag}<h2>{E(f['title'])}</h2><p class="lede">{E(f['text'])}</p><ul class="points">{pts}</ul></div>
+</div>""")
+    showcase_rows = '\n'.join(rows)
 
     # An app with a desktop agent centres its install steps; its headline follows so the
     # two line up (VelozPad, owner's call 2026-11-29). Other apps keep the left-aligned hero.
@@ -1628,15 +1670,7 @@ def landing_page(app, lang):
   {hero_body}
 </section>
 {demo_section}
-<section>
-  <p class="eyebrow">{E(idea['eyebrow'])}</p>
-  <h2>{E(idea['title'])}</h2>
-  <p class="lede" style="margin-top:14px">{idea['lede']}</p>
-  <div class="two">
-    <div class="card"><h3>{E(T['leftOutTitle'])}</h3><ul class="list">{left}</ul></div>
-    <div class="card"><h3>{E(T['remainsTitle'])}</h3><ul class="list">{keep}</ul></div>
-  </div>
-</section>
+{idea_section}{showcase_rows}
 
 <section>
   <p class="eyebrow">{E(feat['eyebrow'])}</p>
@@ -1646,16 +1680,7 @@ def landing_page(app, lang):
 
 {palette_section}
 
-<section>
-  <p class="eyebrow">{E(story['eyebrow'])}</p>
-  <h2>{E(story['title'])}</h2>
-  <div class="story">
-    <div>{paras}</div>
-    <div>{rules}</div>
-  </div>
-  {sibling}
-</section>
-
+{story_section}
 <section>
   <p class="eyebrow">{E(priv['eyebrow'])}</p>
   <h2>{E(priv['title'])}</h2>
