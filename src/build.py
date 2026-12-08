@@ -582,6 +582,13 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
 .langnav a:hover{color:var(--ink)}
 .langnav a.on{background:var(--accent);color:var(--accent-ink)}
 .langnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Home button, far left of the masthead on every page but the hub */
+.masthead a.home{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+  border-radius:9px;background:var(--sheet);color:var(--ink);padding:4px 12px 4px 10px;
+  font-family:var(--body);font-size:.84rem;font-weight:600;letter-spacing:0;line-height:1.5}
+.masthead a.home svg{flex:none;color:var(--accent)}
+.masthead a.home:hover{border-color:var(--muted)}
+.masthead a.home:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 @media (max-width:860px){
   .two,.story{grid-template-columns:1fr}
@@ -678,10 +685,28 @@ def name_pair(app, sep=' '):
     return f"{E(app['name'])}{sep}({E(app['nameKo'])})"
 
 
-def masthead(depth, right='', nav=''):
-    """No wordmark: the owner's handle is deliberately kept off the pages."""
-    return (f'<div class="masthead"><span class="spacer"></span>'
-            f'{nav}<span class="meta">{right}</span></div>')
+HOME_LABELS = {'en': 'Home', 'ko': '홈', 'ja': 'ホーム', 'es': 'Inicio'}
+HOME_ICON = ('<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" '
+             'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+             '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>')
+
+
+def masthead(depth, right='', nav='', lang=None):
+    """No wordmark: the owner's handle is deliberately kept off the pages.
+
+    Every page but the hub gets a Home button at the far left (owner, 2026-12-08: going
+    back through several pages took too many Back presses). It opens the hub in the
+    page's language when the hub has one (/ko/), otherwise the English hub at /.
+    The hub itself passes lang=None and gets none.
+    """
+    home = ''
+    if lang is not None:
+        target = '../' * depth + (lang_dir(lang) if lang in HUB_LANGS else '')
+        home = (f'<a class="home" href="{target or "./"}">{HOME_ICON}'
+                f'<span>{HOME_LABELS.get(lang, "Home")}</span></a>')
+    meta = f'<span class="meta">{right}</span>' if right else ''
+    return f'<div class="masthead">{home}<span class="spacer"></span>{nav}{meta}</div>'
+
 
 
 def footer(depth, app=None, lang='en'):
@@ -1064,6 +1089,7 @@ def downloads_index(app):
             f'<thead><tr><th>File</th><th>Date</th><th>Size</th><th>Requires</th><th>SHA-256</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
     body = f"""<div class="wrap narrow">
+{masthead(2, lang='en')}
 <section class="downloads">
   <p class="eyebrow"><a href="../">{E(app['name'])}</a> / downloads</p>
   {''.join(groups)}
@@ -1429,7 +1455,7 @@ def privacy_page(app, lang):
         desc = f'Privacy policy for {pair}, {app["package"]}.'
 
     body = f"""<div class="wrap narrow">
-{masthead(depth, E(app['name']), langnav(lang, hrefs))}
+{masthead(depth, E(app['name']), langnav(lang, hrefs), lang)}
 <section class="policy">
   <p class="eyebrow">{E(eyebrow)}</p>
   <h1>{E(heading)}</h1>
@@ -1648,7 +1674,7 @@ def landing_page(app, lang):
                  else f'{store_buttons(app, lang)}\n  {shot(0)}')
     wrap_cls = 'wrap themed' if app.get('theme') else 'wrap'
     body = f"""<div class="{wrap_cls}">
-{masthead(depth, T['meta'], langnav(lang, hrefs))}
+{masthead(depth, T.get('meta', ''), langnav(lang, hrefs), lang)}
 
 <section class="{hero_cls}">
   <h1>{E(head)}
@@ -1731,6 +1757,8 @@ html:root body{background:linear-gradient(180deg,var(--ground-top) 0,var(--groun
 .deckpage .langnav a.on{background:var(--cap-a);border-color:var(--cap-a-line);color:var(--cap-a-ink);
   border-bottom-width:1px;transform:translateY(2px)}
 .deckpage .masthead .meta{color:var(--soft)}
+.deckpage .masthead a.home{border-bottom:3px solid var(--cap-base);border-radius:10px;padding:3px 12px 3px 10px}
+.deckpage .masthead a.home svg{color:var(--btn)}
 .deck{background:var(--sheet);border:1px solid var(--line);border-radius:28px;box-shadow:var(--deck-shadow);
   padding:28px;margin-top:34px}
 .d-hero{text-align:center;padding-top:60px!important;padding-bottom:30px!important}
@@ -1898,7 +1926,7 @@ def deck_page(app, lang):
                          for c in langs_of(app))
 
     body = f"""<div class="wrap themed deckpage">
-{masthead(depth, T['meta'], langnav(lang, hrefs))}
+{masthead(depth, T.get('meta', ''), langnav(lang, hrefs), lang)}
 
 <section class="d-hero">
   <h1>{E(head)} <span class="mk">{E(mark)}</span>{E(tail)}</h1>
@@ -2008,7 +2036,7 @@ def showcase_page(app, lang):
     close = T['close']
 
     body = f"""<div class="wrap">
-{masthead(depth, T['meta'], langnav(lang, hrefs))}
+{masthead(depth, T.get('meta', ''), langnav(lang, hrefs), lang)}
 
 <section class="hero">
   <h1>{E(head)}
@@ -2117,7 +2145,7 @@ def studio_page(app, lang):
     close = T['close']
 
     body = f"""<div class="wrap studio">
-{masthead(depth, T['meta'], langnav(lang, hrefs))}
+{masthead(depth, T.get('meta', ''), langnav(lang, hrefs), lang)}
 
 <section class="hero">
   <h1>{E(head)}
@@ -2257,7 +2285,7 @@ def reel_page(app, lang):
     close = T['close']
 
     body = f"""<div class="wrap reel">
-{masthead(depth, T['meta'], langnav(lang, hrefs))}
+{masthead(depth, T.get('meta', ''), langnav(lang, hrefs), lang)}
 
 <section class="hero">
   <div>

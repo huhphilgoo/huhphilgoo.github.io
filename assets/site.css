@@ -445,6 +445,13 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
 .langnav a:hover{color:var(--ink)}
 .langnav a.on{background:var(--accent);color:var(--accent-ink)}
 .langnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Home button, far left of the masthead on every page but the hub */
+.masthead a.home{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+  border-radius:9px;background:var(--sheet);color:var(--ink);padding:4px 12px 4px 10px;
+  font-family:var(--body);font-size:.84rem;font-weight:600;letter-spacing:0;line-height:1.5}
+.masthead a.home svg{flex:none;color:var(--accent)}
+.masthead a.home:hover{border-color:var(--muted)}
+.masthead a.home:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 @media (max-width:860px){
   .two,.story{grid-template-columns:1fr}

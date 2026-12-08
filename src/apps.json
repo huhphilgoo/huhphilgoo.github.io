@@ -221,7 +221,6 @@
           }
         ],
         "en": {
-          "meta": "Free · iOS &amp; Android",
           "headline": [
             "Fewer decisions,",
             "more drawing"
@@ -325,7 +324,6 @@
           }
         },
         "ko": {
-          "meta": "무료 · iOS &amp; Android",
           "headline": [
             "덜 고르고,",
             "더 그리기"
@@ -429,7 +427,6 @@
           }
         },
         "ja": {
-          "meta": "無料 · iOS と Android",
           "headline": [
             "決めることは少なく、",
             "描く時間は長く"
@@ -533,7 +530,6 @@
           }
         },
         "es": {
-          "meta": "Gratis · iOS y Android",
           "headline": [
             "Menos decisiones,",
             "más dibujo"
@@ -852,7 +848,6 @@
           "assets/reel/hero-pop.mp4"
         ],
         "ko": {
-          "meta": "무료 · iOS",
           "headline": [
             "사진만 고르면",
             "숏츠"
@@ -1022,7 +1017,6 @@
           }
         },
         "en": {
-          "meta": "Free · iOS",
           "headline": [
             "Pick photos, get a",
             "short"
@@ -1329,7 +1323,6 @@
           }
         ],
         "ko": {
-          "meta": "무료 · iOS &amp; Android",
           "headline": [
             "펜을 제대로 쓰는",
             "그림판"
@@ -1548,7 +1541,6 @@
           }
         },
         "en": {
-          "meta": "Free · iOS &amp; Android",
           "headline": [
             "A drawing board that takes a",
             "stylus"
@@ -1767,7 +1759,6 @@
           }
         },
         "ja": {
-          "meta": "無料 · iOS &amp; Android",
           "headline": [
             "ペンを本気で扱う",
             "お絵かき"
@@ -4312,7 +4303,6 @@
           }
         ],
         "en": {
-          "meta": "Free · iOS &amp; Android",
           "headline": [
             "A",
             "macro pad",
@@ -4418,7 +4408,6 @@
           }
         },
         "ko": {
-          "meta": "무료 · iOS · Android",
           "headline": [
             "지금 쓰는 앱에 맞춰 바뀌는",
             "매크로패드"
@@ -4523,7 +4512,6 @@
           }
         },
         "ja": {
-          "meta": "無料 · iOS · Android",
           "headline": [
             "アプリに合わせて変わる、",
             "マクロパッド"
@@ -4628,7 +4616,6 @@
           }
         },
         "es": {
-          "meta": "Gratis · iOS y Android",
           "headline": [
             "Un",
             "teclado de macros",
