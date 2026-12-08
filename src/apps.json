@@ -2244,7 +2244,6 @@
           }
         ],
         "en": {
-          "meta": "Free · No account",
           "headline": [
             "A",
             "budget app",
@@ -2496,7 +2495,6 @@
           }
         },
         "ko": {
-          "meta": "무료 · 계정 없음",
           "headline": [
             "계속 쓰게 되는",
             "가계부"
@@ -2747,7 +2745,6 @@
           }
         },
         "ja": {
-          "meta": "無料 · アカウント不要",
           "headline": [
             "続けられる",
             "家計簿"
@@ -2998,7 +2995,6 @@
           }
         },
         "es": {
-          "meta": "Gratis · Sin cuenta",
           "headline": [
             "Un",
             "control de gastos",
@@ -3436,7 +3432,6 @@
           }
         ],
         "en": {
-          "meta": "Free · No account",
           "headline": [
             "A puzzle about",
             "the way out"
@@ -3538,7 +3533,6 @@
           }
         },
         "ko": {
-          "meta": "무료 · 계정 없음",
           "headline": [
             "길을 여는",
             "퍼즐"
@@ -3640,7 +3634,6 @@
           }
         },
         "ja": {
-          "meta": "無料 · アカウント不要",
           "headline": [
             "道をひらく",
             "パズル"
@@ -3742,7 +3735,6 @@
           }
         },
         "es": {
-          "meta": "Gratis · Sin cuenta",
           "headline": [
             "Un puzle sobre",
             "la salida"
