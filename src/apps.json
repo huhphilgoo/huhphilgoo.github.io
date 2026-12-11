@@ -3858,20 +3858,20 @@
             "version": "1.0.0",
             "date": "2026-11-29",
             "file": "VelozPad-1.0.0.dmg",
-            "bytes": 23402222,
-            "sha256": "b25d0798187b3b8dfc1c7d3cecee5a710977d46d9788a872f7f77788d16a624e",
+            "bytes": 23456720,
+            "sha256": "5b3d5567d9946d3272eb7dfd2c8355e3b86a59f8f55687e6d089bec1298b7188",
             "minOS": "12",
             "published": true
           }
         ],
-        "_windowsNote": "bytes/sha256 from the VelozPad-Setup-1.0.0.exe built from macrokeyboard main b385da7 (2026-12-02). Not code-signed yet: SmartScreen shows 'unknown publisher' — the landing explains More info → Run anyway to Windows visitors.",
+        "_windowsNote": "bytes/sha256 from the VelozPad-Setup-1.0.0.exe re-uploaded to release velozpad-win-1.0.0 on 2026-12-11 (checked with gh release view). Not code-signed yet: SmartScreen shows 'unknown publisher' — the landing explains More info → Run anyway to Windows visitors.",
         "windows": [
           {
             "version": "1.0.0",
             "date": "2026-12-02",
             "file": "VelozPad-Setup-1.0.0.exe",
-            "bytes": 11657673,
-            "sha256": "562d966987c2cf8d7c7aa81e7dc09314dbde49bb5702ec9692879e8987aaa4eb",
+            "bytes": 11670314,
+            "sha256": "adce35eeaaab93eb4bb74a5023328fab927e3d799d8444c4e548ee6ac0c0aae7",
             "minOS": "10",
             "published": true
           }
