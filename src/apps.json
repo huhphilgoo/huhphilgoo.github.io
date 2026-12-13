@@ -3845,10 +3845,13 @@
       "nameKo": "VelozPad",
       "nameJa": "VelozPad",
       "package": "com.huhfeelgood.velozpad",
-      "_storeNamesNote": "Not on any store yet. Set these to the listing names, character for character, before submitting.",
+      "_storeNamesNote": "App Store names copied from the live listing per storefront (us/kr/jp/es, 2026-12-13). Play is not public yet; its name is the Korean listing name from store/play/listing.md.",
       "storeNames": {
-        "play": "VelozPad",
-        "appStore": "VelozPad"
+        "play": "매크로 키패드 - VelozPad",
+        "appStore": "Macro Keypad - VelozPad",
+        "appStoreKo": "매크로 키패드 - VelozPad",
+        "appStoreJa": "VelozPad - マクロキーパッド",
+        "appStoreEs": "Teclado de macros - VelozPad"
       },
       "links": {
         "appStore": "https://apps.apple.com/app/id6841283513"

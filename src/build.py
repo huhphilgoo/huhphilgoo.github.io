@@ -1819,7 +1819,10 @@ html:root body{background:linear-gradient(180deg,var(--ground-top) 0,var(--groun
 :lang(ko) .hg-note{word-break:keep-all}
 .deckpage .setup .cta .btn{height:48px;border-radius:10px}
 .deckpage .setup .cta .btn-primary{background:var(--btn);color:var(--btn-ink)}
-@media (max-width:700px){.hero-get{flex-direction:column;align-items:stretch}.hg-col{max-width:none;flex-basis:auto}}
+/* Phone width: stack with grid, not a column flexbox — inside a column flexbox Chrome
+   sized the agent panel for its two buttons wrapped onto two lines, leaving ~60px empty
+   under them (2026-12-13). */
+@media (max-width:700px){.hero-get{display:grid;grid-template-columns:minmax(0,1fr)}.hg-col{max-width:none}.hg-plus{justify-self:center}}
 /* the switcher */
 .d-switch{padding-top:20px!important}
 .d-sw{position:relative;max-width:1040px;margin-left:auto;margin-right:auto}
