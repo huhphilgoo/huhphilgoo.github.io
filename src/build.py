@@ -283,6 +283,9 @@ a.badge:hover{border-color:var(--accent)}
 .setup .desc{color:var(--muted);font-size:.95rem;margin:8px 0 22px}
 .setup .cta-agent{align-items:flex-start}
 .setup .cta{margin-top:0}
+.cta:has(.soon-stack){align-items:flex-start}
+.soon-stack{display:inline-flex;flex-direction:column;align-items:center;gap:5px}
+.soon-under{font-size:.72rem;line-height:1.3;color:var(--muted)}
 .setup .card{display:flex;flex-direction:column}
 .cta-agent .btn{min-width:240px;justify-content:center}
 .btn-xl{height:48px;padding:0 30px;font-size:1rem;border-radius:10px}
@@ -799,6 +802,13 @@ def _store_button(app, key, lang, primary, short=False):
     if url:
         return f'<a class="btn {cls}" href="{E(url)}">{STORE_ICONS[key]}{name}</a>'
     if key in soon:
+        # VelozPad (owner, 2026-12-13): the button says only the store name, about as
+        # wide as the App Store one, and "출시 예정" sits under it in small type.
+        # Other apps keep "name · soon" inside the button.
+        if app.get('soonUnder'):
+            return (f'<span class="soon-stack"><span class="btn btn-soon" aria-disabled="true">'
+                    f'{STORE_ICONS[key]}{name}</span>'
+                    f'<span class="soon-under">{E(soon_label(app, lang))}</span></span>')
         label = f'{name} · {soon_label(app, lang)}'
         return (f'<span class="btn btn-soon" aria-disabled="true">'
                 f'{STORE_ICONS[key]}{label}</span>')

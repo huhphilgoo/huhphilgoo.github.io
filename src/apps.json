@@ -3936,6 +3936,7 @@
       "soonLabels": {
         "ko": "출시 예정"
       },
+      "soonUnder": true,
       "comingSoon": [
         "play",
         "macAgent"
