@@ -868,13 +868,42 @@ def has_agent(app):
     return any(app['links'].get(k) or k in app.get('comingSoon', []) for k in keys) or bool(app.get('downloads'))
 
 
+# Hero labels for the two things a visitor installs (owner, 2026-12-13: once the iOS app
+# is out, the top of the page shows the App Store button AND the agent downloads, so it
+# reads at a glance that both are needed).
+HERO_GET = {
+    'en': ('On your phone', 'On your computer · free', 'Use the phone app and the PC agent together.'),
+    'ko': ('휴대폰 앱', 'PC 에이전트 · 무료', '휴대폰 앱과 PC 에이전트를 함께 설치해 씁니다.'),
+    'ja': ('スマホのアプリ', 'PC のエージェント · 無料', 'スマホのアプリと PC のエージェントを両方インストールして使います。'),
+    'es': ('En el teléfono', 'En el ordenador · gratis', 'Se usan juntos: la app del teléfono y el agente del ordenador.'),
+}
+
+
 def hero_cta(app, lang):
-    """Top of an agent app's landing: one "Download Free" in the middle and "How to set
-    up" under it. Both glide down to the setup cards, where Mac and Windows each have
-    their own button (owner, 2026-12-02: the OS-picked button with "For Mac · For
-    Windows" and the Windows note up here was too much at the top)."""
-    return (f'<div class="hero-cta solo">'
-            f'<a class="btn btn-xl btn-dark" href="#start" data-jump>{E(CTA_DOWNLOAD[lang])}</a>'
+    """Top of an agent app's landing.
+
+    Before any phone store was live: one "Download Free" that glides down to the setup
+    cards (owner, 2026-12-02). Once a phone store is linked (App Store, 2026-12-13): two
+    panels joined by a "+" — the phone app's store button and the agent's Mac / Windows
+    buttons — with "How to set up" under them. The Windows SmartScreen note stays in the
+    setup card below, where the 12-02 hero was judged too busy without it."""
+    phone = [k for k in ('appStore', 'play') if app['links'].get(k)]
+    agents = [(k, app['links'].get(k) or download_link(app, k, lang)) for k in ('macAgent', 'winAgent')]
+    agents = [(k, u) for k, u in agents if u]
+    if not phone or not agents:
+        return (f'<div class="hero-cta solo">'
+                f'<a class="btn btn-xl btn-dark" href="#start" data-jump>{E(CTA_DOWNLOAD[lang])}</a>'
+                f'{JUMP_SCRIPT}</div>')
+    t_phone, t_pc, t_both = HERO_GET[lang]
+    p_btns = ''.join(f'<a class="btn btn-xl btn-dark" href="{E(app["links"][k])}">{STORE_ICONS[k]}{E(store_label(k, lang))}</a>'
+                     for k in phone)
+    a_btns = ''.join(f'<a class="btn btn-xl btn-secondary" href="{E(u)}">{STORE_ICONS[k]}{E(CTA_DESKTOP_LABELS[k][lang])}</a>'
+                     for k, u in agents)
+    return (f'<div class="hero-get">'
+            f'<div class="hg-col"><p class="hg-label">{E(t_phone)}</p><div class="hg-btns">{p_btns}</div></div>'
+            f'<span class="hg-plus" aria-hidden="true">+</span>'
+            f'<div class="hg-col"><p class="hg-label">{E(t_pc)}</p><div class="hg-btns">{a_btns}</div></div>'
+            f'<p class="hg-note">{E(t_both)} <a href="#start" data-jump>{E(CTA_HOWTO[lang])} <span aria-hidden="true">↓</span></a></p>'
             f'{JUMP_SCRIPT}</div>')
 
 
@@ -932,7 +961,8 @@ def setup_cards(app, lang):
     """Closing section of an agent app: two cards in the page's own card style —
     1 the agent on the PC, 2 the app on the phone."""
     (l1, t1, d1), (l2, t2, d2) = SETUP_CARDS[lang]
-    phone = ''.join(_store_button(app, k, lang, i == 0) for i, k in enumerate(('play', 'appStore')))
+    order = sorted(('play', 'appStore'), key=lambda k: not app['links'].get(k))
+    phone = ''.join(_store_button(app, k, lang, i == 0) for i, k in enumerate(order))
     return (f'<div class="two setup">'
             f'<div class="card"><p class="step">{E(l1)}</p><h3>{E(t1)}</h3><p class="desc">{E(d1)}</p>'
             f'{platform_downloads(app, lang)}</div>'
@@ -1767,6 +1797,21 @@ html:root body{background:linear-gradient(180deg,var(--ground-top) 0,var(--groun
   padding:0 .08em;border-radius:4px}
 .deckpage .btn-dark{background:var(--btn);color:var(--btn-ink)}
 .deckpage .hero-cta.solo .btn{height:56px;border-radius:16px;box-shadow:0 8px 20px rgba(37,89,201,.25)}
+.hero-get{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:14px;margin:30px auto 0;max-width:860px}
+.hg-col{flex:1 1 300px;max-width:400px;display:flex;flex-direction:column;align-items:center;gap:12px;
+  padding:18px 18px 20px;background:var(--sheet);border:1px solid var(--line);border-radius:20px;box-shadow:var(--deck-shadow)}
+.hg-label{margin:0;font-size:.86rem;font-weight:700;color:var(--soft)}
+.hg-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
+.hg-btns .btn{flex:1 1 140px;justify-content:center;height:52px;padding:0 14px;border-radius:14px;font-weight:700;white-space:nowrap}
+.hg-btns .btn svg{width:20px;height:20px;flex:none}
+.hg-btns .btn-dark{box-shadow:0 8px 20px rgba(37,89,201,.25)}
+.hg-plus{align-self:center;font-size:1.6rem;font-weight:800;color:var(--soft);line-height:1}
+.hg-note{flex:0 0 100%;margin:4px 0 0;text-align:center;font-size:.9rem;color:var(--muted)}
+.hg-note a{color:var(--link);font-weight:600;white-space:nowrap}
+:lang(ko) .hg-note{word-break:keep-all}
+.deckpage .setup .cta .btn{height:48px;border-radius:10px}
+.deckpage .setup .cta .btn-primary{background:var(--btn);color:var(--btn-ink)}
+@media (max-width:700px){.hero-get{flex-direction:column;align-items:stretch}.hg-col{max-width:none;flex-basis:auto}}
 /* the switcher */
 .d-switch{padding-top:20px!important}
 .d-sw{position:relative;max-width:1040px;margin-left:auto;margin-right:auto}
