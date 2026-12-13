@@ -147,6 +147,12 @@ a.badge:hover{border-color:var(--accent)}
 .setup .cta-agent{align-items:flex-start}
 .setup .cta{margin-top:0}
 .cta:has(.soon-stack){align-items:flex-start}
+/* App Store and Google Play the same width and height (owner, 2026-12-13): two equal
+   columns as wide as the wider button; one column on a phone. */
+.setup .cta:has(.soon-stack){display:inline-grid;grid-template-columns:1fr 1fr;align-self:flex-start;align-items:start}
+.setup .cta:has(.soon-stack) .btn{width:100%;box-sizing:border-box;justify-content:center}
+.setup .cta:has(.soon-stack) .soon-stack{align-items:stretch;text-align:center}
+@media (max-width:520px){.setup .cta:has(.soon-stack){grid-template-columns:1fr}}
 .soon-stack{display:inline-flex;flex-direction:column;align-items:center;gap:5px}
 .soon-under{font-size:.72rem;line-height:1.3;color:var(--muted)}
 .setup .card{display:flex;flex-direction:column}
