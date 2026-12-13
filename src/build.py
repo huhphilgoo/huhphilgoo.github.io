@@ -910,13 +910,21 @@ def hero_cta(app, lang):
 # Quick, smooth glide to #start (≈0.4 s; the browser's own smooth scroll is slow on a
 # long page). Instant when the visitor asks for reduced motion. Without JavaScript
 # the links are plain #start anchors.
+# The target is measured again on every frame, and for 2 s after the glide the page is
+# kept on it: lazy images above #start that arrive during or after the glide make the
+# page taller, and a target measured once at the click left the glide 400–540 px short,
+# around the Wi-Fi section (owner, 2026-12-13; Safari has no scroll anchoring to save
+# it). Any wheel, touch or key from the visitor stops the holding.
 JUMP_SCRIPT = ('<script>(function(){var t=document.getElementById("start");'
-               'var still=matchMedia("(prefers-reduced-motion: reduce)").matches;'
+               'var still=matchMedia("(prefers-reduced-motion: reduce)").matches,busy=0;'
+               'function tgt(){return Math.max(0,t.getBoundingClientRect().top+scrollY-16);}'
+               'function quit(){busy=0;}["wheel","touchstart","keydown","mousedown"].forEach(function(e){addEventListener(e,quit,{passive:true});});'
                'document.querySelectorAll("[data-jump]").forEach(function(a){a.addEventListener("click",function(e){'
                't=t||document.getElementById("start");if(!t)return;e.preventDefault();'
-               'var y0=scrollY,y1=Math.max(0,t.getBoundingClientRect().top+scrollY-16),d=still?0:420,s=performance.now();'
-               'function f(n){var k=d?Math.min(1,(n-s)/d):1,q=1-Math.pow(1-k,3);scrollTo(0,y0+(y1-y0)*q);'
-               'if(k<1)requestAnimationFrame(f);else history.replaceState(null,"","#start");}'
+               'var y0=scrollY,d=still?0:420,s=performance.now(),id=++busy;'
+               'function f(n){if(busy!==id)return;var k=d?Math.min(1,(n-s)/d):1,q=1-Math.pow(1-k,3);scrollTo(0,y0+(tgt()-y0)*q);'
+               'if(k<1)requestAnimationFrame(f);else{history.replaceState(null,"","#start");requestAnimationFrame(h);}}'
+               'function h(n){if(busy!==id||n-s>d+2000)return;var y=tgt();if(Math.abs(scrollY-y)>1)scrollTo(0,y);requestAnimationFrame(h);}'
                'requestAnimationFrame(f);});});})();</script>')
 
 # The PC card's two buttons. A Windows note sits right under the Windows one.
@@ -1940,7 +1948,7 @@ def deck_page(app, lang):
     caps = ''.join(f'<label class="cap" for="sw-{i}">{E(n)}<small>{E(app_name)}</small></label>'
                    for i, (n, app_name) in enumerate(sw['apps']))
     screens = ''.join(f'<img class="s{i}" src="{A}app-{DECK_SCREENS[i]}_{lang}.jpg" '
-                      f'alt="{E(sw["alt"].replace("{app}", app_name))}"{"" if i == 0 else LAZY}>'
+                      f'alt="{E(sw["alt"].replace("{app}", app_name))}" width="1760" height="810"{"" if i == 0 else LAZY}>'
                       for i, (_, app_name) in enumerate(sw['apps']))
 
     demo = L.get('demo')
@@ -1995,7 +2003,7 @@ def deck_page(app, lang):
   <p class="lede">{E(K['lede'])}</p>
   <div class="deck keys">
     <div class="kgrid">{kcaps}</div>
-    <figure class="knob"><img src="{A}app-knob-crop_{lang}.jpg" alt="{E(K['knobAlt'])}" loading="lazy">
+    <figure class="knob"><img src="{A}app-knob-crop_{lang}.jpg" alt="{E(K['knobAlt'])}" width="560" height="647" loading="lazy">
       <figcaption><h3>{E(K['knob'][0])}</h3><p>{E(K['knob'][1])}</p></figcaption></figure>
   </div>
   <div class="extras"><span class="more">{E(K['more'])}</span>{extras}</div>
@@ -2004,7 +2012,7 @@ def deck_page(app, lang):
 <section class="d-presets">
   <h2>{E(P['title'])}</h2>
   <p class="lede">{E(P['lede'])}</p>
-  <div class="deck pre"><img src="{A}app-presets_{lang}.jpg" alt="{E(P['alt'])}" loading="lazy"></div>
+  <div class="deck pre"><img src="{A}app-presets_{lang}.jpg" alt="{E(P['alt'])}" width="1280" height="880" loading="lazy"></div>
 </section>
 
 <section class="d-wire">
